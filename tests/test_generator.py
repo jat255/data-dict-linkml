@@ -1,5 +1,21 @@
+import os
+import tempfile
+import textwrap
+
 import gen_data_dict
 from tests.conftest import REPO_ROOT, run_validate_spec
+
+
+def _generate_from_text(schema_yaml: str) -> str:
+    """Write a LinkML schema string to a temp file and run the generator on it."""
+    gen_data_dict.LOSS.clear()
+    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as fh:
+        fh.write(textwrap.dedent(schema_yaml))
+        path = fh.name
+    try:
+        return gen_data_dict.generate(path)
+    finally:
+        os.unlink(path)
 
 
 def test_otters_generates_valid_spec(data_dict_bin):
@@ -9,3 +25,141 @@ def test_otters_generates_valid_spec(data_dict_bin):
     assert "name: Territory" in out
     ok, output = run_validate_spec(out, data_dict_bin)
     assert ok, output
+
+
+def test_otters_still_emits_its_one_many_to_one_relationship(data_dict_bin):
+    """The valid single-valued identified FK (Otter.territory -> Territory.id)
+    MUST survive the fix: exactly one relationship, a many-to-one join."""
+    import yaml as _yaml
+
+    gen_data_dict.LOSS.clear()
+    out = gen_data_dict.generate(str(REPO_ROOT / "otters.linkml.yaml"))
+    doc = _yaml.safe_load(out)
+    rels = doc.get("relationships", [])
+    assert len(rels) == 1, f"expected exactly one relationship, got {rels}"
+    rel = rels[0]
+    assert rel["join"] == "Otter.territory = Territory.id", rel
+    assert rel["cardinality"] == "many-to-one", rel
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+NO_IDENTIFIER_SCHEMA = """
+    id: https://example.org/noid
+    name: noid_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Child:
+        description: A referenced class with NO identifier slot.
+        attributes:
+          label:
+            range: string
+            examples:
+              - value: alpha
+              - value: beta
+      Parent:
+        description: A parent whose single-valued slot ranges over Child.
+        attributes:
+          id:
+            identifier: true
+            range: integer
+            examples:
+              - value: "1"
+              - value: "2"
+          child:
+            range: Child
+            examples:
+              - value: alpha
+              - value: beta
+"""
+
+
+def test_fk_to_class_without_identifier_is_plain_string(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(NO_IDENTIFIER_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    # The generated spec must validate.
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+    # No relationships at all (the only class-valued slot was dropped).
+    assert "child" not in _yaml.dump(doc.get("relationships", []))
+    assert doc.get("relationships", []) == []
+
+    # Parent.child is a plain string column with no foreign_key constraint.
+    parent = next(t for t in doc["tables"] if t["name"] == "Parent")
+    child_col = next(c for c in parent["columns"] if c["name"] == "child")
+    assert child_col["type"] == "string", child_col
+    assert "foreign_key" not in child_col.get("constraints", []), child_col
+
+    # A loss note explaining the drop was recorded.
+    assert any(
+        "child" in m and "no identifier" in m for m in gen_data_dict.LOSS
+    ), gen_data_dict.LOSS
+
+
+MULTIVALUED_SCHEMA = """
+    id: https://example.org/mv
+    name: mv_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Schema:
+        description: A schema with a proper identifier.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: s1
+              - value: s2
+      Database:
+        description: A database containing many schemas (multivalued FK).
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: d1
+              - value: d2
+          schemas:
+            range: Schema
+            multivalued: true
+            examples:
+              - value: s1
+              - value: s2
+"""
+
+
+def test_multivalued_fk_is_dropped_not_one_to_many(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(MULTIVALUED_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    # Passes validate-spec (no invalid one-to-many join emitted).
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+    # No relationships entry for the multivalued slot.
+    assert doc.get("relationships", []) == [], doc.get("relationships")
+
+    # Database.schemas has no foreign_key constraint and is a plain string.
+    db = next(t for t in doc["tables"] if t["name"] == "Database")
+    schemas_col = next(c for c in db["columns"] if c["name"] == "schemas")
+    assert schemas_col["type"] == "string", schemas_col
+    assert "foreign_key" not in schemas_col.get("constraints", []), schemas_col
+
+    # A loss note explaining the multivalued drop was recorded.
+    assert any(
+        "schemas" in m and "multivalued" in m for m in gen_data_dict.LOSS
+    ), gen_data_dict.LOSS

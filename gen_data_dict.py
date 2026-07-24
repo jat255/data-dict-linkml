@@ -130,14 +130,42 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
     rng = slot.range
     is_enum = rng in enums
     is_fk = rng in classes
-    dd_type = map_type(sv, slot, is_enum, is_fk)
+
+    # A class-valued slot becomes a foreign_key column + relationships[] entry
+    # ONLY when a VALID data-dict relationship can be formed: the target class
+    # HAS an identifier slot AND the slot is single-valued (a clean many-to-one,
+    # e.g. Otter.territory -> Territory.id). Otherwise we cannot express the
+    # reference in the flattened relational model without emitting a spec that
+    # fails validate-spec (dangling foreign_key -> S01/S03; parent-side
+    # multivalued one-to-many -> S06), so we drop the FK/relationship and emit
+    # a plain string column, recording the loss.
+    valid_fk = False
+    if is_fk:
+        tid = sv.get_identifier_slot(rng)
+        if tid is None:
+            note_loss(
+                f"class-valued slot '{cls_name}.{slot.name}' -> target '{rng}' has no "
+                f"identifier; cannot form a data-dict foreign key, emitted as string "
+                f"(relationship lost)"
+            )
+        elif slot.multivalued:
+            note_loss(
+                f"class-valued slot '{cls_name}.{slot.name}' is multivalued "
+                f"(one-to-many containment); data-dict cannot express a parent-side "
+                f"multivalued FK in the flattened model, emitted as string "
+                f"(relationship lost)"
+            )
+        else:
+            valid_fk = True
+
+    dd_type = map_type(sv, slot, is_enum, valid_fk)
     col["type"] = dd_type
 
     # Constraints ----------------------------------------------------------
     constraints = []
     if slot.identifier:
         constraints.append("primary_key")
-    if is_fk:
+    if valid_fk:
         constraints.append("foreign_key")
     if slot.required:
         constraints.append("required")
@@ -199,14 +227,16 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
         col["examples"] = examples
 
     # Foreign key -> relationships[] ---------------------------------------
-    if is_fk:
-        target = sv.get_class(rng)
-        tid = sv.get_identifier_slot(target.name)
-        tid_name = tid.name if tid else "id"
+    # Only valid single-valued FKs to an identified target reach here (see the
+    # valid_fk gate above), so this is always a clean many-to-one join whose
+    # left side is the FK-bearing data column and right side the target's
+    # identifier / primary_key.
+    if valid_fk:
+        tid = sv.get_identifier_slot(rng)
         relationships.append(
             OrderedDict(
-                join=f"{cls_name}.{slot.name} = {rng}.{tid_name}",
-                cardinality="one-to-many" if slot.multivalued else "many-to-one",
+                join=f"{cls_name}.{slot.name} = {rng}.{tid.name}",
+                cardinality="many-to-one",
                 description=f"Each {cls_name} references a {rng}.",
             )
         )
