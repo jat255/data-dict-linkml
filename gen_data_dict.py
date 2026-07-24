@@ -140,9 +140,18 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
     # multivalued one-to-many -> S06), so we drop the FK/relationship and emit
     # a plain string column, recording the loss.
     valid_fk = False
+    tid = None
     if is_fk:
         tid = sv.get_identifier_slot(rng)
-        if tid is None:
+        no_identifier = tid is None
+        if no_identifier and slot.multivalued:
+            note_loss(
+                f"class-valued slot '{cls_name}.{slot.name}' -> target '{rng}' has no "
+                f"identifier and is multivalued (one-to-many containment); data-dict "
+                f"cannot form a foreign key or express a parent-side multivalued FK in "
+                f"the flattened model, emitted as string (relationship lost)"
+            )
+        elif no_identifier:
             note_loss(
                 f"class-valued slot '{cls_name}.{slot.name}' -> target '{rng}' has no "
                 f"identifier; cannot form a data-dict foreign key, emitted as string "
@@ -158,7 +167,14 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
         else:
             valid_fk = True
 
-    dd_type = map_type(sv, slot, is_enum, valid_fk)
+    if is_fk and not valid_fk:
+        # A class-valued slot with no valid FK still ranges over a class name,
+        # which map_type() cannot resolve to a data-dict type; it would emit a
+        # second, generic loss note on top of the precise one above. Set the
+        # fallback type directly instead.
+        dd_type = "string"
+    else:
+        dd_type = map_type(sv, slot, is_enum, valid_fk)
     col["type"] = dd_type
 
     # Constraints ----------------------------------------------------------
@@ -232,7 +248,6 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
     # left side is the FK-bearing data column and right side the target's
     # identifier / primary_key.
     if valid_fk:
-        tid = sv.get_identifier_slot(rng)
         relationships.append(
             OrderedDict(
                 join=f"{cls_name}.{slot.name} = {rng}.{tid.name}",

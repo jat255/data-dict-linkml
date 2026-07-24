@@ -103,6 +103,11 @@ def test_fk_to_class_without_identifier_is_plain_string(data_dict_bin):
         "child" in m and "no identifier" in m for m in gen_data_dict.LOSS
     ), gen_data_dict.LOSS
 
+    # No redundant generic "no data-dict type" note from a fallback map_type call.
+    assert not any(
+        "has no data-dict type" in m for m in gen_data_dict.LOSS
+    ), gen_data_dict.LOSS
+
 
 MULTIVALUED_SCHEMA = """
     id: https://example.org/mv
@@ -162,4 +167,9 @@ def test_multivalued_fk_is_dropped_not_one_to_many(data_dict_bin):
     # A loss note explaining the multivalued drop was recorded.
     assert any(
         "schemas" in m and "multivalued" in m for m in gen_data_dict.LOSS
+    ), gen_data_dict.LOSS
+
+    # No redundant generic "no data-dict type" note from a fallback map_type call.
+    assert not any(
+        "has no data-dict type" in m for m in gen_data_dict.LOSS
     ), gen_data_dict.LOSS
