@@ -271,3 +271,71 @@ def test_embedded_newline_in_slot_name_is_sanitized(data_dict_bin):
 
     ok, output = run_validate_spec(out, data_dict_bin)
     assert ok, output
+
+
+INVALID_VERSION_SCHEMA = """
+    id: https://example.org/badversion
+    name: badversion_test
+    version: v1.1-77-gfb63fbee
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Thing:
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: t1
+              - value: t2
+"""
+
+VALID_VERSION_SCHEMA = """
+    id: https://example.org/goodversion
+    name: goodversion_test
+    version: "1.2.3"
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Thing:
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: t1
+              - value: t2
+"""
+
+
+def test_invalid_git_describe_version_is_omitted_with_loss_note(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(INVALID_VERSION_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    assert "version" not in doc, doc.get("version")
+    assert any(
+        "v1.1-77-gfb63fbee" in m and "version" in m for m in gen_data_dict.LOSS
+    ), gen_data_dict.LOSS
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+def test_valid_dotted_numeric_version_is_emitted(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(VALID_VERSION_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    assert doc["version"]["number"] == "1.2.3", doc.get("version")
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output

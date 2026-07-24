@@ -49,6 +49,7 @@ the files. The default (no flag) stays portable and source-free.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from collections import OrderedDict
 
@@ -105,6 +106,18 @@ RANGE_TYPES = {"number(ordinal)", "number(quantity)", "date", "datetime"}
 EXAMPLE_TYPES = {"string", "number", "number(id)"}  # boolean/enum handled apart
 
 _NUMERIC = {"integer", "float", "double", "decimal"}
+
+# data-dict's S17 rule (verified empirically against `data-dict validate-spec`,
+# not guessed): a `version.number` must be exactly three dot-separated numeric
+# components, with an optional pre-release/build suffix introduced by `-` or
+# `+` (semver-ish). "1.2.3", "1.2.0", "01.2.3", "1.2.3-alpha", "1.2.3+build",
+# and "1.2.3-rc.1" all pass; "1.2", "1", "v1.2.3", "1.2.3.4", and "1.a.3" all
+# fail S17.
+_VERSION_RE = re.compile(r"^\d+\.\d+\.\d+([-+].*)?$")
+
+
+def _is_valid_dd_version(v) -> bool:
+    return bool(_VERSION_RE.match(str(v)))
 
 
 def map_type(sv: SchemaView, slot, is_enum: bool, is_fk: bool) -> str:
@@ -353,7 +366,15 @@ def generate(schema_path, emit_source=False):
         doc["glossary"] = OrderedDict((n, s.description or "") for n, s in subsets.items())
 
     if schema.version:
-        doc["version"] = OrderedDict(number=schema.version)
+        if _is_valid_dd_version(schema.version):
+            doc["version"] = OrderedDict(number=schema.version)
+        else:
+            note_loss(
+                f"schema version '{schema.version}' is not a valid data-dict "
+                f"version number (needs three dot-separated numeric "
+                f"components, e.g. '1.2.3', optionally with a -/+ "
+                f"pre-release/build suffix); version block omitted"
+            )
 
     if schema.prefixes:
         note_loss("schema prefixes/URIs dropped (data-dict has no URI concept)")
