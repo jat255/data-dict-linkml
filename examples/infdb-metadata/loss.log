@@ -1,0 +1,25 @@
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Database.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Database.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Database.schemas' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Schema.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Schema.catalog_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Schema.schema_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Schema.tables' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Table.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Table.table_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Table.columns' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Table.primary_key' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Table.table_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Column.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.table_catalog' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.table_schema' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.table_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.column_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.data_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.column_default' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.ordinal_position' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+schema prefixes/URIs dropped (data-dict has no URI concept)

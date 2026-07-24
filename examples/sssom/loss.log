@@ -1,0 +1,79 @@
+INCOMPLETE SCHEMA: column 'mapping set.curie_map' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping set.mappings' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'mapping_set_id': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_set_source': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'creator_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'license': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'subject_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_provider': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_tool_id': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping set.mapping_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+INCOMPLETE SCHEMA: column 'mapping set.publication_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+slot 'subject_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'subject_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'curation_rule': range 'EntityReference' has no data-dict type; mapped to string
+slot 'see_also': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'issue_tracker': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping set.other' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping set.extension_definitions' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'record_id': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping.record_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'subject_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'predicate_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_justification': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_justification': regex pattern dropped (no data-dict equivalent)
+slot 'mapping_justification': logical constraint dropped
+slot 'author_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'reviewer_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'creator_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'license': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'subject_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_provider': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_tool_id': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping.mapping_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+INCOMPLETE SCHEMA: column 'mapping.publication_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+INCOMPLETE SCHEMA: column 'mapping.review_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+slot 'curation_rule': range 'EntityReference' has no data-dict type; mapped to string
+slot 'subject_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'subject_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'see_also': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'issue_tracker_item': range 'EntityReference' has no data-dict type; mapped to string
+slot 'derived_from': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping.other' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'mapping_registry_id': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping registry.mapping_registry_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping registry.mapping_registry_title' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping registry.mapping_registry_description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'imports': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping registry.imports' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping registry.mapping_set_references' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'documentation': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping registry.documentation' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'homepage': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping registry.homepage' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'issue_tracker': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_set_id': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mirror_from': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping set reference.mirror_from' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping set reference.mapping_set_group' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping set reference.last_updated' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+INCOMPLETE SCHEMA: column 'mapping set reference.local_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'prefix_name': range 'ncname' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'prefix.prefix_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'prefix_url': range 'uri' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'prefix.prefix_url' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'slot_name': range 'ncname' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'extension definition.slot_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'property': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'extension definition.property' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type_hint': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'extension definition.type_hint' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+schema prefixes/URIs dropped (data-dict has no URI concept)

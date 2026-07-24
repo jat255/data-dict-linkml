@@ -1,0 +1,155 @@
+# Sweep triage — 2026-07-24
+
+Summary: 0 ok, 10 spec-invalid, 1 failed (of 11 attempted).
+
+`uv run run_examples.py` was run over all 11 vendored manifest entries. Every
+single one came back non-`ok`. That is a real finding in itself: it means
+`gen_data_dict.py`, as it stands, cannot currently turn *any* of the 11 real
+registry schemas into a `validate-spec`-clean `data-dict.yaml`. The rest of
+this file classifies *why*, per example.
+
+**Meta-observation before the per-example detail:** `data-dict validate-spec`
+appears to short-circuit — if a document has a hard *type* error (e.g. a
+`null` where a number is required, code `Q-1-11`), it reports only that one
+error and stops; it does not go on to run the semantic checks (`S01`/`S03`/
+`S06`/`S12`/...) that would otherwise fire further down the same document. Six
+of the ten "spec-invalid" examples below hit exactly this: their *reported*
+error is a single `Q-1-11`, but static inspection of their `data-dict.yaml`
+shows they also contain the same missing-primary-key relationship problems
+that are fully visible (many errors, not masked) in the other four examples.
+I've noted this explicitly per entry so Task 6 isn't surprised when fixing
+the first visible error reveals a second wave of errors underneath.
+
+Distinct **generator bugs** found (each affects multiple examples; counted
+once in the Task 6 tally at the bottom, not once per example):
+
+1. Class-valued slots are always turned into a `foreign_key` column +
+   `relationships[]` entry, even when the target class has no LinkML
+   `identifier` slot. `sv.get_identifier_slot()` then returns `None`, and the
+   generator falls back to a hardcoded `id` column name that was never
+   actually created (no slot was marked `identifier`, so `map_type`/
+   `build_column` never emitted a `primary_key` constraint anywhere). Result:
+   a `foreign_key` with no matching `primary_key` (`S01`) and/or a join to a
+   column that plain doesn't exist in the target table (`S03`).
+2. Multivalued (`slot.multivalued=True`) class-valued slots get the exact
+   same `join=f"{cls_name}.{slot.name} = {rng}.{tid_name}"` /
+   `cardinality="one-to-many"` treatment as single-valued ones. But the "one"
+   side of a `one-to-many` join must be a `primary_key`/`unique` column, and
+   `{cls_name}.{slot.name}` is the multivalued FK-bearing data column itself
+   — never the class's own identifier. This is structurally guaranteed to
+   fail `S06` on every one-to-many relationship the generator emits, even
+   when the source and target classes both have perfectly good identifiers
+   (see infdb-metadata, which has no other issues at all).
+3. `_coerce_example` filters out examples whose LinkML `Example.value is
+   None`, but not empty-string placeholders (`value: ''`), which several
+   schemas use as a "no example yet" convention. For `number`/`number(id)`
+   columns this leaves a literal `''` (or, when the slot's `examples:` were
+   really enum-value strings borrowed from an unrelated `values_from` enum,
+   a literal word like `alcohol_days_per_week`) in the `examples:` list of a
+   numeric column, tripping `S12` ("examples value ... must be a number").
+4. Slot/class names containing embedded whitespace/newlines (an upstream
+   spreadsheet-to-LinkML artifact, e.g. `name: 'period_start\n\n  start'` in
+   ccdhmodel) are dropped verbatim into the `join: "A.slot = B.id"` string
+   with no sanitization, producing a join expression the parser can't parse
+   (`S04`).
+5. `schema.version` is forwarded verbatim to `version.number` with no
+   validation against data-dict's `x.y.z` version-number rule. A schema whose
+   LinkML `version:` is a `git describe`-style string (e.g.
+   `v1.1-77-gfb63fbee` in ccdhmodel) fails `S17`.
+
+None of these five are inherent to data-dict's data model — a foreign key to
+an identified table, a correctly-directed one-to-many join, a filtered
+example list, a sanitized join string, and a validated/omitted version number
+are all things data-dict can express and the generator could produce.
+
+---
+
+## biolink-model
+- Verdict: spec-invalid
+- Symptom: `error[Q-1-11]: A value must have the type its schema requires.` — `range:\n  - null` on a `date`/`datetime` column with no `minimum_value`/`maximum_value` declared (e.g. `study variable.creation date`).
+- Root cause: SCHEMA INCOMPLETE (see note below) is what's *reported*, but it's masking further problems. Static check of the emitted `data-dict.yaml`/`relationships[]` shows 8 joins whose target column doesn't exist (bug #1 above, e.g. `attribute.has quantitative value = quantity value.id`, where `quantity value` has no `identifier` slot). `constructs.bounds = hole`, `constructs.examples = hole` confirm many slots simply have no declared bounds/examples in the source (7052 `scaffold_holes` of 9222 columns).
+- Action: SCHEMA INCOMPLETE (documented; the visible Q-1-11 is a correctly-flagged missing-bound hole) **+ FIX** (bug #1, currently hidden behind the Q-1-11 short-circuit — will surface once bounds/examples holes are addressed or `validate-spec`'s short-circuit is worked around).
+
+## kgx
+- Verdict: spec-invalid
+- Symptom: same as biolink-model — `error[Q-1-11]`, `range:\n  - null`, at `data-dict.yaml:3134`.
+- Root cause: kgx vendors the biolink-model schema (334 classes, near-identical counts: 270 tables, 9240 columns vs biolink's 9222) and inherits exactly the same issues: SCHEMA INCOMPLETE bounds/examples holes (`bounds: hole`, `examples: hole`), plus the same 8 missing-target-column joins (bug #1) once the Q-1-11 is looked past.
+- Action: SCHEMA INCOMPLETE (visible symptom) **+ FIX** (bug #1, masked).
+
+## mixs
+- Verdict: spec-invalid
+- Symptom: `error[Q-1-11]`, `range:\n  - null`, at `data-dict.yaml:447` (e.g. `Agriculture.cult_isol_date`, a `datetime` with no bounds).
+- Root cause: SCHEMA INCOMPLETE — 4195 `scaffold_holes` of 39915 columns (`bounds: hole`, `examples: hole`); this is the largest schema in the corpus (347 classes / 333 tables) and mostly attribute-level fields with no `minimum_value`/`maximum_value`/`examples:`. Additionally, `relationships: 0` and 0-of-333 tables have any `primary_key` column at all — mixs declares essentially no `identifier` slots, so bug #1 would apply broadly here too if any class-valued slots existed to trigger it (`foreign_keys: n/a` — none do in this particular schema).
+- Action: SCHEMA INCOMPLETE (this example's spec-invalidity is entirely attributable to the missing-bounds/examples holes; no lurking FK-target bug found here since mixs has no class-valued/FK slots to begin with).
+
+## nmdc-schema
+- Verdict: spec-invalid
+- Symptom: `error[Q-1-11]`, `range:\n  - null`, at `data-dict.yaml:1671`.
+- Root cause: SCHEMA INCOMPLETE is the visible symptom (only 2 `scaffold_holes` reported before the type-check stops it, but `bounds: hole`/`examples: hole` confirm at least one unbound date/datetime slot). Static check shows 177 relationships (of 563) whose join target column doesn't exist (bug #1) — e.g. `GenomeFeature.feature_category = ControlledIdentifiedTermValue.id`, `OrthologyGroup.relations = OntologyRelation.id`. This is the largest lurking-bug count of the six Q-1-11 examples.
+- Action: SCHEMA INCOMPLETE (visible symptom) **+ FIX** (bug #1, masked, 177 broken joins).
+
+## sssom
+- Verdict: spec-invalid
+- Symptom: `error[Q-1-11]`, `range:\n  - null`, at `data-dict.yaml:233` (`mapping set.mapping_date`, a `date` with no bounds).
+- Root cause: SCHEMA INCOMPLETE (visible symptom; `bounds: hole`). Underneath: 0 of 9 tables have any `primary_key` column (sssom's slots aren't marked `identifier`), so the 4 relationships it emits (e.g. `mapping set.curie_map = prefix.id`, `mapping set.mappings = mapping.id`) all join to nonexistent `id` columns — bug #1. Also worth flagging: `curie_map` (a prefix→URI dictionary) and `mappings` (a list of mapping objects) are inlined/nested constructs being coerced into scalar `number(id)` FK columns with `examples: []` — a case of the already-tracked `nested_objects: fk-coerced` limitation, compounded by bug #1 on top.
+- Action: SCHEMA INCOMPLETE (visible symptom) **+ FIX** (bug #1, masked, all 4 relationships broken).
+
+## ukgov-metadata-exchange-model
+- Verdict: spec-invalid
+- Symptom: `error[Q-1-11]`, `range:\n  - null`, at `data-dict.yaml:145` (`DataService.created`, a `date` with no bounds).
+- Root cause: SCHEMA INCOMPLETE (visible symptom; `bounds: hole`, 50 `scaffold_holes` of 63 columns — this is a small, sparsely-annotated DCAT-derived schema). Underneath: 2 of 2 relationships (`DataService.contactPoint = ContactPoint.id`, `Dataset.contactPoint = ContactPoint.id`) join to a nonexistent `ContactPoint.id` column — bug #1 (4 of 5 tables do have a `primary_key`, but `ContactPoint` isn't one of them).
+- Action: SCHEMA INCOMPLETE (visible symptom) **+ FIX** (bug #1, masked, both relationships broken).
+
+## ccdhmodel
+- Verdict: spec-invalid
+- Symptom: the full, un-masked error set (`bounds: n/a`, so no Q-1-11 short-circuit here) — `S01` ×263, `S12` ×505, `S03` ×164, `S06` ×97, `S04` ×2, `S17` ×1. Representative: `error[S01]: is 'foreign_key' but no relationship points it at a 'primary_key'` on `AlcoholExposureObservation.category`; `error[S12]: is null` / `is a string` on `number(id)` columns; `error[S04]: join expression does not parse` on `TimePeriod.period_start`; `error[S17]: 'v1.1-77-gfb63fbee' is not a valid version number`.
+- Root cause: this schema declares **zero** `identifier` slots anywhere (0 of 41 tables have a `primary_key` column), so every one of its 263 class-valued-slot relationships is bug #1. Its `category`/`observation_type`-style slots range over embeddable classes (e.g. `CodeableConcept`, itself with no identifier) whose declared `examples:` are either empty-string placeholders or borrowed enum-value strings (`alcohol_days_per_week`) — bug #3, 505 instances. `TimePeriod.period_start`/`period_end` slot names in the source literally contain an embedded blank line (a spreadsheet-export artifact — `name: 'period_start\n\n  start'`), which the generator drops unsanitized into the join string — bug #4. Several of the 97 `S06`s are the multivalued one-to-many join-direction bug (#2) as well as spillover from bug #1. `schema.version: v1.1-77-gfb63fbee` (a `git describe` string) is forwarded verbatim — bug #5.
+- Action: FIX (bugs #1, #2, #3, #4, #5 all reproduce here; this is the single richest example for exercising Task 6's fixes) + one small note under INHERENT LIMITATION (the embedded-newline slot names are an upstream data-quality artifact the generator can't prevent, only sanitize around).
+
+## environmental-data
+- Verdict: spec-invalid
+- Symptom: full, un-masked error set (`bounds: n/a`) — `S01` ×20, `S03` ×13, `S06` ×7. Representative: `error[S01]` on `MonitoringFeature.related_party`; `error[S03]: table 'Person' has no column 'id'`; `error[S06]: the left-side join column on 'MonitoringFeature' is not marked primary_key or unique` (`MonitoringFeature.related_sampling_feature_complex = SamplingFeature.id`, `cardinality: one-to-many`).
+- Root cause: mix of bug #1 (targets like `Person`, `Coordinate`, `ObservedProperty`, `DataSource`, `TimeValuePair` etc. have no `identifier` slot, so no `primary_key` was ever emitted for them) and bug #2 (the one-to-many joins, e.g. `MonitoringFeature`→`SamplingFeature`, `SpatialSamplingFeature`→`SamplingFeature`, point the "one" side at the multivalued FK column itself, which can never be a primary key).
+- Action: FIX (bugs #1 and #2).
+
+## ghga-metadata-schema
+- Verdict: spec-invalid
+- Symptom: full, un-masked error set (`bounds: n/a`) — `S01` ×7, `S03` ×7, `S06` ×2. Representative: `error[S01]` on `Study.attributes`; `error[S03]: table 'Attribute' has no column 'id'`; `error[S06]` on `Analysis.research_data_files = ResearchDataFile.alias` (`cardinality: one-to-many`) and `ResearchDataFile.experiments = Experiment.alias` (same, reverse direction).
+- Root cause: `Attribute` (a generic key/value annotation class used all over this schema) has no `identifier` slot, so every `*.attributes` FK column across `Study`/`Experiment`/`ExperimentMethod`/`Sample`/`AnalysisMethod` hits bug #1. The two `S06`s are bug #2 (one-to-many join direction), interestingly on a mutually-referencing pair (`Analysis`↔`ResearchDataFile`) where both directions are wrong.
+- Action: FIX (bugs #1 and #2).
+
+## infdb-metadata
+- Verdict: spec-invalid
+- Symptom: `S06` ×4, and *only* `S06` — this example otherwise has clean tables and identifiers. `error[S06]: the left-side join column on 'Database' is not marked primary_key or unique` on `join: Database.schemas = Schema.id`, `cardinality: one-to-many` (and identically for `Schema.tables = Table.id`, `Table.columns = Column.id`, `Table.primary_key = Column.id`).
+- Root cause: this is the cleanest isolated repro of bug #2 in the whole sweep — `Database`, `Schema`, `Table` **all** have proper `primary_key` columns (`id`, `string`, `required`), and the *only* thing wrong is that the generator's `join=f"{cls_name}.{slot.name} = {rng}.{tid_name}"` names the multivalued FK-bearing column (`Database.schemas`) as the join's "one" side instead of `Database`'s own identifier (`Database.id`). No SCHEMA INCOMPLETE component at all here (`bounds: n/a`, `foreign_keys: clean` at the construct level — the relationships exist, they're just all backwards for the multivalued case).
+- Action: FIX (bug #2 — this example should be the first regression test for it, since it isolates the bug from everything else).
+
+## biotic-interactions
+- Verdict: failed
+- Symptom: `load.error = "ScannerError: mapping values are not allowed in this context\n  in \"interaction.yaml\", line 11, column 6"`.
+- Root cause: NOT an import-resolution/vendoring problem — the vendored `interaction.yaml` loaded fine as a single file; the failure is a hard YAML syntax error in the file as fetched from upstream. Line 11 of the source is `prefixes:` block entry ` ro: : http://purl.obolibrary.org/obo/` — note the doubled `: :`, an apparent typo in the upstream schema itself (missing/duplicated colon on the `ro` prefix mapping). `SchemaView`/PyYAML correctly refuses to parse this.
+- Action: LOAD FAILURE — but specifically an **upstream schema syntax bug**, not a flattened-vendoring/import-path issue (there is no import chain to resolve here; the top-level file itself doesn't parse). Nothing to fix in `gen_data_dict.py` or the vendoring harness; would require patching the upstream source (out of scope) to proceed.
+
+---
+
+## Inherent limitations observed (document only, no generator fix possible)
+
+- **URIs/prefixes/CURIE mappings dropped.** All 8 examples with `constructs.uris = dropped` (biolink-model, ccdhmodel, environmental-data, ghga-metadata-schema, infdb-metadata, mixs, nmdc-schema, sssom, ukgov-metadata-exchange-model) lose `class_uri`/`slot_uri`/`prefixes:` entirely — data-dict has no field for ontology mappings.
+- **Inheritance flattened.** Every example with `constructs.inheritance = flattened` (all but infdb-metadata and sssom, which have no class hierarchy) loses the abstract/mixin class structure; `class_induced_slots()` flattens everything into concrete tables, matching the documented design.
+- **`uriorcurie`/other exotic LinkML ranges mapped to `string`.** E.g. nmdc-schema: `slot 'type': range 'uriorcurie' has no data-dict type; mapped to string` (65 occurrences), `slot 'img_identifiers': range 'external_identifier' has no data-dict type; mapped to string`. This is the documented `map_type` fallback (`note_loss(...mapped to string)`), correctly logged, no data-dict equivalent exists.
+- **Regex patterns dropped.** `slot.pattern` is never representable in data-dict; every schema with pattern-constrained slots (nmdc-schema: 43+ occurrences on `alternative_identifiers`, `id`, etc.) logs and drops it.
+- **Nested/inlined multivalued objects coerced to a single FK id column** (`constructs.nested_objects = fk-coerced`, present in 9 of 11 examples). Structurally this is the same LinkML shape that triggers generator bug #2 above when it becomes a `relationships[]` entry, but the *coercion itself* (a list of embedded child objects collapsed to one FK-looking column) is inherent — data-dict has no "array of nested objects" column type. What's fixable (bug #2) is only the join's cardinality direction, not the underlying flattening.
+
+---
+
+## Task 6 fix tally
+
+5 distinct generator bugs, spanning 8 of the 11 examples (all but mixs, ukgov [partially, see below], and biotic-interactions):
+
+1. **FK relationships to classes with no identifier slot** → fabricated join to a nonexistent `id` column (`S01`/`S03`). Reproduces in: biolink-model, kgx, nmdc-schema, sssom, ukgov-metadata-exchange-model (masked by Q-1-11 in these 5), ccdhmodel, environmental-data, ghga-metadata-schema (visible).
+2. **One-to-many/multivalued join direction always invalid** (`S06`) — the FK-bearing column, not the class's own identifier, is used as the join's "one" side. Reproduces in: infdb-metadata (isolated/clean repro), ccdhmodel, environmental-data, ghga-metadata-schema.
+3. **Empty-string/placeholder examples not filtered for numeric columns** (`S12`). Reproduces in: ccdhmodel (505 instances).
+4. **Slot/class names with embedded whitespace/newlines break join-string parsing** (`S04`). Reproduces in: ccdhmodel (2 instances).
+5. **Unvalidated `version:` string forwarded to `version.number`** (`S17`). Reproduces in: ccdhmodel (1 instance).
+
+Not a Task 6 fix (by design, per the generator's own documented "surface the gap" behavior): the `range: [null, null]` SCHEMA INCOMPLETE holes causing the `Q-1-11` type error in 6 examples. Worth a design discussion, though — see concerns below.

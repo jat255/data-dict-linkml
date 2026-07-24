@@ -1,0 +1,36 @@
+{
+  "name": "ghga-metadata-schema",
+  "domain": "Human genome-phenome archive metadata",
+  "source_url": "https://raw.githubusercontent.com/ghga-de/ghga-metadata-schema/cfc65e155b511eac2d4b5e6fd4841660615efd1c/src/schema/submission.yaml",
+  "ref": "cfc65e155b511eac2d4b5e6fd4841660615efd1c",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 22,
+    "tables": 18,
+    "enums": 29,
+    "columns": 170,
+    "relationships": 27,
+    "scaffold_holes": 136
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "clean",
+    "nested_objects": "fk-coerced",
+    "bounds": "n/a",
+    "examples": "hole",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": false,
+    "output": "error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:114:7\n    |\n 32 | - name: Study\n...\n110 |   - name: attributes\n...\n114 |     - foreign_key\n    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:164:7\n    |\n116 | - name: Experiment\n...\n160 |   - name: attributes\n...\n164 |     - foreign_key\n    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:708:7\n    |\n166 | - name: ExperimentMethod\n...\n704 |   - name: attributes\n...\n708 |     - foreign_key\n    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:897:7\n    |\n710 | - name: Sample\n...\n893 |   - name: attributes\n...\n897 |     - foreign_key\n    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1079:7\n     |\n1017 | - name: AnalysisMethod\n...\n1073 |   - name: parameters\n...\n1079 |     - foreign_key\n     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1087:7\n     |\n1017 | - name: AnalysisMethod\n...\n1081 |   - name: software_versions\n...\n1087 |     - foreign_key\n     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1122:7\n     |\n1017 | - name: AnalysisMethod\n...\n1118 |   - name: attributes\n...\n1122 |     - foreign_key\n     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S03]: A `join` must refer to known columns.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1731:28\n     |\n1731 | - join: Study.attributes = Attribute.id\n     |                            ^^^^^^^^^^^^ table `Attribute` has no column `id`\nerror[S03]: A `join` must refer to known columns.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1740:33\n     |\n1740 | - join: Experiment.attributes = Attribute.id\n     |                                 ^^^^^^^^^^^^ table `Attribute` has no column `id`\nerror[S03]: A `join` must refer to known columns.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1743:39\n     |\n1743 | - join: ExperimentMethod.attributes = Attribute.id\n     |                                       ^^^^^^^^^^^^ table `Attribute` has no column `id`\nerror[S03]: A `join` must refer to known columns.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1749:29\n     |\n1749 | - join: Sample.attributes = Attribute.id\n     |                             ^^^^^^^^^^^^ table `Attribute` has no column `id`\nerror[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left (\"one\") side.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1756:16\n     |\n1755 | - join: Analysis.research_data_files = ResearchDataFile.alias\n1756 |   cardinality: one-to-many\n     |                ^^^^^^^^^^^ the left-side join column on `Analysis` is not marked `primary_key` or `unique`\nerror[S03]: A `join` must refer to known columns.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1758:37\n     |\n1758 | - join: AnalysisMethod.parameters = Attribute.id\n     |                                     ^^^^^^^^^^^^ table `Attribute` has no column `id`\nerror[S03]: A `join` must refer to known columns.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1761:44\n     |\n1761 | - join: AnalysisMethod.software_versions = Attribute.id\n     |                                            ^^^^^^^^^^^^ table `Attribute` has no column `id`\nerror[S03]: A `join` must refer to known columns.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1764:37\n     |\n1764 | - join: AnalysisMethod.attributes = Attribute.id\n     |                                     ^^^^^^^^^^^^ table `Attribute` has no column `id`\nerror[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left (\"one\") side.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1783:16\n     |\n1782 | - join: ResearchDataFile.experiments = Experiment.alias\n1783 |   cardinality: one-to-many\n     |                ^^^^^^^^^^^ the left-side join column on `ResearchDataFile` is not marked `primary_key` or `unique`\n"
+  }
+}

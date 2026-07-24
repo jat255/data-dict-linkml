@@ -1,0 +1,1136 @@
+INCOMPLETE SCHEMA: column 'GenomeFeature.encodes' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GenomeFeature.end' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GenomeFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GenomeFeature.phase' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GenomeFeature.seqid' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GenomeFeature.start' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GenomeFeature.strand' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'GenomeFeature.feature_category' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'OrthologyGroup.alternative_names' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OrthologyGroup.relations' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OrthologyGroup.definition' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OrthologyGroup.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OrthologyGroup.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'OrthologyGroup.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'has_function': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'FunctionalAnnotation.has_function' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FunctionalAnnotation.subject' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FunctionalAnnotation.was_generated_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'FunctionalAnnotation.feature_category' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'QuantityValue.has_maximum_numeric_value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'QuantityValue.has_minimum_numeric_value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'QuantityValue.has_numeric_value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'QuantityValue.has_raw_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'ImageValue.url' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ImageValue.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ImageValue.display_order' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ImageValue.has_raw_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'PersonValue.email' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PersonValue.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PersonValue.orcid' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PersonValue.profile_image_url' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'websites': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'PersonValue.websites' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PersonValue.has_raw_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'language': range 'language_code' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'TextValue.language' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'TextValue.has_raw_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'TimestampValue.has_raw_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'ControlledTermValue.term' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ControlledTermValue.has_raw_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'ControlledIdentifiedTermValue.term' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ControlledIdentifiedTermValue.has_raw_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'latitude': range 'decimal_degree' has no data-dict type; mapped to string
+slot 'longitude': range 'decimal_degree' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'GeolocationValue.has_raw_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'has_attribute_id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'has_quantity_kind_id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'has_value_term_id': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'PropertyAssertion.has_datetime_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PropertyAssertion.has_numeric_value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PropertyAssertion.has_minimum_numeric_value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PropertyAssertion.has_maximum_numeric_value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PropertyAssertion.has_unit' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PropertyAssertion.has_raw_value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'OntologyClass.alternative_names' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OntologyClass.relations' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OntologyClass.definition' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OntologyClass.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OntologyClass.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'OntologyClass.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'NcbiTaxon.alternative_names' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NcbiTaxon.relations' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NcbiTaxon.definition' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NcbiTaxon.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NcbiTaxon.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'NcbiTaxon.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'OntologyRelation.subject' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OntologyRelation.predicate' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OntologyRelation.object' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Instrument.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Instrument.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Instrument.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Organism.classified_as' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Organism.ref_biomaterial' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Organism.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Organism.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Organism.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Protocol.url' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Protocol.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Protocol.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CreditAssociation.applies_to_person' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'doi_value': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'doi_value': regex pattern dropped (no data-dict equivalent)
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+slot 'emsl_project_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'emsl_project_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'gnps_task_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'gnps_task_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'gold_study_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'gold_study_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'insdc_bioproject_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'insdc_bioproject_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'jgi_portal_study_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'jgi_portal_study_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'mgnify_project_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'mgnify_project_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'neon_study_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'neon_study_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Study.neon_study_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.related_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.alternative_descriptions' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.alternative_names' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.provenance_metadata' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.alternative_titles' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.ecosystem' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.ecosystem_category' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.ecosystem_subtype' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.ecosystem_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.specific_ecosystem' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.associated_dois' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.has_credit_associations' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'homepage_website': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Study.notes' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.objective' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.part_of' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.principal_investigator' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.study_image' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.title' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'websites': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Study.websites' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Study.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Study.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+slot 'file_size_bytes': range 'bytes' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'DataObject.file_size_bytes' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'insdc_experiment_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'insdc_experiment_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'DataObject.insdc_experiment_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'insdc_run_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'insdc_run_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'DataObject.insdc_run_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataObject.md5_checksum' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataObject.url' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataObject.was_generated_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataObject.in_manifest' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataObject.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataObject.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataObject.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'DataObject.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'ProvenanceMetadata.add_date' (datetime) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+INCOMPLETE SCHEMA: column 'ProvenanceMetadata.mod_date' (datetime) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+slot 'submission_portal_identifier': regex pattern dropped (no data-dict equivalent)
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.duration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.temperature' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.substances_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.substances_volume' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ChemicalConversionProcess.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+slot 'img_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'img_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.img_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'gold_analysis_project_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'gold_analysis_project_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetagenomeAnnotation.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'FieldResearchSite.cur_vegetation' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FieldResearchSite.habitat' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FieldResearchSite.local_class' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FieldResearchSite.part_of' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FieldResearchSite.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FieldResearchSite.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'FieldResearchSite.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.associated_studies' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.collected_from' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_disease_stat' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'img_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'img_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.img_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'neon_biosample_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'neon_biosample_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.neon_biosample_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.alternative_names' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.provenance_metadata' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'gold_biosample_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'gold_biosample_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'insdc_biosample_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'insdc_biosample_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'emsl_biosample_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'emsl_biosample_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.emsl_biosample_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'igsn_biosample_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'igsn_biosample_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.igsn_biosample_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.additional_info' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.address' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.adj_room' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.amount_light' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.aromatics_pc' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.asphaltenes_pc' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.avg_occup' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.benzene' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.biochem_oxygen_dem' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.biocide_admin_method' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.blood_press_diast' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.blood_press_syst' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.built_struc_type' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.ceil_thermal_mass' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.chem_oxygen_dem' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.chem_treat_method' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.diss_iron' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.diss_oxygen_fluid' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.efficiency_percent' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.emulsions' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.env_package' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.ethylbenzene' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.exp_duct' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.exp_pipe' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'experimental_factor': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.ext_door' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.field' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'fire': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.floor_age' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.floor_area' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.floor_count' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.floor_thermal_mass' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.freq_cook' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.gaseous_substances' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.hall_count' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.hcr_fw_salinity' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.hcr_pressure' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.heat_system_id' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.height_carper_fiber' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_body_habitat' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_body_site' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_color' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_common_name' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_diet' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_genotype' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_last_meal' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_life_stage' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_phenotype' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_sex' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_subject_id' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_symbiont' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_taxid' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.indust_eff_percent' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.inorg_particles' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.inside_lux' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.link_class_info' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.local_class' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.max_occup' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.microbial_biomass' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.number_pets' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.number_plants' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.number_resident' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.org_count_qpcr_info' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.org_particles' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.organism_count' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.owc_tvdss' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.particle_class' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.permeability' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.plant_growth_med' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.porosity' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.pour_point' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.pre_treatment' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.primary_treatment' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.prod_rate' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.reactor_type' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.reservoir' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.resins_pc' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_air_exch_rate' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_architec_elem' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_count' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_door_dist' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_door_share' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_hallway' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_moist_dam_hist' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_net_area' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_occup' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_vol' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_wall_share' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.room_window_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'samp_collec_device': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.samp_collec_method' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'samp_floor': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.samp_loc_corr_rate' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.samp_preserv' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.samp_room_id' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.samp_sort_meth' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.samp_taxon_id' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.samp_time_out' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.samp_tvdss' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.samp_well_name' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.saturates_pc' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.secondary_treatment' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.sewage_type' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.shading_device_mat' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.sludge_retent_time' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.soluble_inorg_mat' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.soluble_org_mat' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.sulfate_fw' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.suspend_solids' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.tan' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.tertiary_treatment' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.toluene' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.tot_iron' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.tot_phosphate' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.tot_sulfur' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.tvdss_of_hcr_press' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.tvdss_of_hcr_temp' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.vfa' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.vfa_fw' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.viscosity' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.wall_area' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.wall_height' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.wall_thermal_mass' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.wastewater_type' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.water_feat_size' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.water_prod_rate' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.win' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.wind_direction' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.window_open_freq' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.window_size' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.xylene' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.ecosystem' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.ecosystem_category' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.ecosystem_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.ecosystem_subtype' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.specific_ecosystem' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.community' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.habitat' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.host_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.location' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.ncbi_taxonomy_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.proport_woa_temperature' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.salinity_category' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.sample_collection_site' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.soluble_iron_micromol' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.subsurface_depth' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.other_treatment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.project_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.replicate_number' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Biosample.bulk_elect_conductivity' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'infiltrations': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Biosample.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'MobilePhaseSegment.duration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MobilePhaseSegment.substances_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'MobilePhaseSegment.volume' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PortionOfSubstance.final_concentration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PortionOfSubstance.mass' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'PortionOfSubstance.source_concentration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'PortionOfSubstance.volume' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ProcessedSample.biomaterial_purity' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'external_database_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'external_database_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ProcessedSample.external_database_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ProcessedSample.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ProcessedSample.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ProcessedSample.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'OrganismSample.associated_studies' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OrganismSample.provenance_metadata' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'external_database_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'external_database_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'OrganismSample.external_database_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'gold_organism_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'gold_organism_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'OrganismSample.host_taxid' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OrganismSample.source_mat_id' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OrganismSample.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'OrganismSample.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'OrganismSample.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'MagBin.bin_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.completeness' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.contamination' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.gene_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.gtdbtk_class' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.gtdbtk_domain' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.gtdbtk_family' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.gtdbtk_genus' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.gtdbtk_order' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.gtdbtk_phylum' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.gtdbtk_species' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.members_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.num_16s' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.num_23s' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.num_5s' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.num_t_rna' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.number_of_contig' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagBin.total_bases' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'MagBin.eukaryotic_evaluation' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetaboliteIdentification.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaboliteIdentification.highest_similarity_score' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaboliteIdentification.metabolite_identified' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'GeneProduct.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GeneProduct.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'GeneProduct.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.asm_score' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaffolds' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_logsum' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_powsum' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_max' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_bp' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_n50' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_n90' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_l50' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_l90' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_n_gt50k' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_l_gt50k' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.scaf_pct_gt50k' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.contigs' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.contig_bp' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.ctg_n50' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.ctg_l50' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.ctg_n90' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.ctg_l90' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.ctg_logsum' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.ctg_powsum' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.ctg_max' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.gap_pct' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.gc_std' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.gc_avg' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.num_input_reads' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.num_aligned_reads' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'insdc_assembly_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'insdc_assembly_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.insdc_assembly_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetagenomeAssembly.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.asm_score' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaffolds' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_logsum' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_powsum' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_max' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_bp' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_n50' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_n90' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_l50' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_l90' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_n_gt50k' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_l_gt50k' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.scaf_pct_gt50k' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.contigs' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.contig_bp' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.ctg_n50' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.ctg_l50' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.ctg_n90' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.ctg_l90' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.ctg_logsum' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.ctg_powsum' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.ctg_max' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.gap_pct' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.gc_std' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.gc_avg' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.num_input_reads' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.num_aligned_reads' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'insdc_assembly_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'insdc_assembly_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.insdc_assembly_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAssembly.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+slot 'img_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'img_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.img_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'gold_analysis_project_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'gold_analysis_project_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeAnnotation.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+slot 'img_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'img_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.img_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetatranscriptomeExpressionAnalysis.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MagsAnalysis.binned_contig_num' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.input_contig_num' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.low_depth_contig_num' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.mags_list' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.too_short_contig_num' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.unbinned_contig_num' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'img_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'img_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MagsAnalysis.img_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MagsAnalysis.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MagsAnalysis.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MagsAnalysis.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MagsAnalysis.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.input_base_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.input_read_bases' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.input_read_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.output_base_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.output_read_bases' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.output_read_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ReadQcAnalysis.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ReadBasedTaxonomyAnalysis.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.has_metabolite_identifications' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.uses_calibration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.peak_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.peak_assignment_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.c13_isotopologue_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetabolomicsAnalysis.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.peptide_to_spectrum_match_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.peptide_to_spectrum_match_rate' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.unique_peptide_seq_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.razor_protein_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.mean_peptide_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.total_protein_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MetaproteomicsAnalysis.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'NomAnalysis.uses_calibration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.peak_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.peak_assignment_count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'ended_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'NomAnalysis.ended_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'started_at_time': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'NomAnalysis.started_at_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.was_informed_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.superseded_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NomAnalysis.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'NomAnalysis.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'EukEval.completeness' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'EukEval.contamination' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'ncbi_lineage_tax_ids': regex pattern dropped (no data-dict equivalent)
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+slot 'gold_sequencing_project_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'gold_sequencing_project_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'insdc_bioproject_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'insdc_bioproject_identifiers': regex pattern dropped (no data-dict equivalent)
+slot 'insdc_experiment_identifiers': range 'external_identifier' has no data-dict type; mapped to string
+slot 'insdc_experiment_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.insdc_experiment_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.ncbi_project_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.associated_studies' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.principal_investigator' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.instrument_instance_specifier' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.provenance_metadata' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'NucleotideSequencing.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MassSpectrometry.generates_calibration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.has_chromatography_configuration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.has_mass_spectrometry_configuration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.associated_studies' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.principal_investigator' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.instrument_instance_specifier' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.provenance_metadata' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometry.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MassSpectrometry.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MassSpectrometryConfiguration.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometryConfiguration.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MassSpectrometryConfiguration.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MassSpectrometryConfiguration.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ChromatographyConfiguration.ordered_mobile_phases' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographyConfiguration.temperature' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographyConfiguration.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographyConfiguration.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographyConfiguration.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ChromatographyConfiguration.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Manifest.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Manifest.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Manifest.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'CalibrationInformation.calibration_object' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CalibrationInformation.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CalibrationInformation.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'CalibrationInformation.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'FunctionalAnnotationAggMember.was_generated_by' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'gene_function_id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'gene_function_id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'FunctionalAnnotationAggMember.count' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Pooling.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Pooling.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Pooling.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Pooling.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Pooling.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Pooling.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Pooling.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Pooling.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Pooling.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Pooling.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Pooling.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Isolation.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Isolation.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Isolation.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Isolation.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Isolation.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Isolation.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Isolation.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Isolation.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Isolation.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Isolation.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Isolation.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Culturing.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Culturing.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Culturing.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Culturing.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Culturing.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Culturing.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Culturing.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Culturing.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Culturing.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Culturing.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Culturing.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Extraction.substances_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.input_mass' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.volume' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.temperature' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Extraction.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'Extraction.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'LibraryPreparation.library_preparation_kit' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.pcr_cycles' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'LibraryPreparation.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'LibraryPreparation.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'CollectingBiosamplesFromSite.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.container_size' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.temperature' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.volume' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.mass' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'SubSamplingProcess.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MixingProcess.duration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MixingProcess.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'MixingProcess.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'FiltrationProcess.conditionings' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.container_size' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.filter_material' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.filter_pore_size' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.filtration_category' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.volume' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'FiltrationProcess.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'FiltrationProcess.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'StorageProcess.substances_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.temperature' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'StorageProcess.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'StorageProcess.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.ordered_mobile_phases' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.temperature' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'ChromatographicSeparationProcess.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'id': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'DissolvingProcess.duration' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.temperature' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.substances_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.instrument_used' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.has_input' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.has_output' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.protocol_link' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.start_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.end_date' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.qc_comment' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.has_failure_categorization' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DissolvingProcess.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'alternative_identifiers': range 'uriorcurie' has no data-dict type; mapped to string
+slot 'alternative_identifiers': regex pattern dropped (no data-dict equivalent)
+INCOMPLETE SCHEMA: column 'DissolvingProcess.alternative_identifiers' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+schema prefixes/URIs dropped (data-dict has no URI concept)
+class 'FunctionalAnnotationTerm': abstract/mixin flattened away (inheritance lost)
+class 'AttributeValue': abstract/mixin flattened away (inheritance lost)
+class 'NamedThing': abstract/mixin flattened away (inheritance lost)
+class 'MaterialEntity': abstract/mixin flattened away (inheritance lost)
+class 'PlannedProcess': abstract/mixin flattened away (inheritance lost)
+class 'InformationObject': abstract/mixin flattened away (inheritance lost)
+class 'DataEmitterProcess': abstract/mixin flattened away (inheritance lost)
+class 'DataGeneration': abstract/mixin flattened away (inheritance lost)
+class 'WorkflowExecution': abstract/mixin flattened away (inheritance lost)
+class 'AnnotatingWorkflow': abstract/mixin flattened away (inheritance lost)
+class 'Sample': abstract/mixin flattened away (inheritance lost)
+class 'MaterialProcessing': abstract/mixin flattened away (inheritance lost)
+class 'Site': abstract/mixin flattened away (inheritance lost)
+class 'Configuration': abstract/mixin flattened away (inheritance lost)

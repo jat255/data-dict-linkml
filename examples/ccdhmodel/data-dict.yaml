@@ -1,0 +1,4073 @@
+$version: 0.1.0
+$learn_more: http://data-dict.tidyverse.org/
+name: CRDC-H
+tables:
+- name: AlcoholExposureObservation
+  description: A structured object that describes a single data item about an individual's
+    exposure to alcohol, as generated through a point-in-time observation, measurement,
+    or interpretation.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of alcohol exposure observation made - i.e. the
+      feature or characteristic that was observed, measured, estimated, etc..
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - alcohol_days_per_week
+    - alcohol_drinks_per_day
+    - alcohol_history
+    - alcohol_intensity
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_integer
+    description: The result of the observation, encoded as an integer.
+    type: string
+    examples:
+    - ''
+  - name: value_codeable_concept
+    description: The result of the observation, encoded as a CodeableConcept.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: BodySite
+  description: A site in the body of an organism, typically described in terms of
+    an anatomical concept and optional qualifiers (e.g. left/right, upper/lower).
+    But body sites as defined here may include non-canonical sites, such as an implanted
+    medical device.
+  columns:
+  - name: site
+    description: A term describing any site in the body.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - Adenoid
+    - Adipose
+    - Adrenal
+  - name: qualifier
+    description: A qualifier that further refines or specifies the location of the
+      body site - e.g. to indicate laterality, upper v. lower, containment in some
+      other anatomical structure (e.g. 'blood' contained in the 'hepatic vein')
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - left
+    - right
+    - bilateral
+- name: BiologicProduct
+  description: A living organism, or a metabolically active biological system such
+    as a cell culture, tissue culture, or organoid that is maintained or propagated
+    in vitro.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: description
+    description: A free text field to capture additional info/explanation about the
+      model system
+    type: string
+    examples:
+    - ''
+  - name: product_type
+    description: The high level type of model system (e.g. cell line, cell culture,
+      tissue culture, organoid)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - cell line
+    - cell culture
+    - tissue culture
+    - organoid
+  - name: passage_number
+    description: When the specimen an actively growing model system, such as a cell
+      or tissue culture, this property captures its passage number.
+    type: string
+    examples:
+    - ''
+  - name: growth_rate
+    description: When the specimen an actively growing model system, such as a cell
+      or tissue culture, this property captures its rate of growth.
+    type: string
+    examples:
+    - ''
+- name: CancerGradeObservation
+  description: A data structure with key (observation_type) and value (value_codeable_concept)
+    attributes that represents a single cancer grade observation
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The cancer grade classification system being used to classify the
+      cancer (e.g. INPC, Gleason, etc.)
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - enneking_msts_grade
+    - esophageal_columnar_dysplasia_degree
+    - inpc_grade
+    - gleason_grade_group
+    - primary_gleason_grade
+    - secondary_gleason_grade
+    - tumor_grade
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_codeable_concept
+    description: The value from the grade classification system that classifies the
+      cancer (e.g. Poorly differentiated, differentiated, etc.)
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+- name: CancerGradeObservationSet
+  description: A structured object to hold related data items about the grade of cancer
+    (e.g. overall, primary gleason, secondary gleason, etc.).
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation set described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: method_type
+    description: The cancer grade classification system being used to classify the
+      cancer (e.g. INPC, Gleason, etc.)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Gleason
+    - INPC
+    - Unspecified grading system
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observations
+    description: A set of one or more more atomic observations about the cancer grade
+      that classifies the cancer (e.g. Poorly differentiated, differentiated, etc.)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: CancerStageObservation
+  description: A data structure with key (observation_type) and value (value_codeable_concept)
+    attributes that represents a single cancer staging observation, such as the Clinical
+    Metastasis (M) component of a clinical TNM staging.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The type of cancer staging component being represented (e.g. 'Clinical
+      Metastasis (M)')
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - Overall
+    - Tumor (T)
+    - Node (N)
+    - Metastasis (M)
+    - Clinical Overall
+    - Clinical Tumor (T)
+    - Clinical Node (N)
+    - Clinical Metastasis (M)
+    - Pathological Overall
+    - Pathological Tumor (T)
+    - Pathological Node (N)
+    - Pathological Metastasis (M)
+    - Ann Arbor Modifier
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_codeable_concept
+    description: The value for a cancer staging component being represented (e.g.
+      'M1'), encoded as a CodeableConcept.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - M0
+    - M1
+    - M1a
+    - N0
+    - N0 (i+)
+    - N0 (i-)
+- name: CancerStageObservationSet
+  description: A structured object to hold related data items about the staging of
+    cancer (e.g. overall, T, N, and M components of a Cancer Staging observation).
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation set described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating each of the Observations bundled
+      in the set, in this case, the particular staging system being used to classify
+      the cancer.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - AJCC staging system 1st edition
+    - AJCC staging system 2nd edition
+    - AJCC staging system 3rd edition
+    - AJCC staging system 4th edition
+    - AJCC staging system 5th edition
+    - AJCC staging system 6th edition
+    - AJCC staging system 7th edition
+    - AJCC staging system 8th edition
+    - Ann Arbor staging system
+    - COG Liver staging system
+    - COG Renal staging system
+    - Enneking MSTS staging system
+    - FIGO staging system
+    - IGCCCG staging system
+    - INRG staging system
+    - INSS staging system
+    - IRS staging system
+    - ISS staging system
+    - Masaoka staging system
+    - Unspecified staging system
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observations
+    description: A set of one or more more atomic observations about the cancer stage
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: CodeableConcept
+  description: A representation of a concept that may be defined by or mapped to one
+    or more codes in code systems (terminologies, ontologies, dictionaries, code sets,
+    etc) - but may also be defined by the provision of text.
+  columns:
+  - name: coding
+    description: A reference to a code defined by a terminology system
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: text
+    description: A human language representation of the concept represented by the
+      Coding.
+    type: string
+    examples:
+    - ''
+- name: Coding
+  description: A structured representation of a coded/enumerated data value, that
+    includes additional metadata about the code and code system.
+  columns:
+  - name: code
+    description: The symbol/value of the code, as defined by the code system.
+    type: string
+    constraints:
+    - required
+    examples:
+    - ''
+  - name: label
+    description: A human-readable name for the code, as defined by the code system.
+    type: string
+    examples:
+    - ''
+  - name: system
+    description: The URL of the code system where the code is defined.
+    type: string
+    constraints:
+    - required
+    examples:
+    - ''
+  - name: system_version
+    description: The version of the code system.
+    type: string
+    examples:
+    - ''
+  - name: value_set
+    description: The identifier of the enumeration / value set that the code is a
+      part of in the context of this element
+    type: string
+    examples:
+    - ''
+  - name: value_set_version
+    description: The version of the enuemration / value set the code is pulled from
+    type: string
+    examples:
+    - ''
+  - name: tag
+    description: original value  |  harmonized value  |
+    type: string
+    examples:
+    - ''
+- name: Diagnosis
+  description: A collection of characteristics that describe an abnormal condition
+    of the body as assessed at a point in time. May be used to capture information
+    about neoplastic and non-neoplastic conditions.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The subject of this diagnosis.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: age_at_diagnosis
+    description: The age in days of the individual at the time of diagnosis
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: diagnosis_date
+    description: When the diagnosis was made.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: condition
+    description: Code that captures the condition being diagnosed (e.g. ICD-O, ICD-10,
+      SNOMED, etc.)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: primary_site
+    description: The anatomical location of the primary condition
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: metastatic_site
+    description: The anatomical location(s) of metastatic disease
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: stage
+    description: The extent of a cancer in the body. Staging is usually based on the
+      size of the tumor, whether lymph nodes contain cancer, and whether the cancer
+      has spread from the original site to other parts of the body.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: grade
+    description: The degree of abnormality of cancer cells, a measure of differentiation,
+      the extent to which cancer cells are similar in appearance and function to healthy
+      cells of the same tissue type. The degree of differentiation often relates to
+      the clinical behavior of the particular tumor. Based on the microscopic findings,
+      tumor grade is commonly described by one of four degrees of severity. Histopathologic
+      grade of a tumor may be used to plan treatment and estimate the future course,
+      outcome, and overall prognosis of disease. Certain types of cancers, such as
+      soft tissue sarcoma, primary brain tumors, lymphomas, and breast have special
+      grading systems.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: morphology
+    description: Code that represents the histology of the disease using the third
+      edition of the International Classification of Diseases for Oncology, published
+      in 2000, used principally in tumor and cancer registries for coding the site
+      (topography) and the histology (morphology) of neoplasms.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - 8001/3
+    - 8002/3
+    - 8003/3
+    - 8004/3
+    - 8005/3
+  - name: disease_status
+    description: A term that refers to the nature and/or clinical outcome of a disease
+      (e.g., primary disease, metastatic disease, recurrent disease, etc.)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Initial Diagnosis
+    - Progressive Disease
+    - Recurrent Disease
+    - Residual Disease
+    - Unknown
+    - Not Reported
+  - name: prior_diagnosis
+    description: A reference to a prior cancer diagnosis.  In the case of relapse/recurrent
+      disease, this attribute may be populated with a reference to the initial diagnosis.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: method_of_diagnosis
+    description: The method used to confirm the patients malignant diagnosis
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Autopsy
+    - Biopsy
+    - Blood Draw
+    - Bone Marrow Aspirate
+    - Core Biopsy
+    - ..
+  - name: related_specimen
+    description: The specimen from which this diagnosis is made
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: primary_tumor_dimensional_measures
+    description: Observations about the current physical dimensions of the primary
+      tumor.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: supporting_observation
+    description: One or more observations that capture information relevant to this
+      condition or diagnosis.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: DimensionalObservation
+  description: A structured object that describes a single data item about the physical
+    dimensions  of an entity (e.g. length width, area), as generated through a point-in-time
+    observation or measurement.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of observation made - i.e. the feature or characteristic
+      that was observed, measured, estimated, etc.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_quantity
+    description: The result of the observation, encoded as a free-text Quantity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+- name: DimensionalObservationSet
+  description: A set of one or more discrete observations about the physical dimensions
+    of an object (e.g. length, width, area).
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation set described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating each of the Observations bundled
+      in the set.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observations
+    description: A set of one or more more atomic observations that are conceptually
+      or logically related - e.g. two components of some compound measurement (e.g.
+      the systolic and diastolic components of a blood pressure measurement), or a
+      panel of related measurements run and interpreted together on the same subject/specimen
+      (e.g. a blood panel, or separate dimensional measurements of a specimen).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: Document
+  description: A collection of information intented to be understood together as a
+    whole, and codified in human-readable form.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: document_type
+    description: The high-level type of the document (e.g.  'publication', 'pathology
+      report')
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: description
+    description: A free text description or summary of the report.
+    type: string
+    examples:
+    - ''
+  - name: focus
+    description: The entity that the report is primarily about
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: url
+    description: A URL/web address where the document can be accessed.
+    type: string
+    examples:
+    - ''
+- name: Entity
+  description: Any resource that has its own identifier
+  columns: []
+- name: EnvironmentalExposureObservation
+  description: A structured object that describes a single data item about an individual's
+    exposure to an environmental factor, as generated through a point-in-time observation,
+    measurement, or interpretation.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of environmental exposure observation made - i.e.
+      the feature or characteristic that was observed, measured, estimated, etc..
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - asbestos_exposure
+    - coal_dust_exposure
+    - radon_exposure
+    - respirable_crystalline_silica_exposure
+    - type_of_smoke_exposure
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_codeable_concept
+    description: The result of the observation, encoded as a CodeableConcept.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+- name: ExecutionConditionObservation
+  description: 'A structured object that describes how long certain parts on an activity
+    took to complete, as determined through a point-in-time observation or measurement.
+
+
+    Information describing the environmental conditions in which an activity, or a
+    specific part of an activity, was performed.'
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of environmental exposure observation made - i.e.
+      the feature or characteristic that was observed, measured, estimated, etc..
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_codeable_concept
+    description: The result of the observation, encoded as a CodeableConcept.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+- name: ExecutionTimeObservation
+  description: 'A structured object that describes how long certain parts on an activity
+    took to complete, as determined through a point-in-time observation or measurement.
+
+
+    Information describing the environmental conditions in which an activity, or a
+    specific part of an activity, was performed.'
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of environmental exposure observation made - i.e.
+      the feature or characteristic that was observed, measured, estimated, etc..
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_quantity
+    description: The result of the observation, encoded as a free-text Quantity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+- name: Exposure
+  description: Contact between an agent and a target. A state of contact or close
+    proximity to a medicinal product, chemical, pathogen, radioisotope or other substance.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    constraints:
+    - required
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: tobacco_exposure
+    description: Observations about an individual's exposure to tobacco.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: alcohol_exposure
+    description: Observations about an individual's exposure to alcohol.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: environmental_exposure
+    description: Observations about an individual's exposure to environmental substances
+      that may impact clinical outcomes.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: A reference to the Subject that is the subject of this Exposure
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: HistologicalCompositionObservation
+  description: An observation about characteristics of a specimen at a microscopic
+    level - typically related to its cellular or tissue composition. (e.g. how many
+    cells in the specimen are of a given type, or exhibit a particular cellular phenotype).
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of observation made - i.e. the feature or characteristic
+      that was observed, measured, estimated, etc..
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_quantity
+    description: The result of the observation, encoded as a free-text Quantity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+- name: HistologicalCompositionObservationSet
+  description: A set of one or more discrete observations that quantify the relative
+    or absolute composition of a specimen at cellular level - e.g. how many cells
+    in the specimen are of a given type, or exhibit a particular cellular phenotype.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    constraints:
+    - required
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation set described
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating each of the Observations bundled
+      in the set.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observations
+    description: A set of one or more more atomic observations that are conceptually
+      or logically related - e.g. two components of some compound measurement (e.g.
+      the systolic and diastolic components of a blood pressure measurement), or a
+      panel of related measurements run and interpreted together on the same subject/specimen
+      (e.g. a blood panel, or separate dimensional measurements of a specimen).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: Identifier
+  description: An Identifier is associated with a unique object or entity within a
+    given system.
+  columns:
+  - name: value
+    description: The value of the identifier, as defined by the system.
+    type: string
+    constraints:
+    - required
+    examples:
+    - ''
+  - name: system
+    description: The system or namespace that defines the identifier.
+    type: string
+    examples:
+    - ''
+  - name: type
+    description: A code that defines the type of the identifier.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: Observation
+  description: A structured object that describes a single data item about an entity,
+    as generated through a point-in-time observation, measurement, or interpretation.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - DimensionalMeasure
+    - TissueCompositionMeasure
+    - SpecimenQualityMeasure
+    - CellularCompositionMeasure
+    - TobbaccoExposureMeasure
+  - name: observation_type
+    description: The specific type of observation made - i.e. the feature or characteristic
+      that was observed, measured, estimated, etc..
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - tumor_tissue_area
+    - percentage_stroma
+    - a260_a280_ratio
+    - width_of_tumor
+    - time_between_excision_and_freezing
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_entity
+    description: The value of an observation
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_string
+    description: The result of the observation, encoded as a free-text string.
+    type: string
+    examples:
+    - ''
+  - name: value_integer
+    description: The result of the observation, encoded as a decimal.
+    type: string
+    examples:
+    - ''
+  - name: value_decimal
+    description: The result of the observation, encoded as a decimal.
+    type: string
+    examples:
+    - ''
+  - name: value_boolean
+    description: The result of the observation, encoded as a boolean.
+    type: string
+    examples:
+    - ''
+  - name: value_date_time
+    description: The result of the observation, encoded as a dateTime.
+    type: string
+    examples:
+    - ''
+  - name: value_quantity
+    description: The result of the observation, encoded as a free-text Quantity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_codeable_concept
+    description: The result of the observation, encoded as a CodeableConcept.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: ObservationSet
+  description: A structured object to hold related data items about an entity, as
+    generated through a point-in-time observation, measurement, or interpretation.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    constraints:
+    - required
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation set described
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - DimensionalMeasureSet
+    - TissueCompositionMeasureSet
+    - CellularCompositionMeasureSet
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating each of the Observations bundled
+      in the set.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observations
+    description: A set of one or more more atomic observations that are conceptually
+      or logically related - e.g. two components of some compound measurement (e.g.
+      the systolic and diastolic components of a blood pressure measurement), or a
+      panel of related measurements run and interpreted together on the same subject/specimen
+      (e.g. a blood panel, or separate dimensional measurements of a specimen).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: Organization
+  description: A grouping of people or organizations with a common purpose such as
+    a data coordinating center, an university, or an institute within a university
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    constraints:
+    - required
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: name
+    description: The full legal name by which the organization is known (e.g. 'National
+      Cancer Institute')
+    type: string
+    examples:
+    - ''
+  - name: alias
+    description: A secondary name for the organization such as a short name or abbreviation
+      (e.g. 'NCI')
+    type: string
+    examples:
+    - ''
+  - name: organization_type
+    description: The type of the organization (e.g. 'Cancer Genome Characterization
+      Center')
+    type: string
+    examples:
+    - ''
+- name: Quantity
+  description: A structured object to represent an amount of something (e.g., weight,
+    mass, length, duration of time) - including a value and unit.
+  columns:
+  - name: value_decimal
+    description: An amount, in the given units (if specified)
+    type: string
+    examples:
+    - ''
+  - name: value_codeable_concept
+    description: A coded value representing a quantity (e.g. "Adjacent (< or = 2cm)")
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: unit
+    description: A coded or free text (in the .text field) representation of the unit.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: ResearchProject
+  description: "A process where a researcher or organization plans and then executes\
+    \ a series of steps intended to increase the field of healthcare-related knowledge.\
+    \ \nThis includes studies of safety, efficacy, comparative effectiveness and other\
+    \ information about medications, devices, therapies and other interventional \n\
+    and investigative techniques. A ResearchProject involves the gathering of information\
+    \ about human or animal subjects."
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: name
+    description: An unabridged name of a research program, project, or study.
+    type: string
+    examples:
+    - ''
+  - name: name_shortened
+    description: An abbreviated name of a research program, project, or study.
+    type: string
+    examples:
+    - ''
+  - name: description
+    description: An unabridged description of a research program, project, or study.
+    type: string
+    examples:
+    - ''
+  - name: description_shortened
+    description: An abbreviated description of a research program, project, or study.
+    type: string
+    examples:
+    - ''
+  - name: sponsor
+    description: An entity that is responsible for the initiation, management, and/or
+      financing of a research project.
+    type: string
+    examples:
+    - ''
+  - name: date_started
+    description: The date when the research project began.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: date_ended
+    description: The date when the research project ended.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: primary_anatomic_site
+    description: The text term used to describe the general location of the malignant
+      disease, as categorized by the World Health Organization's (WHO) International
+      Classification of Diseases for Oncology (ICD-O).  In the context of ResearchProject,
+      this attribute captures the anatomic sites of research interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: url
+    description: A URL address for a resource that provides information about a research
+      program, project, or study.
+    type: string
+    examples:
+    - ''
+  - name: part_of
+    description: A reference to a parent ResearchProject (e.g. a link to the overarching
+      CPTAC ResearchProject from a substudy of CPTAC)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: research_project_type
+    description: The 'type' of ResearchProject represented (e.g. a broad-based Program
+      like 'CPTAC' or a more focused Project like 'CPTAC PDAC Discovery Study')
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - Program
+    - Project
+    - Clinical Trial
+  - name: associated_timepoint
+    description: A collection of timepoint observations that are relevant to research
+      projects (e.g. date of IACUC approval, date of IRB approval, date of embargo
+      end, etc.)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: ResearchSubject
+  description: "A research subject is the entity of interest in a research study,\
+    \ typically a human being or an animal, but can also be a device, group of humans\
+    \ or animals, \nor a tissue sample. Human research subjects are usually not traceable\
+    \ to a particular person to protect the subject\u2019s privacy."
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    constraints:
+    - required
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: description
+    description: A free text field to capture additional info/explanation about the
+      research subject.
+    type: string
+    examples:
+    - ''
+  - name: member_of_research_project
+    description: A reference to the Study(s) of which this ResearchSubject is a member
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: age_at_enrollment
+    description: The age in days when the Subject enrolled on the ResearchProject
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: primary_diagnosis_condition
+    description: The text term used to describe the type of malignant disease, as
+      categorized by the World Health Organization's (WHO) International Classification
+      of Diseases for Oncology (ICD-O).   This attribute represents the disease that
+      qualified the subject for inclusion on the ResearchProject
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Acinar Cell Neoplasms
+    - Adenomas and Adenocarcinomas
+    - Adnexal and Skin Appendage Neoplasms
+    - ''
+  - name: primary_diagnosis_site
+    description: The text term used to describe the primary site of disease, as categorized
+      by the World Health Organization's (WHO) International Classification of Diseases
+      for Oncology (ICD-O). This categorization groups cases into general categories.  This
+      attribute represents the primary site of disease that qualified the subject
+      for inclusion on the ResearchProject.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Accessory sinuses
+    - Adrenal gland
+    - Anus and anal canal
+    - ''
+  - name: primary_diagnosis
+    description: The diagnosis instance that qualified a subject for inclusion on
+      a ResearchProject
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: comorbid_diagnosis
+    description: One or more diagnosis instance that are comorbid with the primary_diagnosis
+      that qualified a subject for inclusion on a ResearchProject
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: index_timepoint
+    description: The text term used to describe the reference or anchor date used
+      for date obfuscation, where a single date is obscured by creating one or more
+      date ranges in relation to this date.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Diagnosis
+    - First Patient Visit
+    - First Treatment
+    - ''
+  - name: originating_site
+    description: The Organization at which a subject was enrolled on a ResearchProject.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: associated_subject
+    description: A reference to the Subject that is this ResearchSubject
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+- name: Specimen
+  description: Any material taken as a sample from a biological entity (living or
+    dead), or from a physical object or the environment. Specimens are usually collected
+    as an example of their kind, often for use in some investigation.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: description
+    description: A free text field to capture additional information or explanation
+      about the specimen.
+    type: string
+    examples:
+    - ''
+  - name: specimen_type
+    description: The high-level type of the specimen, based on its derivation provenance
+      (i.e. how far removed it is from the original sample extracted from a source).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Fresh Specimen
+    - Portion
+    - Aliquot
+    - Analyte
+    - Slide
+  - name: analyte_type
+    description: For specimens of type 'analyte' (or an 'aliquot' derived from an
+      analyte), this is the category of chemcial the analyte of interest represents
+      (e.g. DNA, RNA)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - DNA
+    - FFPE DNA
+    - GenomePlex (Rubicon) Amplified DNA
+    - Repli-G (Qiagen) DNA
+    - RNA
+    - FFPE RNA
+  - name: associated_project
+    description: The Project associated with the specimen.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: data_provider
+    description: The organization (e.g.a laboratory, processing center, or research
+      site) that provided data associated with a specimen.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: source_material_type
+    description: The general kind of material from which the specimen was derived.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Tissue
+    - Blood
+    - Tumor Aspirate
+    - Cell Line
+    - Expanded Next Generation Cancer Model
+    - Pleural Effusion
+    - Xenograft Tissue
+  - name: parent_specimen
+    description: An existing specimen from which the specimen of interest was directly
+      derived (i.e its immediate parent specimen).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: source_subject
+    description: A specific Subject from which the specimen was directly or indirectly
+      derived.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: tumor_status_at_collection
+    description: The status of the tumor at the time the specimen was collected (e.g.
+      if it was primary, recurrent, metastatic, etc).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Additional Primary
+    - Local recurrence
+    - Metastatic
+    - NOS
+    - Premalignant
+    - Primary
+    - Recurrent
+    - Xenograft
+  - name: creation_activity
+    description: The activity through which a specimen was created, by removing material
+      from an biological subject, or deriving material from an existing specimen.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: processing_activity
+    description: An activity that modifies the physical structure, composition, or
+      state of a specimen.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: storage_activity
+    description: An activity that results in the storage or maintenance of a specimen
+      in a particular location, container, or state.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: transport_activity
+    description: An activity through which the specimen is transported between locations.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: contained_in
+    description: A physical container in which a specimen is presently held or attached
+      -  as storage for future use,  a substrate for growth (e.g. a cell culture dish),
+      or a vessel to enable analysis (e.g. a microscope slide or 96-well plate)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: dimensional_measures
+    description: Observations about the current physical dimensions of an object (e.g.
+      length, width, area).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: quantity_measure
+    description: An observation related to the present quantity of a specimen - e.g.
+      its weight, volume, or analyte concentration.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: quality_measure
+    description: An observation about characteristics of a specimen that are indicative
+      of its quality or suitability for use.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: cellular_composition_type
+    description: A term describing the type of cell or cellular material comprising
+      a specimen.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - 2D Classical Conditionally Reprogrammed Cells
+    - Adherent Cell Line
+    - Bone Marrow Components
+    - Buccal Cells
+    - Buffy Coat
+    - Derived Cell Line
+    - Granulocytes
+    - Pleural Effusion
+    - Human Original Cells
+    - Liquid Suspension Cell Line
+  - name: histological_composition_measures
+    description: A set of one or more observations that quantify the relative or absolute
+      composition of a specimen at cellular level - e.g. how many cells in the specimen
+      are of a given type, or exhibit a particular cellular phenotype.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: general_tissue_pathology
+    description: The high-level kind of tissue collected when generating a specimen,
+      based on its disease status or proximity to tumor tissue (e.g. is it normal,
+      abnormal, tumor, tumor-adjacent).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Tumor
+    - Normal
+    - Abnormal
+    - Peritumoral
+    - not applicable
+  - name: specific_tissue_pathology
+    description: A term describing the specific pathology exhibited by the tissue
+      comprising a specimen.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Non cancerous tissue
+    - Lung Cancer (all types)
+    - CNS, medulloblastoma
+    - 0
+    - 1
+    - 2
+    - Melanocytic hyperplasia
+    - Atypical melanocytic proliferation
+    - Melanoma in situ, superficial spreading
+  - name: preinvasive_tissue_morphology
+    description: A term describing the specific pathology exhibited by pre-invasive
+      tissue comprising a specimen.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: morphology_pathologically_confirmed
+    description: A flag indicating whether the histologic assessment of specific morphology
+      was confirmed by pathologist review.
+    type: string
+    examples:
+    - ''
+  - name: morphology_assessor_role
+    description: A term describing the role of the person who histologically assessed
+      the specific tissue morphology of a specimen
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Pathologist
+    - Research Scientist
+    - Other
+    - Unknown
+  - name: morphology_assessment_method
+    description: The general method used to assess a specimens specific tissue morphology
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Digital
+    - Microscopy
+    - Other
+    - Unknown
+  - name: degree_of_dysplasia
+    description: A term describing the nature/extent of abnormal cells  that are not
+      cancer, as observed upon microscopic assessment of a specimen. Records the degree
+      of dysplasia for the cyst or lesion under consideration.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Normal or basal cell hyperplasia or metaplasia
+    - Mild dysplasia
+    - Moderate dysplasia
+    - Severe dysplasia
+    - Carcinoma in Situ
+    - Unknown
+  - name: dysplasia_fraction
+    description: Resulting value to represent the number of pieces of dysplasia divided
+      by the total number of pieces.
+    type: string
+    examples:
+    - ''
+  - name: related_document
+    description: A reference to an external document that is about or related to the
+      specimen (e.g. a publication related to the study it is a part of, pathology
+      report containing additional details about it, protocol describing how it was
+      collected)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: section_location
+    description: The location in a parent specimen from which a section/portion was
+      excised (e.g. top, middle, bottom)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Top
+    - Bottom
+    - Unknown
+  - name: derived_product
+    description: A 'living' biologically active product that was derived from the
+      specimen (e.g. a cell culture, tissue culture, or organoid)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: distance_from_paired_specimen
+    description: The observed distance in the body of the specimen from a 'paired
+      specimen' at the time of collection. (e.g. the distance between the in vivo
+      location of a tumor tissue specimen and its paired normal specimen)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: SpecimenContainer
+  description: A vessel in which a specimen is held or to which it is attached - for
+    storage or as a substrate for growth (e.g. a cell culture dish) or analysis (e.g.
+    a microscope slide or 96-well plate)
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: container_type
+    description: The kind of the container.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Capillary blood collection tube
+    - Sputum specimen container
+    - Cell culture flask
+    - Glass slide
+  - name: container_number
+    description: Informal number by which the container is referenced  or identified
+      (e.g. a slide number, or a well number in a plate)
+    type: string
+    examples:
+    - ''
+  - name: additive
+    description: A material substance added to the container (typically to support
+      the primary contained object - e.g. culture media to support cell growth)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - DMEM
+    - DMEM+Serum
+    - RPMI
+    - RPMI+Serum
+  - name: parent_container
+    description: A larger container of which this container is a part (e.g. the complete
+      96-well plate of which a single well is a part)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: SpecimenCreationActivity
+  description: The process of creating a specimen. This may occur through observing
+    and/or collecting material from an biological source or natural setting, or through
+    derivation from an existing specimen (e.g. via portioning or aliquoting).
+  columns:
+  - name: activity_type
+    description: The high-level type of creation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Collection from Source
+    - Derivation from Specimen
+  - name: date_started
+    description: The date when the activity began (in this case, a specimen creation
+      event).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: date_ended
+    description: The date when the activity ended (in this case, a specimen creation
+      event).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: collection_method_type
+    description: The type of method applied in collecting a sample from its original
+      source.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Anterior Resection of Rectum
+    - Ascites Drainage
+    - Excisional Biopsy
+    - Specimen Pooling
+  - name: derivation_method_type
+    description: The type of method applied to derive a new specimen from an existing
+      one.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Vibratome
+    - Cryosectioning
+    - Tissuemolds
+    - Slidingmicrotome
+    - Sectioning
+    - Other
+    - Unknown
+    - NotReported
+  - name: additive
+    description: A type of material or reagent used applied as input when creating
+      a specimen.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: collection_site
+    description: The anatomic site from which a specimen was collected.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Abdomen
+    - Abdominal Wall
+    - Acetabulum
+  - name: quantity_collected
+    description: The quantity of material in the specimen as originally collected
+      from its original source material (prior to downstream portioning or processing)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: execution_time_observation
+    description: Information describing how long certain parts on an activity took
+      to complete.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: execution_condition_observation
+    description: Information describing the environmental conditions in which an activity,
+      or a specific part of an activity, was performed.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: specimen_order
+    description: A numeric value that represents the sequential order of this creation
+      activity relative to those producing other specimens from the same source material
+      or parent specimen.
+    type: string
+    examples:
+    - ''
+- name: SpecimenQualityObservation
+  description: A structured object that describes a characteristic of a specimen indicative
+    of its quality or suitability for use, as generated through a point-in-time observation
+    or measurement.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of observation made - i.e. the feature or characteristic
+      that was observed, measured, estimated, etc..
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_quantity
+    description: The result of the observation, encoded as a free-text Quantity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+- name: SpecimenQuantityObservation
+  description: A structured object that describes a single data item about the quantity
+    of an entity, as generated through a point-in-time observation or measurement.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of observation made - i.e. the feature or characteristic
+      that was observed, measured, estimated, etc..
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_quantity
+    description: The result of the observation, encoded as a free-text Quantity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - ''
+- name: SpecimenProcessingActivity
+  description: An activity that modifies the physical structure, composition, or state
+    of a specimen. Unlike SpecimenCreation, SpecimenProcessing activities do not result
+    in the generation of new entities - they take a single specimen as input, and
+    output that same specimen.
+  columns:
+  - name: activity_type
+    description: The high-level type of processing activity
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Fixation
+    - Freezing
+    - Mounting
+    - Preservation
+  - name: date_started
+    description: The date when the activity began (in this case, a specimen processing
+      event).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: date_ended
+    description: The date when the activity began (in this case, a specimen processing
+      event).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: duration
+    description: The length of time over which the activity was performed.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: method_type
+    description: A specific type of method or procedure performed to process the specimen
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Snap Freezing
+    - Cryopreservation in liquid nitrogen (dead tissue)
+    - Cryopreservation in dry ice (dead tissue)
+    - Formalin fixed paraffin embedded (FFPE)
+    - Formalin fixed-unbuffered
+    - Formalin fixed-buffered
+    - OCT
+  - name: additive
+    description: A type of material or reagent used as input when processing the specimen
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Formalin
+  - name: execution_time_observation
+    description: Information describing how long certain parts on an activity took
+      to complete.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: execution_condition_observation
+    description: Information describing the environmental conditions in which an activity,
+      or a specific part of an activity, was performed.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: SpecimenStorageActivity
+  description: "An activity in which a specimen is stored or maintained in a particular\
+    \ location, container, or state. Unlike 'processing' activities, storage does\
+    \ not alter the \nintrinsic physical nature of a specimen."
+  columns:
+  - name: date_started
+    description: The date when the activity began (in this case, a storage event).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: date_ended
+    description: The date when the activity ended (in this case, a storage event).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: duration
+    description: The length of time over which the activity was performed.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: method_type
+    description: A specific type of method or procedure performed to store the specimen
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ambient temperature
+    - cut slide
+    - fresh
+    - frozen at -70C
+    - frozen at -150C
+    - frozen in liquid nitrogen
+    - frozen in vapor phase
+    - paraffin block
+    - RNAlater at 4C
+  - name: container
+    description: A container in which the specimen is held or affixed during its storage.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: SpecimenTransportActivity
+  description: An activity through which a specimen is transported between locations
+    or organizations.
+  columns:
+  - name: date_started
+    description: The date when the activity began (in this case, a transport event).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: date_ended
+    description: The date when the activity ended (in this case, a transport event).
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: duration
+    description: The length of time over which the activity was performed.
+    type: string
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: transport_origin
+    description: An organization (facility, site, lab, etc) from which the specimen
+      was transported as a result of the activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: transport_destination
+    description: An organization (facility, site, lab, etc) to which the specimen
+      is delivered as a result of the activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: execution_condition_observation
+    description: Information describing the environmental conditions in which an activity,
+      or a specific part of an activity, was performed.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: Subject
+  description: Demographics and other administrative information about an individual
+    or animal receiving care or other health-related services.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    constraints:
+    - required
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: species
+    description: The scientific binomial name for the species of the subject (e.g.
+      Homo sapiens, Mus musculus, etc.)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Homo sapiens
+    - Canis familiaris
+    - Mus musculus
+  - name: breed
+    description: A label given to a group of animals homogeneous in appearance and
+      other characteristics that distinguish it from other animals of the same species.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Affenpinscher
+    - Afghan Hound
+    - Airedale Terrier
+    - Akita
+  - name: sex
+    description: The biologic character or quality that distinguishes male and female
+      from one another as expressed by analysis of the person's gonadal, morphologic
+      (internal and external), chromosomal, and hormonal characteristics.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Female
+    - Intersex
+    - Male
+    - Not Reported
+    - Unknown
+    - Unspecified
+  - name: ethnicity
+    description: An individual's self-described social and cultural grouping, specifically
+      whether an individual describes themselves as Hispanic or Latino. The provided
+      values are based on the categories defined by the U.S. Office of Management
+      and Business and used by the U.S. Census Bureau
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Hispanic or Latino
+    - Not Allowed To Collect
+    - Not Hispanic or Latino
+    - Not Reported
+    - Unknown
+  - name: race
+    description: An arbitrary classification of a taxonomic group that is a division
+      of a species. It usually arises as a consequence of geographical isolation within
+      a species and is characterized by shared heredity, physical attributes and behavior,
+      and in the case of humans, by common history, nationality, or geographic distribution.
+      The provided values are based on the categories defined by the U.S. Office of
+      Management and Business and used by the U.S. Census Bureau.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - American Indian or Alaska Native
+    - Asian
+    - Black or African American
+    - Native Hawaiian or other Pacific Islander
+    - Not Allowed To Collect
+    - Not Reported
+    - Unknown
+    - White
+  - name: year_of_birth
+    description: Numeric value to represent the calendar year in which an individual
+      was born.
+    type: string
+    examples:
+    - ''
+  - name: vital_status
+    description: Coded value indicating the state or condition of being living or
+      deceased; also includes the case where the vital status is unknown.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Alive
+    - Dead
+    - Unknown
+    - Not Reported
+  - name: age_at_death
+    description: The age of an individual at the time of death, expressed in days
+      since birth
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: year_of_death
+    description: Numeric value to represent the calendar year in which an individual
+      died.
+    type: string
+    examples:
+    - ''
+  - name: cause_of_death
+    description: Coded value indicating the circumstance or condition that results
+      in the death of the subject.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Cancer Related
+    - Cardiovascular Disorder, NOS
+    - End-stage Renal Disease
+    - ''
+- name: Substance
+  description: A type of material substance, or instance thereof,  as used in a particular
+    application. May include information about the role the substance played in a
+    particular application.
+  columns:
+  - name: substance_type
+    description: The specific type of the substance - at as granular a level as possible.
+      May be a specific chemical compound, or the name of a formulation/preparation
+      made up of many compounds.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - toluene
+    - formalin
+    - DMEM
+  - name: role
+    description: A role played by the substance in a particular application (e.g.
+      the role of a lysis buffer when applied in a specimen creation activity, or
+      the role of fixative when applied in specimen processing)
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - lysis buffer
+    - fixative
+    - mounting medium
+    - collection media
+  - name: substance_quantity
+    description: The quantity of substance this instance stands for.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: TimePoint
+  description: A structured representation of a single point in time that allows direct/explicit
+    declaration as a dateTime, specification in terms of offset from a defined index,
+    or description of an event type as a proxy for the time point when it occurred.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: date_time
+    description: An explicitly specified timepoint described in terms of a date and
+      optionally a time on that date.
+    type: string
+    examples:
+    - ''
+  - name: index_time_point
+    description: Another TimePoint from which this point is offset.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: offset_from_index
+    description: A quantity of time that, together with the index date or event, can
+      be used to derive a specific timepoint.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: event_type
+    description: An event that occurred at the point in time specified by this TimePoint.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: TimePeriod
+  description: A period of time between a start and end time point.
+  columns:
+  - name: 'period_start
+
+      start'
+    description: When a period of time started.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: 'period_end
+
+      end'
+    description: When a period of time ended.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: TobaccoExposureObservation
+  description: A structured object that describes a single data item about an individual's
+    exposure to tobacco, as generated through a point-in-time observation, measurement,
+    or interpretation.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of tobacco exposure observation made - i.e. the
+      feature or characteristic that was observed, measured, estimated, etc..
+    type: number(id)
+    constraints:
+    - foreign_key
+    - required
+    examples:
+    - cigarettes_per_day
+    - environmental_tobacco_smoke_exposure
+    - pack_years_smoked
+    - smoking_frequency
+    - time_between_waking_and_first_smoke
+    - tobacco_smoking_onset_year
+    - tobacco_smoking_quit_year
+    - tobacco_smoking_status
+    - type_of_tobacco_used
+    - years_smoked
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: value_integer
+    description: The result of the observation, encoded as an integer.
+    type: string
+    examples:
+    - ''
+  - name: value_codeable_concept
+    description: The result of the observation, encoded as a CodeableConcept.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+- name: Treatment
+  description: Represent medication administration or other treatment types.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: identifier
+    description: A 'business' identifier or accession number for the entity, typically
+      as provided by an external system or authority, that are globally unique and
+      persist across implementing systems. Also, since these identifiers are created
+      outside the information system through a specific business process, the Identifier
+      type has additional attributes to capture this additional metadata so the actual
+      identifier values are qualified by the context that created those values. This
+      additional context allows "identifier" instances to be transmitted as business
+      data across systems while still being able to trace them back to the system
+      of origin.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: treatment_for_diagnosis
+    description: The diagnosis for which this treatment is intended.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: concurrent_treatment
+    description: Treatment instance(s) that are concurrent with this treatment.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: treatment_type
+    description: The type of treatment administered, which may include medication/therapeutics
+      or other procedures.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Ablation
+    - Radiofrequency
+    - Stem Cell Transplantation
+    - Ablation, Cryo Ablation
+    - Ethanol Injection Ablation
+    - Microwave Ablation
+  - name: subject
+    description: The subject (person, animal, model system) to which the treatment
+      was administered.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: date_started
+    description: The timepoint at which the treatment started.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: date_ended
+    description: The timepoint at which the treatment ended.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: treatment_end_reason
+    description: The reason the treatment ended.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Adverse Event Course of Therapy Completed
+    - Death
+    - Disease Progression
+    - Other
+  - name: regimen
+    description: The regimen or line of therapy
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: therapeutic_agent
+    description: One or more therapeutic agents that are administered as part of this
+      treatment.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: number_of_cycles
+    description: The number of treatment cycles the subject received.
+    type: string
+    examples:
+    - ''
+  - name: treatment_frequency
+    description: The frequency of using the substance described by this instance.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Every Hour
+    - Five Times Daily
+    - Four Times Daily
+    - Three Times Daily
+  - name: treatment_anatomic_site
+    description: The anatomical site that the treatment targets.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+  - name: treatment_intent
+    description: The medical intent of the treatment.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Adjuvant
+    - Cure
+    - Palliative
+  - name: treatment_effect
+    description: The effect of a treatment on the diagnosis or tumor.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Complete Necrosis (No Viable Tumor)
+    - No Necrosis
+  - name: treatment_outcome
+    description: The final outcome of the treatment.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - Complete Response
+    - Mixed Response
+    - No Measurable Disease
+    - No Response
+    - Partial Response
+    - Persistent Disease
+  - name: treatment_dose
+    description: The amount of the treatment given.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples:
+    - ''
+relationships:
+- join: AlcoholExposureObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each AlcoholExposureObservation references a CodeableConcept.
+- join: AlcoholExposureObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each AlcoholExposureObservation references a CodeableConcept.
+- join: AlcoholExposureObservation.method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each AlcoholExposureObservation references a CodeableConcept.
+- join: AlcoholExposureObservation.focus = Entity.id
+  cardinality: many-to-one
+  description: Each AlcoholExposureObservation references a Entity.
+- join: AlcoholExposureObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each AlcoholExposureObservation references a Subject.
+- join: AlcoholExposureObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each AlcoholExposureObservation references a Organization.
+- join: AlcoholExposureObservation.value_codeable_concept = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each AlcoholExposureObservation references a CodeableConcept.
+- join: BodySite.site = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each BodySite references a CodeableConcept.
+- join: BodySite.qualifier = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each BodySite references a CodeableConcept.
+- join: BiologicProduct.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each BiologicProduct references a Identifier.
+- join: BiologicProduct.product_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each BiologicProduct references a CodeableConcept.
+- join: CancerGradeObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerGradeObservation references a CodeableConcept.
+- join: CancerGradeObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerGradeObservation references a CodeableConcept.
+- join: CancerGradeObservation.method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerGradeObservation references a CodeableConcept.
+- join: CancerGradeObservation.focus = Entity.id
+  cardinality: many-to-one
+  description: Each CancerGradeObservation references a Entity.
+- join: CancerGradeObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each CancerGradeObservation references a Subject.
+- join: CancerGradeObservation.value_codeable_concept = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerGradeObservation references a CodeableConcept.
+- join: CancerGradeObservationSet.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerGradeObservationSet references a CodeableConcept.
+- join: CancerGradeObservationSet.focus = Entity.id
+  cardinality: one-to-many
+  description: Each CancerGradeObservationSet references a Entity.
+- join: CancerGradeObservationSet.subject = Subject.id
+  cardinality: many-to-one
+  description: Each CancerGradeObservationSet references a Subject.
+- join: CancerGradeObservationSet.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each CancerGradeObservationSet references a CodeableConcept.
+- join: CancerGradeObservationSet.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each CancerGradeObservationSet references a Organization.
+- join: CancerGradeObservationSet.observations = CancerGradeObservation.id
+  cardinality: one-to-many
+  description: Each CancerGradeObservationSet references a CancerGradeObservation.
+- join: CancerStageObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerStageObservation references a CodeableConcept.
+- join: CancerStageObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerStageObservation references a CodeableConcept.
+- join: CancerStageObservation.method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerStageObservation references a CodeableConcept.
+- join: CancerStageObservation.focus = Entity.id
+  cardinality: many-to-one
+  description: Each CancerStageObservation references a Entity.
+- join: CancerStageObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each CancerStageObservation references a Subject.
+- join: CancerStageObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each CancerStageObservation references a Organization.
+- join: CancerStageObservation.value_codeable_concept = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerStageObservation references a CodeableConcept.
+- join: CancerStageObservationSet.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each CancerStageObservationSet references a CodeableConcept.
+- join: CancerStageObservationSet.focus = Entity.id
+  cardinality: one-to-many
+  description: Each CancerStageObservationSet references a Entity.
+- join: CancerStageObservationSet.subject = Subject.id
+  cardinality: many-to-one
+  description: Each CancerStageObservationSet references a Subject.
+- join: CancerStageObservationSet.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each CancerStageObservationSet references a CodeableConcept.
+- join: CancerStageObservationSet.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each CancerStageObservationSet references a Organization.
+- join: CancerStageObservationSet.observations = CancerStageObservation.id
+  cardinality: one-to-many
+  description: Each CancerStageObservationSet references a CancerStageObservation.
+- join: CodeableConcept.coding = Coding.id
+  cardinality: one-to-many
+  description: Each CodeableConcept references a Coding.
+- join: Diagnosis.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each Diagnosis references a Identifier.
+- join: Diagnosis.subject = Subject.id
+  cardinality: many-to-one
+  description: Each Diagnosis references a Subject.
+- join: Diagnosis.age_at_diagnosis = Quantity.id
+  cardinality: many-to-one
+  description: Each Diagnosis references a Quantity.
+- join: Diagnosis.diagnosis_date = TimePoint.id
+  cardinality: many-to-one
+  description: Each Diagnosis references a TimePoint.
+- join: Diagnosis.condition = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Diagnosis references a CodeableConcept.
+- join: Diagnosis.primary_site = BodySite.id
+  cardinality: one-to-many
+  description: Each Diagnosis references a BodySite.
+- join: Diagnosis.metastatic_site = BodySite.id
+  cardinality: one-to-many
+  description: Each Diagnosis references a BodySite.
+- join: Diagnosis.stage = CancerStageObservationSet.id
+  cardinality: one-to-many
+  description: Each Diagnosis references a CancerStageObservationSet.
+- join: Diagnosis.grade = CancerGradeObservationSet.id
+  cardinality: one-to-many
+  description: Each Diagnosis references a CancerGradeObservationSet.
+- join: Diagnosis.morphology = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Diagnosis references a CodeableConcept.
+- join: Diagnosis.disease_status = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Diagnosis references a CodeableConcept.
+- join: Diagnosis.prior_diagnosis = Diagnosis.id
+  cardinality: many-to-one
+  description: Each Diagnosis references a Diagnosis.
+- join: Diagnosis.method_of_diagnosis = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Diagnosis references a CodeableConcept.
+- join: Diagnosis.related_specimen = Specimen.id
+  cardinality: one-to-many
+  description: Each Diagnosis references a Specimen.
+- join: Diagnosis.primary_tumor_dimensional_measures = DimensionalObservationSet.id
+  cardinality: many-to-one
+  description: Each Diagnosis references a DimensionalObservationSet.
+- join: Diagnosis.supporting_observation = Observation.id
+  cardinality: one-to-many
+  description: Each Diagnosis references a Observation.
+- join: DimensionalObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each DimensionalObservation references a CodeableConcept.
+- join: DimensionalObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each DimensionalObservation references a CodeableConcept.
+- join: DimensionalObservation.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each DimensionalObservation references a CodeableConcept.
+- join: DimensionalObservation.focus = Entity.id
+  cardinality: one-to-many
+  description: Each DimensionalObservation references a Entity.
+- join: DimensionalObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each DimensionalObservation references a Subject.
+- join: DimensionalObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each DimensionalObservation references a Organization.
+- join: DimensionalObservation.value_quantity = Quantity.id
+  cardinality: many-to-one
+  description: Each DimensionalObservation references a Quantity.
+- join: DimensionalObservationSet.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each DimensionalObservationSet references a CodeableConcept.
+- join: DimensionalObservationSet.focus = Entity.id
+  cardinality: one-to-many
+  description: Each DimensionalObservationSet references a Entity.
+- join: DimensionalObservationSet.subject = Subject.id
+  cardinality: many-to-one
+  description: Each DimensionalObservationSet references a Subject.
+- join: DimensionalObservationSet.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each DimensionalObservationSet references a CodeableConcept.
+- join: DimensionalObservationSet.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each DimensionalObservationSet references a Organization.
+- join: DimensionalObservationSet.observations = DimensionalObservation.id
+  cardinality: one-to-many
+  description: Each DimensionalObservationSet references a DimensionalObservation.
+- join: Document.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each Document references a Identifier.
+- join: Document.document_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Document references a CodeableConcept.
+- join: Document.focus = Entity.id
+  cardinality: many-to-one
+  description: Each Document references a Entity.
+- join: EnvironmentalExposureObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each EnvironmentalExposureObservation references a CodeableConcept.
+- join: EnvironmentalExposureObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each EnvironmentalExposureObservation references a CodeableConcept.
+- join: EnvironmentalExposureObservation.method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each EnvironmentalExposureObservation references a CodeableConcept.
+- join: EnvironmentalExposureObservation.focus = Entity.id
+  cardinality: many-to-one
+  description: Each EnvironmentalExposureObservation references a Entity.
+- join: EnvironmentalExposureObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each EnvironmentalExposureObservation references a Subject.
+- join: EnvironmentalExposureObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each EnvironmentalExposureObservation references a Organization.
+- join: EnvironmentalExposureObservation.value_codeable_concept = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each EnvironmentalExposureObservation references a CodeableConcept.
+- join: ExecutionConditionObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ExecutionConditionObservation references a CodeableConcept.
+- join: ExecutionConditionObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ExecutionConditionObservation references a CodeableConcept.
+- join: ExecutionConditionObservation.method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ExecutionConditionObservation references a CodeableConcept.
+- join: ExecutionConditionObservation.focus = Entity.id
+  cardinality: many-to-one
+  description: Each ExecutionConditionObservation references a Entity.
+- join: ExecutionConditionObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each ExecutionConditionObservation references a Subject.
+- join: ExecutionConditionObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each ExecutionConditionObservation references a Organization.
+- join: ExecutionConditionObservation.value_codeable_concept = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ExecutionConditionObservation references a CodeableConcept.
+- join: ExecutionTimeObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ExecutionTimeObservation references a CodeableConcept.
+- join: ExecutionTimeObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ExecutionTimeObservation references a CodeableConcept.
+- join: ExecutionTimeObservation.method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ExecutionTimeObservation references a CodeableConcept.
+- join: ExecutionTimeObservation.focus = Entity.id
+  cardinality: many-to-one
+  description: Each ExecutionTimeObservation references a Entity.
+- join: ExecutionTimeObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each ExecutionTimeObservation references a Subject.
+- join: ExecutionTimeObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each ExecutionTimeObservation references a Organization.
+- join: ExecutionTimeObservation.value_quantity = Quantity.id
+  cardinality: many-to-one
+  description: Each ExecutionTimeObservation references a Quantity.
+- join: Exposure.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each Exposure references a Identifier.
+- join: Exposure.tobacco_exposure = TobaccoExposureObservation.id
+  cardinality: one-to-many
+  description: Each Exposure references a TobaccoExposureObservation.
+- join: Exposure.alcohol_exposure = AlcoholExposureObservation.id
+  cardinality: one-to-many
+  description: Each Exposure references a AlcoholExposureObservation.
+- join: Exposure.environmental_exposure = EnvironmentalExposureObservation.id
+  cardinality: one-to-many
+  description: Each Exposure references a EnvironmentalExposureObservation.
+- join: Exposure.subject = Subject.id
+  cardinality: many-to-one
+  description: Each Exposure references a Subject.
+- join: HistologicalCompositionObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each HistologicalCompositionObservation references a CodeableConcept.
+- join: HistologicalCompositionObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each HistologicalCompositionObservation references a CodeableConcept.
+- join: HistologicalCompositionObservation.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each HistologicalCompositionObservation references a CodeableConcept.
+- join: HistologicalCompositionObservation.focus = Entity.id
+  cardinality: one-to-many
+  description: Each HistologicalCompositionObservation references a Entity.
+- join: HistologicalCompositionObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each HistologicalCompositionObservation references a Subject.
+- join: HistologicalCompositionObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each HistologicalCompositionObservation references a Organization.
+- join: HistologicalCompositionObservation.value_quantity = Quantity.id
+  cardinality: many-to-one
+  description: Each HistologicalCompositionObservation references a Quantity.
+- join: HistologicalCompositionObservationSet.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each HistologicalCompositionObservationSet references a CodeableConcept.
+- join: HistologicalCompositionObservationSet.focus = Entity.id
+  cardinality: one-to-many
+  description: Each HistologicalCompositionObservationSet references a Entity.
+- join: HistologicalCompositionObservationSet.subject = Subject.id
+  cardinality: many-to-one
+  description: Each HistologicalCompositionObservationSet references a Subject.
+- join: HistologicalCompositionObservationSet.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each HistologicalCompositionObservationSet references a CodeableConcept.
+- join: HistologicalCompositionObservationSet.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each HistologicalCompositionObservationSet references a Organization.
+- join: HistologicalCompositionObservationSet.observations = HistologicalCompositionObservation.id
+  cardinality: one-to-many
+  description: Each HistologicalCompositionObservationSet references a HistologicalCompositionObservation.
+- join: Identifier.type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Identifier references a CodeableConcept.
+- join: Observation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Observation references a CodeableConcept.
+- join: Observation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Observation references a CodeableConcept.
+- join: Observation.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each Observation references a CodeableConcept.
+- join: Observation.focus = Entity.id
+  cardinality: one-to-many
+  description: Each Observation references a Entity.
+- join: Observation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each Observation references a Subject.
+- join: Observation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each Observation references a Organization.
+- join: Observation.value_entity = Entity.id
+  cardinality: many-to-one
+  description: Each Observation references a Entity.
+- join: Observation.value_quantity = Quantity.id
+  cardinality: many-to-one
+  description: Each Observation references a Quantity.
+- join: Observation.value_codeable_concept = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Observation references a CodeableConcept.
+- join: ObservationSet.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ObservationSet references a CodeableConcept.
+- join: ObservationSet.focus = Entity.id
+  cardinality: one-to-many
+  description: Each ObservationSet references a Entity.
+- join: ObservationSet.subject = Subject.id
+  cardinality: many-to-one
+  description: Each ObservationSet references a Subject.
+- join: ObservationSet.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each ObservationSet references a CodeableConcept.
+- join: ObservationSet.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each ObservationSet references a Organization.
+- join: ObservationSet.observations = Observation.id
+  cardinality: one-to-many
+  description: Each ObservationSet references a Observation.
+- join: Organization.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each Organization references a Identifier.
+- join: Quantity.value_codeable_concept = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Quantity references a CodeableConcept.
+- join: Quantity.unit = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Quantity references a CodeableConcept.
+- join: ResearchProject.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each ResearchProject references a Identifier.
+- join: ResearchProject.date_started = TimePoint.id
+  cardinality: many-to-one
+  description: Each ResearchProject references a TimePoint.
+- join: ResearchProject.date_ended = TimePoint.id
+  cardinality: many-to-one
+  description: Each ResearchProject references a TimePoint.
+- join: ResearchProject.primary_anatomic_site = BodySite.id
+  cardinality: one-to-many
+  description: Each ResearchProject references a BodySite.
+- join: ResearchProject.part_of = ResearchProject.id
+  cardinality: one-to-many
+  description: Each ResearchProject references a ResearchProject.
+- join: ResearchProject.research_project_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ResearchProject references a CodeableConcept.
+- join: ResearchProject.associated_timepoint = TimePoint.id
+  cardinality: one-to-many
+  description: Each ResearchProject references a TimePoint.
+- join: ResearchSubject.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each ResearchSubject references a Identifier.
+- join: ResearchSubject.member_of_research_project = ResearchProject.id
+  cardinality: many-to-one
+  description: Each ResearchSubject references a ResearchProject.
+- join: ResearchSubject.age_at_enrollment = Quantity.id
+  cardinality: many-to-one
+  description: Each ResearchSubject references a Quantity.
+- join: ResearchSubject.primary_diagnosis_condition = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ResearchSubject references a CodeableConcept.
+- join: ResearchSubject.primary_diagnosis_site = BodySite.id
+  cardinality: many-to-one
+  description: Each ResearchSubject references a BodySite.
+- join: ResearchSubject.primary_diagnosis = Diagnosis.id
+  cardinality: one-to-many
+  description: Each ResearchSubject references a Diagnosis.
+- join: ResearchSubject.comorbid_diagnosis = Diagnosis.id
+  cardinality: one-to-many
+  description: Each ResearchSubject references a Diagnosis.
+- join: ResearchSubject.index_timepoint = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each ResearchSubject references a CodeableConcept.
+- join: ResearchSubject.originating_site = Organization.id
+  cardinality: many-to-one
+  description: Each ResearchSubject references a Organization.
+- join: ResearchSubject.associated_subject = Subject.id
+  cardinality: many-to-one
+  description: Each ResearchSubject references a Subject.
+- join: Specimen.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each Specimen references a Identifier.
+- join: Specimen.specimen_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.analyte_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.associated_project = ResearchProject.id
+  cardinality: many-to-one
+  description: Each Specimen references a ResearchProject.
+- join: Specimen.data_provider = Organization.id
+  cardinality: many-to-one
+  description: Each Specimen references a Organization.
+- join: Specimen.source_material_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.parent_specimen = Specimen.id
+  cardinality: one-to-many
+  description: Each Specimen references a Specimen.
+- join: Specimen.source_subject = Subject.id
+  cardinality: many-to-one
+  description: Each Specimen references a Subject.
+- join: Specimen.tumor_status_at_collection = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.creation_activity = SpecimenCreationActivity.id
+  cardinality: many-to-one
+  description: Each Specimen references a SpecimenCreationActivity.
+- join: Specimen.processing_activity = SpecimenProcessingActivity.id
+  cardinality: one-to-many
+  description: Each Specimen references a SpecimenProcessingActivity.
+- join: Specimen.storage_activity = SpecimenStorageActivity.id
+  cardinality: one-to-many
+  description: Each Specimen references a SpecimenStorageActivity.
+- join: Specimen.transport_activity = SpecimenTransportActivity.id
+  cardinality: one-to-many
+  description: Each Specimen references a SpecimenTransportActivity.
+- join: Specimen.contained_in = SpecimenContainer.id
+  cardinality: many-to-one
+  description: Each Specimen references a SpecimenContainer.
+- join: Specimen.dimensional_measures = DimensionalObservationSet.id
+  cardinality: many-to-one
+  description: Each Specimen references a DimensionalObservationSet.
+- join: Specimen.quantity_measure = SpecimenQuantityObservation.id
+  cardinality: one-to-many
+  description: Each Specimen references a SpecimenQuantityObservation.
+- join: Specimen.quality_measure = SpecimenQualityObservation.id
+  cardinality: one-to-many
+  description: Each Specimen references a SpecimenQualityObservation.
+- join: Specimen.cellular_composition_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.histological_composition_measures = HistologicalCompositionObservationSet.id
+  cardinality: one-to-many
+  description: Each Specimen references a HistologicalCompositionObservationSet.
+- join: Specimen.general_tissue_pathology = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.specific_tissue_pathology = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.preinvasive_tissue_morphology = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.morphology_assessor_role = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.morphology_assessment_method = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.degree_of_dysplasia = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.related_document = Document.id
+  cardinality: one-to-many
+  description: Each Specimen references a Document.
+- join: Specimen.section_location = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Specimen references a CodeableConcept.
+- join: Specimen.derived_product = BiologicProduct.id
+  cardinality: one-to-many
+  description: Each Specimen references a BiologicProduct.
+- join: Specimen.distance_from_paired_specimen = Quantity.id
+  cardinality: many-to-one
+  description: Each Specimen references a Quantity.
+- join: SpecimenContainer.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each SpecimenContainer references a Identifier.
+- join: SpecimenContainer.container_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenContainer references a CodeableConcept.
+- join: SpecimenContainer.additive = Substance.id
+  cardinality: one-to-many
+  description: Each SpecimenContainer references a Substance.
+- join: SpecimenContainer.parent_container = SpecimenContainer.id
+  cardinality: many-to-one
+  description: Each SpecimenContainer references a SpecimenContainer.
+- join: SpecimenCreationActivity.activity_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenCreationActivity references a CodeableConcept.
+- join: SpecimenCreationActivity.date_started = TimePoint.id
+  cardinality: many-to-one
+  description: Each SpecimenCreationActivity references a TimePoint.
+- join: SpecimenCreationActivity.date_ended = TimePoint.id
+  cardinality: many-to-one
+  description: Each SpecimenCreationActivity references a TimePoint.
+- join: SpecimenCreationActivity.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each SpecimenCreationActivity references a Organization.
+- join: SpecimenCreationActivity.collection_method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenCreationActivity references a CodeableConcept.
+- join: SpecimenCreationActivity.derivation_method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenCreationActivity references a CodeableConcept.
+- join: SpecimenCreationActivity.additive = Substance.id
+  cardinality: one-to-many
+  description: Each SpecimenCreationActivity references a Substance.
+- join: SpecimenCreationActivity.collection_site = BodySite.id
+  cardinality: many-to-one
+  description: Each SpecimenCreationActivity references a BodySite.
+- join: SpecimenCreationActivity.quantity_collected = Quantity.id
+  cardinality: many-to-one
+  description: Each SpecimenCreationActivity references a Quantity.
+- join: SpecimenCreationActivity.execution_time_observation = ExecutionTimeObservation.id
+  cardinality: one-to-many
+  description: Each SpecimenCreationActivity references a ExecutionTimeObservation.
+- join: SpecimenCreationActivity.execution_condition_observation = ExecutionConditionObservation.id
+  cardinality: one-to-many
+  description: Each SpecimenCreationActivity references a ExecutionConditionObservation.
+- join: SpecimenQualityObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenQualityObservation references a CodeableConcept.
+- join: SpecimenQualityObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenQualityObservation references a CodeableConcept.
+- join: SpecimenQualityObservation.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each SpecimenQualityObservation references a CodeableConcept.
+- join: SpecimenQualityObservation.focus = Entity.id
+  cardinality: one-to-many
+  description: Each SpecimenQualityObservation references a Entity.
+- join: SpecimenQualityObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each SpecimenQualityObservation references a Subject.
+- join: SpecimenQualityObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each SpecimenQualityObservation references a Organization.
+- join: SpecimenQualityObservation.value_quantity = Quantity.id
+  cardinality: many-to-one
+  description: Each SpecimenQualityObservation references a Quantity.
+- join: SpecimenQuantityObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenQuantityObservation references a CodeableConcept.
+- join: SpecimenQuantityObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenQuantityObservation references a CodeableConcept.
+- join: SpecimenQuantityObservation.method_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each SpecimenQuantityObservation references a CodeableConcept.
+- join: SpecimenQuantityObservation.focus = Entity.id
+  cardinality: one-to-many
+  description: Each SpecimenQuantityObservation references a Entity.
+- join: SpecimenQuantityObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each SpecimenQuantityObservation references a Subject.
+- join: SpecimenQuantityObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each SpecimenQuantityObservation references a Organization.
+- join: SpecimenQuantityObservation.value_quantity = Quantity.id
+  cardinality: many-to-one
+  description: Each SpecimenQuantityObservation references a Quantity.
+- join: SpecimenProcessingActivity.activity_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenProcessingActivity references a CodeableConcept.
+- join: SpecimenProcessingActivity.date_started = TimePoint.id
+  cardinality: many-to-one
+  description: Each SpecimenProcessingActivity references a TimePoint.
+- join: SpecimenProcessingActivity.date_ended = TimePoint.id
+  cardinality: many-to-one
+  description: Each SpecimenProcessingActivity references a TimePoint.
+- join: SpecimenProcessingActivity.duration = Quantity.id
+  cardinality: one-to-many
+  description: Each SpecimenProcessingActivity references a Quantity.
+- join: SpecimenProcessingActivity.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each SpecimenProcessingActivity references a Organization.
+- join: SpecimenProcessingActivity.method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenProcessingActivity references a CodeableConcept.
+- join: SpecimenProcessingActivity.additive = Substance.id
+  cardinality: one-to-many
+  description: Each SpecimenProcessingActivity references a Substance.
+- join: SpecimenProcessingActivity.execution_time_observation = ExecutionTimeObservation.id
+  cardinality: one-to-many
+  description: Each SpecimenProcessingActivity references a ExecutionTimeObservation.
+- join: SpecimenProcessingActivity.execution_condition_observation = ExecutionConditionObservation.id
+  cardinality: one-to-many
+  description: Each SpecimenProcessingActivity references a ExecutionConditionObservation.
+- join: SpecimenStorageActivity.date_started = TimePoint.id
+  cardinality: many-to-one
+  description: Each SpecimenStorageActivity references a TimePoint.
+- join: SpecimenStorageActivity.date_ended = TimePoint.id
+  cardinality: many-to-one
+  description: Each SpecimenStorageActivity references a TimePoint.
+- join: SpecimenStorageActivity.duration = Quantity.id
+  cardinality: many-to-one
+  description: Each SpecimenStorageActivity references a Quantity.
+- join: SpecimenStorageActivity.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each SpecimenStorageActivity references a Organization.
+- join: SpecimenStorageActivity.method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each SpecimenStorageActivity references a CodeableConcept.
+- join: SpecimenStorageActivity.container = SpecimenContainer.id
+  cardinality: one-to-many
+  description: Each SpecimenStorageActivity references a SpecimenContainer.
+- join: SpecimenTransportActivity.date_started = TimePoint.id
+  cardinality: many-to-one
+  description: Each SpecimenTransportActivity references a TimePoint.
+- join: SpecimenTransportActivity.date_ended = TimePoint.id
+  cardinality: many-to-one
+  description: Each SpecimenTransportActivity references a TimePoint.
+- join: SpecimenTransportActivity.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each SpecimenTransportActivity references a Organization.
+- join: SpecimenTransportActivity.transport_origin = Organization.id
+  cardinality: many-to-one
+  description: Each SpecimenTransportActivity references a Organization.
+- join: SpecimenTransportActivity.transport_destination = Organization.id
+  cardinality: many-to-one
+  description: Each SpecimenTransportActivity references a Organization.
+- join: SpecimenTransportActivity.execution_condition_observation = ExecutionConditionObservation.id
+  cardinality: one-to-many
+  description: Each SpecimenTransportActivity references a ExecutionConditionObservation.
+- join: Subject.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each Subject references a Identifier.
+- join: Subject.species = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Subject references a CodeableConcept.
+- join: Subject.breed = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Subject references a CodeableConcept.
+- join: Subject.sex = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Subject references a CodeableConcept.
+- join: Subject.ethnicity = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Subject references a CodeableConcept.
+- join: Subject.race = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each Subject references a CodeableConcept.
+- join: Subject.vital_status = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Subject references a CodeableConcept.
+- join: Subject.age_at_death = Quantity.id
+  cardinality: many-to-one
+  description: Each Subject references a Quantity.
+- join: Subject.cause_of_death = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Subject references a CodeableConcept.
+- join: Substance.substance_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Substance references a CodeableConcept.
+- join: Substance.role = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each Substance references a CodeableConcept.
+- join: Substance.substance_quantity = Quantity.id
+  cardinality: many-to-one
+  description: Each Substance references a Quantity.
+- join: TimePoint.index_time_point = TimePoint.id
+  cardinality: many-to-one
+  description: Each TimePoint references a TimePoint.
+- join: TimePoint.offset_from_index = Quantity.id
+  cardinality: many-to-one
+  description: Each TimePoint references a Quantity.
+- join: TimePoint.event_type = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each TimePoint references a CodeableConcept.
+- join: 'TimePeriod.period_start
+
+    start = TimePoint.id'
+  cardinality: many-to-one
+  description: Each TimePeriod references a TimePoint.
+- join: 'TimePeriod.period_end
+
+    end = TimePoint.id'
+  cardinality: many-to-one
+  description: Each TimePeriod references a TimePoint.
+- join: TobaccoExposureObservation.category = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each TobaccoExposureObservation references a CodeableConcept.
+- join: TobaccoExposureObservation.observation_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each TobaccoExposureObservation references a CodeableConcept.
+- join: TobaccoExposureObservation.method_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each TobaccoExposureObservation references a CodeableConcept.
+- join: TobaccoExposureObservation.focus = Entity.id
+  cardinality: many-to-one
+  description: Each TobaccoExposureObservation references a Entity.
+- join: TobaccoExposureObservation.subject = Subject.id
+  cardinality: many-to-one
+  description: Each TobaccoExposureObservation references a Subject.
+- join: TobaccoExposureObservation.performed_by = Organization.id
+  cardinality: many-to-one
+  description: Each TobaccoExposureObservation references a Organization.
+- join: TobaccoExposureObservation.value_codeable_concept = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each TobaccoExposureObservation references a CodeableConcept.
+- join: Treatment.identifier = Identifier.id
+  cardinality: one-to-many
+  description: Each Treatment references a Identifier.
+- join: Treatment.treatment_for_diagnosis = Diagnosis.id
+  cardinality: one-to-many
+  description: Each Treatment references a Diagnosis.
+- join: Treatment.concurrent_treatment = Treatment.id
+  cardinality: one-to-many
+  description: Each Treatment references a Treatment.
+- join: Treatment.treatment_type = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Treatment references a CodeableConcept.
+- join: Treatment.subject = Subject.id
+  cardinality: many-to-one
+  description: Each Treatment references a Subject.
+- join: Treatment.date_started = TimePoint.id
+  cardinality: many-to-one
+  description: Each Treatment references a TimePoint.
+- join: Treatment.date_ended = TimePoint.id
+  cardinality: many-to-one
+  description: Each Treatment references a TimePoint.
+- join: Treatment.treatment_end_reason = CodeableConcept.id
+  cardinality: one-to-many
+  description: Each Treatment references a CodeableConcept.
+- join: Treatment.regimen = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Treatment references a CodeableConcept.
+- join: Treatment.therapeutic_agent = Substance.id
+  cardinality: many-to-one
+  description: Each Treatment references a Substance.
+- join: Treatment.treatment_frequency = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Treatment references a CodeableConcept.
+- join: Treatment.treatment_anatomic_site = BodySite.id
+  cardinality: many-to-one
+  description: Each Treatment references a BodySite.
+- join: Treatment.treatment_intent = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Treatment references a CodeableConcept.
+- join: Treatment.treatment_effect = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Treatment references a CodeableConcept.
+- join: Treatment.treatment_outcome = CodeableConcept.id
+  cardinality: many-to-one
+  description: Each Treatment references a CodeableConcept.
+- join: Treatment.treatment_dose = Quantity.id
+  cardinality: many-to-one
+  description: Each Treatment references a Quantity.
+version:
+  number: v1.1-77-gfb63fbee

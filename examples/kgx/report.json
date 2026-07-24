@@ -1,0 +1,36 @@
+{
+  "name": "kgx",
+  "domain": "Knowledge graph exchange",
+  "source_url": "https://raw.githubusercontent.com/biolink/kgx/0dee1bf2f0f964f8be3bc529fcb67eb20974f2bb/kgx/schema/kgx.yaml",
+  "ref": "0dee1bf2f0f964f8be3bc529fcb67eb20974f2bb",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 334,
+    "tables": 270,
+    "enums": 30,
+    "columns": 9240,
+    "relationships": 1887,
+    "scaffold_holes": 7070
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "clean",
+    "nested_objects": "fk-coerced",
+    "bounds": "hole",
+    "examples": "hole",
+    "uris": "n/a"
+  },
+  "validate_spec": {
+    "ok": false,
+    "output": "error[Q-1-11]: A value must have the type its schema requires.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/kgx/data-dict.yaml:3134:7\n     |\n3134 |     - null\n     |       ^^^^ Expected number, got null\n     |\n     = help: Use a numeric value without quotes?\n"
+  }
+}

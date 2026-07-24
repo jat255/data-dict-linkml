@@ -1,0 +1,36 @@
+{
+  "name": "biolink-model",
+  "domain": "Biomedical upper ontology (inheritance stress case)",
+  "source_url": "https://raw.githubusercontent.com/biolink/biolink-model/39fe46d151304a7878d66949379dfc2b7206886d/src/biolink_model/schema/biolink_model.yaml",
+  "ref": "39fe46d151304a7878d66949379dfc2b7206886d",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 334,
+    "tables": 270,
+    "enums": 30,
+    "columns": 9222,
+    "relationships": 1884,
+    "scaffold_holes": 7052
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "clean",
+    "nested_objects": "fk-coerced",
+    "bounds": "hole",
+    "examples": "hole",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": false,
+    "output": "error[Q-1-11]: A value must have the type its schema requires.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/biolink-model/data-dict.yaml:3005:7\n     |\n3005 |     - null\n     |       ^^^^ Expected number, got null\n     |\n     = help: Use a numeric value without quotes?\n"
+  }
+}

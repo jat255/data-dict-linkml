@@ -1,0 +1,36 @@
+{
+  "name": "biotic-interactions",
+  "domain": "Ecology / species interactions",
+  "source_url": "https://raw.githubusercontent.com/diatomsRcool/biotic-interactions/ac7a9bf0bd43a5e2536543782f1535f98a7b9848/model/schema/interaction.yaml",
+  "ref": "ac7a9bf0bd43a5e2536543782f1535f98a7b9848",
+  "load": {
+    "ok": false,
+    "error": "ScannerError: mapping values are not allowed in this context\n  in \"interaction.yaml\", line 11, column 6"
+  },
+  "generate": {
+    "ok": false,
+    "error": null
+  },
+  "counts": {
+    "classes": 0,
+    "tables": 0,
+    "enums": 0,
+    "columns": 0,
+    "relationships": 0,
+    "scaffold_holes": 0
+  },
+  "constructs": {
+    "inheritance": "failed",
+    "enums": "failed",
+    "units": "failed",
+    "foreign_keys": "failed",
+    "bounds": "failed",
+    "examples": "failed",
+    "uris": "failed",
+    "nested_objects": "failed"
+  },
+  "validate_spec": {
+    "ok": false,
+    "output": ""
+  }
+}
