@@ -109,13 +109,22 @@ def map_type(sv: SchemaView, slot, is_enum: bool, is_fk: bool) -> str:
     return "string"
 
 
+_NOT_NUMERIC = object()  # sentinel: example could not be coerced to a number
+
+
 def _coerce_example(dd_type, val):
-    """LinkML Example.value is always a string; give numeric columns real numbers."""
+    """LinkML Example.value is always a string; give numeric columns real numbers.
+
+    For numeric dd_types, a value that cannot be coerced to a number (including
+    an empty-string placeholder or a borrowed enum word) is dropped rather than
+    passed through verbatim -- a literal string in a numeric `examples:` list
+    trips data-dict's S12 check.
+    """
     if dd_type in ("number", "number(id)", "number(ordinal)", "number(quantity)"):
         try:
             return int(val) if "." not in str(val) else float(val)
         except (TypeError, ValueError):
-            return val
+            return _NOT_NUMERIC
     return val
 
 
@@ -202,9 +211,13 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
     # LinkML stores Example.value as a string; coerce to the column's type so
     # data-dict sees numbers as numbers (matches the clean-two-tables fixture).
     examples = [
-        _coerce_example(dd_type, e.value)
-        for e in (slot.examples or [])
-        if e.value is not None
+        v
+        for v in (
+            _coerce_example(dd_type, e.value)
+            for e in (slot.examples or [])
+            if e.value is not None
+        )
+        if v is not _NOT_NUMERIC
     ]
 
     if dd_type == "enum":

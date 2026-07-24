@@ -109,6 +109,47 @@ def test_fk_to_class_without_identifier_is_plain_string(data_dict_bin):
     ), gen_data_dict.LOSS
 
 
+NUMERIC_JUNK_EXAMPLES_SCHEMA = """
+    id: https://example.org/numjunk
+    name: numjunk_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Observation:
+        description: A class with a numeric slot polluted with non-numeric examples.
+        attributes:
+          id:
+            identifier: true
+            range: integer
+            examples:
+              - value: "1"
+              - value: "2"
+          alcohol_days_per_week:
+            range: integer
+            examples:
+              - value: ""
+              - value: alcohol_days_per_week
+              - value: "5"
+"""
+
+
+def test_non_numeric_examples_dropped_from_numeric_column(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(NUMERIC_JUNK_EXAMPLES_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    obs = next(t for t in doc["tables"] if t["name"] == "Observation")
+    col = next(c for c in obs["columns"] if c["name"] == "alcohol_days_per_week")
+    assert col["examples"] == [5], col
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
 MULTIVALUED_SCHEMA = """
     id: https://example.org/mv
     name: mv_test
