@@ -61,9 +61,9 @@ def fetch_closure(entry: dict, dest: Path, session) -> list[str]:
             continue
         resp = session.get(url, timeout=60)
         resp.raise_for_status()
-        (dest / fname).write_text(resp.text)
+        (dest / fname).write_bytes(resp.content)
         seen[url] = fname
-        schema = yaml.safe_load(resp.text) or {}
+        schema = yaml.safe_load(resp.content) or {}
         for imp in local_imports(schema):
             imp_url = raw_github_url(url, imp)
             imp_fname = imp_url.rsplit("/", 1)[-1]

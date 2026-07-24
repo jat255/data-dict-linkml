@@ -1711,8 +1711,8 @@ slots:
     description: >-
       A qualifier that composes with a core subject/object concept to define a specific type, variant,
       alternative version of this concept. The composed concept remains a subtype or instance of the core concept.
-      For example, the qualifier âmutationâ combines with the core concept âGene Xâ to express the compose concept
-      âa mutation of Gene Xâ.
+      For example, the qualifier ‘mutation’ combines with the core concept ‘Gene X’ to express the compose concept
+      ‘a mutation of Gene X’.
     examples:
       - value: mutation
       - value: late stage
@@ -1723,10 +1723,10 @@ slots:
       - >-
         please see the ChemicalOrGeneOrGeneProductFormOrVariantEnum (below) for examples of 'form or variant qualifier'
         terms in the gene->chemical association space.
-        the qualifier âmutationâ combines with the core concept âGene Xâ to express the compose concept âMutated forms of Gene Xâ.
-        the qualifier âlate stageâ combines with a core concept of âDisease Xâ to express the  more specific concept âLate Stage forms of Disease Xâ
-        the qualifier ârecombinantâ combines with a core concept of âFLT1 Geneâ to express the composed concept âRecombinant forms of the FLT1 geneâ
-        the qualifier âchemical analogâ combines with a core concept of âDitiocarbâ to express the composed concept âanalog forms of Ditiocarbâ
+        the qualifier ‘mutation’ combines with the core concept ‘Gene X’ to express the compose concept ‘Mutated forms of Gene X’.
+        the qualifier ‘late stage’ combines with a core concept of ‘Disease X’ to express the  more specific concept ‘Late Stage forms of Disease X’
+        the qualifier ‘recombinant’ combines with a core concept of ‘FLT1 Gene’ to express the composed concept ‘Recombinant forms of the FLT1 gene’
+        the qualifier ‘chemical analog’ combines with a core concept of ‘Ditiocarb’ to express the composed concept ‘analog forms of Ditiocarb’
     in_subset:
       - translator_minimal
 
@@ -1769,13 +1769,13 @@ slots:
         for good examples of aspects in the gene-> chemical space, please see the
         GeneOrGeneProductOrChemicalEntityAspectEnum (below) which lists many aspects that can be used to qualify
         the gene making the full subject a different ontological type.
-        the qualifier âexpressionâ combines with a core concept of âGene Xâ to express the composed concept âexpression of Gene Xâ (Gene â Biological Process)
-        the qualifier âexposureâ combines with a core concept of âChemical Xâ to express the composed concept âexposure to Chemical Xâ (Chemical â Exposure Process)
-        the qualifier âactivityâ combines with a core concept of âPPARGâ to express the concept âactivity of PPARGâ (Gene â function/activity)
-        the qualifier âemergency Department Visitâ combines with a core concept of âDisease Xâ to express the concept âEmergency Department visits for Disease Xâ (Disease â Clinical Event)
-        the qualifier âinfectionâ combines with a core concept of âGiardiaâ to express the concept âInfection with Giardiaâ (Taxon â Biological / Pathological Process)
-        the qualifier âseverityâ combines with a core concept of âDILIâ to express the concept âthe severity level of DILIâ (Disease â (intrinsic) Characteristic/Quality)
-        the qualifier âabundanceâ combines with a core concept of âBRCA2â to express the concept âabundance of BRCA2â (Gene â (extrinsic) characteristic/quality)
+        the qualifier ‘expression’ combines with a core concept of ‘Gene X’ to express the composed concept ‘expression of Gene X’ (Gene → Biological Process)
+        the qualifier ‘exposure’ combines with a core concept of ‘Chemical X’ to express the composed concept ‘exposure to Chemical X’ (Chemical → Exposure Process)
+        the qualifier ‘activity’ combines with a core concept of ‘PPARG’ to express the concept ‘activity of PPARG’ (Gene → function/activity)
+        the qualifier ‘emergency Department Visit’ combines with a core concept of ‘Disease X’ to express the concept ‘Emergency Department visits for Disease X’ (Disease → Clinical Event)
+        the qualifier ‘infection’ combines with a core concept of ‘Giardia’ to express the concept ‘Infection with Giardia’ (Taxon → Biological / Pathological Process)
+        the qualifier ‘severity’ combines with a core concept of ‘DILI’ to express the concept ‘the severity level of DILI’ (Disease → (intrinsic) Characteristic/Quality)
+        the qualifier ‘abundance’ combines with a core concept of ‘BRCA2’ to express the concept ‘abundance of BRCA2’ (Gene → (extrinsic) characteristic/quality)
     in_subset:
       - translator_minimal
 
@@ -1784,8 +1784,8 @@ slots:
     abstract: true
     description: >-
       A qualifier that composes with a core subject/object  concept to describe something that is derived from the
-      core concept.  For example, the qualifier âmetaboliteâ combines with a âChemical Xâ core concept to express
-      the composed concept âa metabolite of Chemical Xâ.
+      core concept.  For example, the qualifier ‘metabolite’ combines with a ‘Chemical X’ core concept to express
+      the composed concept ‘a metabolite of Chemical X’.
     examples:
       - value: metabolite
     in_subset:
@@ -1832,8 +1832,8 @@ slots:
       Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree.
     notes:
       - >-
-        the qualifier âincreasedâ combines with a core concept of âGene Xâ and an aspect of âexpressionâ to express the composed concept âincreased expression of Gene Xâ
-        the qualifier âdecreasedâ combines with a core concept of âProtein Xâ and an aspect of âabundanceâ to express the composed concept âdecreased abundance of Protein Xâ
+        the qualifier ‘increased’ combines with a core concept of ‘Gene X’ and an aspect of ‘expression’ to express the composed concept ‘increased expression of Gene X’
+        the qualifier ‘decreased’ combines with a core concept of ‘Protein X’ and an aspect of ‘abundance’ to express the composed concept ‘decreased abundance of Protein X’
     in_subset:
       - translator_minimal
 
@@ -1904,8 +1904,8 @@ slots:
     description: >-
       A qualifier that composes with a core subject/object concept to define a specific type, variant,
       alternative version of this concept. The composed concept remains a subtype or instance of the core concept.
-      For example, the qualifier âmutationâ combines with the core concept âGene Xâ to express the compose concept
-      âa mutation of Gene Xâ.  This qualifier specifies a change in the subject of an association (aka: statement).
+      For example, the qualifier ‘mutation’ combines with the core concept ‘Gene X’ to express the compose concept
+      ‘a mutation of Gene X’.  This qualifier specifies a change in the subject of an association (aka: statement).
     examples:
       - value: mutation
       - value: late stage
@@ -1931,8 +1931,8 @@ slots:
   subject derivative qualifier:
     description: >-
       A qualifier that composes with a core subject/object  concept to describe something that is derived from the
-      core concept.  For example, the qualifier âmetaboliteâ combines with a âChemical Xâ core concept to express
-      the composed concept âa metabolite of Chemical Xâ.  This qualifier is for the subject of an association
+      core concept.  For example, the qualifier ‘metabolite’ combines with a ‘Chemical X’ core concept to express
+      the composed concept ‘a metabolite of Chemical X’.  This qualifier is for the subject of an association
       (or statement).
     examples:
       - value: metabolite
@@ -2000,8 +2000,8 @@ slots:
     description: >-
       A qualifier that composes with a core subject/object concept to define a specific type, variant,
       alternative version of this concept. The composed concept remains a subtype or instance of the core concept.
-      For example, the qualifier âmutationâ combines with the core concept âGene Xâ to express the compose concept
-      âa mutation of Gene Xâ.  This qualifier specifies a change in the object of an association (aka: statement).
+      For example, the qualifier ‘mutation’ combines with the core concept ‘Gene X’ to express the compose concept
+      ‘a mutation of Gene X’.  This qualifier specifies a change in the object of an association (aka: statement).
     examples:
       - value: mutation
       - value: late stage
@@ -2027,8 +2027,8 @@ slots:
   object derivative qualifier:
     description: >-
       A qualifier that composes with a core subject/object  concept to describe something that is derived from the
-      core concept.  For example, the qualifier âmetaboliteâ combines with a âChemical Xâ core concept to express
-      the composed concept âa metabolite of Chemical Xâ.  This qualifier is for the object of an association
+      core concept.  For example, the qualifier ‘metabolite’ combines with a ‘Chemical X’ core concept to express
+      the composed concept ‘a metabolite of Chemical X’.  This qualifier is for the object of an association
       (or statement).
     examples:
       - value: metabolite
@@ -2073,7 +2073,7 @@ slots:
       increase the specificity of the full statement reading.  Has a value from the Biolink
       'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats
       This qualifier holds a relationship to be used instead of that expressed by the primary predicate,
-      in a âfull statementâ reading of the association, where qualifier-based semantics are included.
+      in a ‘full statement’ reading of the association, where qualifier-based semantics are included.
       This is necessary only in cases where the primary predicate does not work in a full statement reading.
     examples:
       - value: biolink:causes
@@ -2081,11 +2081,11 @@ slots:
     range: uriorcurie
     notes:
       - >-
-        to express the statement that âChemical X causes increased expression of Gene Yâ, the core triple is read
+        to express the statement that “Chemical X causes increased expression of Gene Y”, the core triple is read
         using the fields subject:ChemX, predicate:affects, object:GeneY . . . and the full statement is read using
         the fields subject:ChemX, qualified_predicate:causes, object:GeneY, object_aspect: expression,
-        object_direction:increased. The predicate âaffectsâ is needed for the core triple reading, but does not make
-        sense in the full statement reading  (because âChemical X affects increased expression of Gene Y'' is not
+        object_direction:increased. The predicate ‘affects’ is needed for the core triple reading, but does not make
+        sense in the full statement reading  (because “Chemical X affects increased expression of Gene Y'' is not
         what we mean to say here: it causes increased expression of Gene Y)
 
   statement qualifier:
@@ -2116,9 +2116,9 @@ slots:
       association took place (can be a tissue, cell type, or sub-cellular location).
     notes:
       - >-
-        Anatomical context values can be any term from UBERON. For example, the context qualifier âcerebral cortextâ
-        combines with a core concept of âneuronâ
-        to express the composed concept âneuron in the cerebral cortextâ. The species_context_qualifier applies
+        Anatomical context values can be any term from UBERON. For example, the context qualifier ‘cerebral cortext’
+        combines with a core concept of ‘neuron’
+        to express the composed concept ‘neuron in the cerebral cortext’. The species_context_qualifier applies
         taxonomic context.  Ontology CURIEs are expected as values here, the examples below are intended to help
         clarify the content of the CURIEs.
     examples:
@@ -2416,8 +2416,8 @@ slots:
       Expresses a relationship between two named things where the relationship is typically generated statistically
       (though not in all cases), and is weaker than its child, 'correlated with', but stronger than its parent,
       'related to'. This relationship holds between two concepts represented by variables for which a statistical
-      dependence is demonstrated.  E.g. the statement âAtrial Fibrillation (Afib) is associated with Myocardial
-      Infraction (MI)â asserts that having Afib is not statistically independent from whether a patient
+      dependence is demonstrated.  E.g. the statement “Atrial Fibrillation (Afib) is associated with Myocardial
+      Infraction (MI)” asserts that having Afib is not statistically independent from whether a patient
       will also have MI. Note that in Translator associations, the subject and object concepts may map exactly to
       the statistical variables, or represent related entities for which the variables serve as proxies in an
       Association (e.g. diseases, chemical entities or processes).
@@ -2655,8 +2655,8 @@ slots:
     description: >-
       A a relationship that holds between two concepts represented by variables for which a statistical
       dependence is demonstrated, wherein the state or value of one variable predicts the future state
-      or value of the other.  E.g. the statement âAn Atrial Fibrillation (Afib) diagnosis is associated
-      with likelihood of a Myocardial Infraction (MI) diagnosisâ asserts that the state of having Afib
+      or value of the other.  E.g. the statement “An Atrial Fibrillation (Afib) diagnosis is associated
+      with likelihood of a Myocardial Infraction (MI) diagnosis” asserts that the state of having Afib
       is associated with an increased or decreased likelihood that a patient will later exhibit MI.
     annotations:
       canonical_predicate: true
@@ -4085,12 +4085,12 @@ slots:
       (disease or phenotypic feature), and states that the intervention is, in some population(s),
       able to ameliorate, stabilize, or cure the condition or delay, prevent, or reduce the risk
       of it manifesting in the first place.
-      âTreatsâ edges should be asserted (knowledge_level: assertion) only in cases where there
+      ‘Treats’ edges should be asserted (knowledge_level: assertion) only in cases where there
       is strong supporting evidence - i.e. in some population(s) the intervention is approved for
       the condition, passed phase 3 or in phase 4 trials for the condition, or is an otherwise
       established treatment in the medical community (e.g. a widely-accepted or formally recommended
       off-label use). In the absence of such evidence, weaker predicates should be used in
-      asserted edges (e.g. âin clinical trials forâ or âbeneficial in models ofâ). âTreatsâ edges
+      asserted edges (e.g. ‘in clinical trials for’ or ‘beneficial in models of’). ‘Treats’ edges
       based on weaker or indirect forms of evidence can however be created as predictions
       (knowledge_level: prediction) and should point to the more foundational asserted edges that
       support them.
@@ -4165,7 +4165,7 @@ slots:
     notes:
       - >-
         Predicates in this hierarchy are used in practice when a source reports performance of a study, but there is
-        not sufficient evidence or demonstrated efficacy against the condition to warrant creating a âtreatsâ assertion
+        not sufficient evidence or demonstrated efficacy against the condition to warrant creating a ‘treats’ assertion
         edge. Note however that a 'studied to treat' edge may be used as evidence to support creation of a separate
         'treats' prediction edge.
     domain: chemical or drug or treatment
@@ -6344,9 +6344,9 @@ slots:
     multivalued: true
     notes:
       - >-
-        For example, in this Feature Variable Association Edge generated by the Exposure Agentâs ICEES KP,
+        For example, in this Feature Variable Association Edge generated by the Exposure Agent’s ICEES KP,
         through statistical analysis of clinical and environmental data supplied by the UNC Clinical Data Warehouse,
-        the Edge is passed to the Ranking Agentâs ARAGORN ARA,
+        the Edge is passed to the Ranking Agent’s ARAGORN ARA,
         and then on to the ARS. The retrieval path for this Edge is as follows:
         ARS--retrieved_from-->  ARAGORN  --retrieved_from-->   ICEES --supporting_data_from-->  UNC Data Warehouse
         This example illustrates how to represent the source provenance of KP-generated knowledge, including the source of
@@ -6363,9 +6363,9 @@ slots:
     multivalued: true
     notes:
       - >-
-        For example, in this Feature Variable Association Edge generated by the Exposure Agentâs ICEES KP,
+        For example, in this Feature Variable Association Edge generated by the Exposure Agent’s ICEES KP,
         through statistical analysis of clinical and environmental data supplied by the UNC Clinical Data Warehouse,
-        the Edge is passed to the Ranking Agentâs ARAGORN ARA,
+        the Edge is passed to the Ranking Agent’s ARAGORN ARA,
         and then on to the ARS. The retrieval path for this Edge is as follows:
         ARS--retrieved_from-->  ARAGORN  --retrieved_from-->   ICEES --supporting_data_from-->  UNC Data Warehouse
         This example illustrates how to represent the source provenance of KP-generated knowledge, including the source of
@@ -6413,7 +6413,7 @@ slots:
     is_a: association slot
     description: >-
        The Fisher Exact Test is used to determine whether there is a non-random association between
-       two categorical variables in a 2Ã2 contingency table, especially when sample sizes are small.
+       two categorical variables in a 2×2 contingency table, especially when sample sizes are small.
        The odds ratio (OR) quantifies the strength of that association.
           OR = 1 implies No association
           OR > 1 implies Positive association (Group A more likely to have Outcome 1)
@@ -6428,7 +6428,7 @@ slots:
       The Fisher exact p-value tells you the probability of observing a table
       as extreme as (or more extreme than) your actual data, assuming that
       the null hypothesis of independence is true. It's most commonly used
-      for 2Ã2 contingency tables, especially when sample sizes
+      for 2×2 contingency tables, especially when sample sizes
       are small or expected counts are low.
     range: float
     examples:
@@ -6552,7 +6552,7 @@ slots:
     description: >-
       The Bonferroni correction is an adjustment made to P values when several dependent or independent
       statistical tests are being performed simultaneously on a single data set. To perform a Bonferroni
-      correction, divide the critical P value (Î±) by the number of comparisons being made.  P is always italicized and
+      correction, divide the critical P value (α) by the number of comparisons being made.  P is always italicized and
       capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality
       (P<. 05), unless P<.
     range: float
@@ -6706,7 +6706,7 @@ slots:
       Association, or provide information used as evidence supporting this statement.
     comments:
       - >-
-          The notion of a âPublicationâ is considered broadly to include any
+          The notion of a ‘Publication’ is considered broadly to include any
           document made available for public consumption. It covers journal issues,
           individual articles, and books - and also things like article pre-prints,
           white papers, patents, drug labels, web pages, protocol documents, etc.
@@ -7650,7 +7650,7 @@ classes:
   publication:
     is_a: information content entity
     description: >-
-      Any âpublishedâ piece of information. Publications are considered broadly
+      Any ‘published’ piece of information. Publications are considered broadly
       to include any document or document part made available in print or on the
       web - which may include scientific journal issues, individual articles, and
       books - as well as things like pre-prints, white papers, patents, drug
@@ -12297,13 +12297,13 @@ classes:
         description: "the disease that is the source/context of the association"
         examples:
           - value: MONDO:0005688
-            description: "campylobacteriosis (subject of: associated with Guillain-BarrÃ© syndrome as a post-infectious sequela)"
+            description: "campylobacteriosis (subject of: associated with Guillain-Barré syndrome as a post-infectious sequela)"
       object:
         range: disease
         description: "the related disease"
         examples:
           - value: MONDO:0016218
-            description: "Guillain-BarrÃ© syndrome (object of: campylobacteriosis associated with Guillain-BarrÃ© syndrome)"
+            description: "Guillain-Barré syndrome (object of: campylobacteriosis associated with Guillain-Barré syndrome)"
       predicate:
         subproperty_of: associated with
 
@@ -13800,11 +13800,11 @@ enums:
           FDA Post-Market Safety Monitoring.  The last phase of drug approval is an ongoing one
           while the drug is on the marketplace. If a developer wants to change anything about the
           drug formulation or approve it for a new use, they must apply with the FDA. The FDA also
-          frequently reviews the drugâs advertising and its manufacturing facility to make sure
+          frequently reviews the drug’s advertising and its manufacturing facility to make sure
           everything involved in its creation and marketing is in compliance with regulations.
       "fda_clinical_research_phase_1":
         description: >-
-          In the FDA Clinical Research Phase, the Clinical Research Phase 1 involves 20 â 100 study participants and
+          In the FDA Clinical Research Phase, the Clinical Research Phase 1 involves 20 – 100 study participants and
           lasts several months. This phase is used to determine the safety and dosage of the drug,
           and about 70% of these drugs move on to the next clinical research phase.
       "fda_clinical_research_phase_2":
@@ -13815,7 +13815,7 @@ enums:
           as well as note side effects that may occur.
       "fda_clinical_research_phase_3":
         description: >-
-          In the FDA Clinical Research Phase, the Clinical Research Phase 3 involves 300 â 3000 volunteers
+          In the FDA Clinical Research Phase, the Clinical Research Phase 3 involves 300 – 3000 volunteers
           and can last up to four years. It is used to continue monitoring the efficacy of
           the drug, as well as exploring any longer-term adverse reactions.
       "fda_clinical_research_phase_4":
@@ -13840,8 +13840,8 @@ enums:
         description: >-
           When studying a new drug, it can sometimes take many years to learn whether a drug actually
           provides a real effect on how a patient survives, feels, or functions. A positive therapeutic
-          effect that is clinically meaningful in the context of a given disease is known as âclinical benefitâ.
-          Mindful of the fact that it may take an extended period of time to measure a drugâs intended clinical
+          effect that is clinically meaningful in the context of a given disease is known as “clinical benefit”.
+          Mindful of the fact that it may take an extended period of time to measure a drug’s intended clinical
           benefit, in 1992 FDA instituted the Accelerated Approval regulations. These regulations allowed drugs
           for serious conditions that filled an unmet medical need to be approved based on a surrogate endpoint.
           Using a surrogate endpoint enabled the FDA to approve these drugs faster.
@@ -13850,15 +13850,15 @@ enums:
         description: >-
           Prior to approval, each drug marketed in the United States must go through a detailed FDA review process.
           In 1992, under the Prescription Drug User Act (PDUFA), FDA agreed to specific goals for improving
-          the drug review time and created a two-tiered system of review times â Standard Review and Priority
-          Review. A Priority Review designation means FDAâs goal is to take action on an application
+          the drug review time and created a two-tiered system of review times – Standard Review and Priority
+          Review. A Priority Review designation means FDA’s goal is to take action on an application
           within 6 months (compared to 10 months under standard review).
           For more information https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/priority-review
       "regular_fda_approval":
         description: >-
           Regular FDA Approval.  The last phase of drug approval is an ongoing one while the drug is on the marketplace.
           If a developer wants to change anything about the drug formulation or approve it for a new use,
-          they must apply with the FDA. The FDA also frequently reviews the drugâs advertising and its
+          they must apply with the FDA. The FDA also frequently reviews the drug’s advertising and its
           manufacturing facility to make sure everything involved in its creation and marketing is in compliance
           with regulations.
       "post_approval_withdrawal":
@@ -13908,7 +13908,7 @@ enums:
       clinical_trial_phase_1:
         is_a: clinical_trial_phase
         description: >-
-          In the FDA Clinical Trial Phase, the Clinical Trial Phase 1 involves 20 â 100 study participants and
+          In the FDA Clinical Trial Phase, the Clinical Trial Phase 1 involves 20 – 100 study participants and
           lasts several months. This phase is used to determine the safety and dosage of the drug,
           and about 70% of these drugs move on to the next clinical research phase.
       clinical_trial_phase_1_to_2:
@@ -13942,7 +13942,7 @@ enums:
       clinical_trial_phase_3:
         is_a: clinical_trial_phase
         description: >-
-          In the FDA Clinical Trial Phase, the Clinical Trial Phase 3 involves 300 â 3000 volunteers
+          In the FDA Clinical Trial Phase, the Clinical Trial Phase 3 involves 300 – 3000 volunteers
           and can last up to four years. It is used to continue monitoring the efficacy of
           the drug, as well as exploring any longer-term adverse reactions.
       clinical_trial_phase_4:
@@ -14352,7 +14352,7 @@ enums:
         is_a: antagonism
         description: >-
           An inhibition mechanism in which the effector binds a site distinct from the agonist's binding site (non-orthosteric),
-          or irreversibly/insurmountably inactivates the receptor - reduces the receptorâs maximal response (Emax) in a way that
+          or irreversibly/insurmountably inactivates the receptor - reduces the receptor’s maximal response (Emax) in a way that
           cannot be overcome by adding more agonist.
       competitive_inhibition:
         is_a: inhibition
@@ -14872,7 +14872,7 @@ enums:
         notes:
           - >-
             The bar is quite low relatively for what is considered to be a
-            âcomputational modelâ by our definition. Even agents/tools that apply
+            ‘computational model’ by our definition. Even agents/tools that apply
             simple rules or logic to the output of an ingest or analysis pipeline
             to allow for a stronger or more general conclusion to be stated can
             qualify an agent as a model. For example, an ingest pipeline that applies rules to its ingest of
