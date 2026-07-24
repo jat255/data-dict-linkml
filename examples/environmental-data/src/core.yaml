@@ -1,0 +1,309 @@
+id: https://w3id.org/cmungall/basin3d_schema/core
+name: core
+prefixes:
+  basin3d_schema: https://w3id.org/cmungall/basin3d_schema/
+  linkml: https://w3id.org/linkml/
+  sorep: http://sweetontology.net/repr/
+  sorepscd: http://sweetontology.net/reprSpaceCoordinate/
+  schema: http://schema.org/
+default_prefix: basin3d_schema
+default_range: string
+imports:
+  - linkml:types
+  - vocabulary
+
+classes:
+
+  MonitoringFeature:
+    is_a: SpatialSamplingFeature
+    description: "A feature upon which monitoring is made. OGC Timeseries Profile OM_MonitoringFeature."
+    attributes:
+      related_party:
+        range: Person
+        multivalued: true
+      description_reference:
+        range: string
+      utc_offset:
+        range: integer
+
+  SamplingFeature:
+    is_a: Feature
+    description: "A feature where sampling is conducted. OGC Observation & Measurements SF_SamplingFeature."
+    attributes:
+      related_sampling_feature_complex:
+        range: SamplingFeature
+        multivalued: true
+
+  RelatedSamplingFeature:
+    is_a: Base
+    description: "Class that represents a related sampling feature and its role relative tothe sampling feature to which it is related. Spatial hierarchies of featuresare built by specifying related sampling features.Data model from OGC Observations and Measurements."
+    attributes:
+      role:
+        range: string
+      related_sampling_feature_type:
+        range: string
+      related_sampling_feature:
+        range: SamplingFeature
+
+  TimeValuePair:
+    description: "Tuple that represents a time value pair.  This will handle timestamp conversion`(timestamp, value)`"
+    attributes:
+      timestamp:
+      value:
+    todos:
+      - LinkML does not dorectly represent tuples
+
+  MeasurementResultMixin:
+    description: "Result Mixin: Measurement"
+    mixin: true
+    attributes:
+      unit_of_measurement:
+        range: string
+      result_value:
+        range: float
+
+  ObservedPropertyVariable:
+    is_a: JSONSerializable
+    description: "Defining the properties being observed (measured). See http://vocabulary.odm2.org/variablename/ for controlled vocabularyAttributes:- *basin3d_id:* string,- *full_name:* string,- *categories:* List of strings (in order of priority).- *units:* stringSee http://vocabulary.odm2.org/variabletype/ for options, although I think we should have our own list (theirs is a bit funky)."
+    attributes:
+      basin3d_id:
+        range: string
+      units:
+        range: string
+      categories:
+        range: string
+        multivalued: true
+      full_name:
+        range: string
+
+  GeographicCoordinate:
+    is_a: HorizontalCoordinate
+    description: "The latitude and longitude which define the position of a point onthe Earth's surface with respect to a reference spheroid.(https://www.fgdc.gov/csdgmgraphical/spref.htm)"
+    attributes:
+      units:
+        range: string
+
+  Person:
+    is_a: Base
+    attributes:
+      email:
+        slot_uri: schema:email
+        range: string
+      last_name:
+        range: string
+      institution:
+        range: string
+      first_name:
+        range: string
+      role:
+        range: string
+
+  SpatialSamplingFeature:
+    is_a: SamplingFeature
+    description: "A spatially-defined feature where sampling is conducted. OGC Observation & Measurements SF_SpatialSamplingFeature."
+    attributes:
+      shape:
+        range: string
+      coordinates:
+        range: Coordinate
+
+  Observation:
+    is_a: Base
+    description: "OGC OM_Observation feature type. This is a parent class to which Mixinsshould be added to create observation types with metadata and result."
+    attributes:
+      feature_of_interest_type:
+        range: FeatureTypeEnum
+      result_quality:
+        range: ResultQualityEnum
+      utc_offset:
+        range: integer
+      feature_of_interest:
+        range: MonitoringFeature
+      observed_property:
+        range: ObservedProperty
+      phenomenon_time:
+        range: string
+      id:
+        range: string
+      type:
+        range: ObservationDatumEnum
+
+  ObservedProperty:
+    is_a: JSONSerializable
+    description: "Defining the attributes for a single/multiple Observed PropertiesAttributes:- *datasource_variable:* id, e.g., Cs 137 air dose rate car survey campaigns- *observed_property_variable_id:* string, e.g., Cs137MVID- *sampling_medium:* enum (WATER, GAS, SOLID PHASE, OTHER, NOT APPLICABLE)- *datasource:*- *datasource_description:*"
+    attributes:
+      datasource_variable:
+        range: string
+      observed_property_variable:
+        range: ObservedPropertyVariable
+      sampling_medium:
+        range: string
+      datasource_description:
+        range: string
+      datasource:
+        range: DataSource
+
+  TimeMetadataMixin:
+    description: "Metadata attributes for Observations with a time"
+    mixin: true
+    attributes:
+      aggregation_duration:
+        range: TimeFrequencyEnum
+      time_reference_position:
+        range: TimeMetadataMixinReferenceEnum
+
+  MeasurementTimeseriesTVPObservation:
+    is_a: Observation
+    mixins:
+      - TimeMetadataMixin
+      - MeasurementMetadataMixin
+      - MeasurementTimeseriesTVPResultMixin
+    description: "Series of measurement (numerical) observations in TVP format grouped by time (i.e., a timeseries).Anything specified at the group level automatically applies to the individual observation."
+    attributes:
+
+  AbsoluteCoordinate:
+    is_a: Base
+    description: "Absolute coordinate describes the geo-referenced location of a feature.Coordinates match the feature's shape. For example, a curve is a list of points.Currently collections of discrete points describing a feature are supported."
+    attributes:
+      vertical_extent:
+        range: AltitudeCoordinate
+        multivalued: true
+      horizontal_position:
+        range: GeographicCoordinate
+        multivalued: true
+
+  RepresentativeCoordinate:
+    is_a: Base
+    description: "Representative coordinates describe the location of a feature by a representative shape / location.For example, a study area may be represented by the center point.The veritical position from a reference position (e.g., height, depth) is also described in this class.Currently representative points are supported. The class is extendable to other forms of representing(e.g., diameter, area, side_length)Representative point types are also expandable as use cases require."
+    attributes:
+      representative_point:
+        range: AbsoluteCoordinate
+      vertical_position:
+        range: DepthCoordinate
+      representative_point_type:
+        range: RepresentativePointEnum
+
+  DepthCoordinate:
+    is_a: VerticalCoordinate
+    description: "A depth vertical position (i.e., the height or depth from the specified reference position)The reference frame or system is specified."
+    attributes:
+    slot_usage:
+      datum:
+        range: DepthCoordinateDatumEnum
+
+  Coordinate:
+    class_uri: sorep:Coordinate
+    is_a: Base
+    description: "Top level coordinate class that holds :class:`AbsoluteCoordinate` or :class:`RepresentativeCoordinate`"
+    attributes:
+      representative:
+        range: RepresentativeCoordinate
+      absolute:
+        range: AbsoluteCoordinate
+
+  MeasurementTimeseriesTVPResultMixin:
+    description: "Result Mixin: Measurement Timeseries TimeValuePair"
+    mixin: true
+    attributes:
+      unit_of_measurement:
+        range: string
+      result_points:
+        range: TimeValuePair
+        multivalued: true
+
+  VerticalCoordinate:
+    class_uri: sorepscd:VerticalCoordinate
+    is_a: Base
+    description: "The vertical position of the feature (altitudes or depths).The reference frame or system is specified."
+    attributes:
+      encoding_method:
+        range: VerticalCoordinateEncodingEnum
+      value:
+        range: float
+      distance_units:
+        range: VerticalCoordinateDistanceEnum
+      type:
+        range: VerticalCoordinateTypeEnum
+      datum:
+        range: string
+      resolution:
+        range: float
+
+  AltitudeCoordinate:
+    is_a: VerticalCoordinate
+    description: "An altitudinal vertical position (i.e., distance from sea level).The reference frame or system is specified. The term'altitude' is used instead of the common term 'elevation' to conform to the terminologyin Federal Information Processing Standards 70-1 and 173."
+    attributes:
+      datum:
+        range: AltitudeCoordinateDatumEnum
+
+  MeasurementMetadataMixin:
+    description: "Metadata attributes for Observations type Measurement"
+    mixin: true
+    attributes:
+      statistic:
+        range: string
+      observed_property_variable:
+        range: string
+
+  Feature:
+    is_a: Base
+    description: "A general feature upon which an observation can be made. Loosely after GF_Feature (ISO)."
+    attributes:
+      feature_type:
+        range: string
+      description:
+        range: string
+      name:
+        range: string
+      id:
+        range: string
+      observed_property_variables:
+        range: string
+        multivalued: true
+
+  JSONSerializable:
+    description: "Make a Data class serializable to json"
+    attributes:
+    comments:
+      - this is translated directly from models.py, but this is not really a very LinkML-ish root class
+
+  Base:
+    is_a: JSONSerializable
+    description: "Base synthesis model class. All classes that extend this are immutable."
+    attributes:
+
+  DataSource:
+    is_a: JSONSerializable
+    description: "Data Source definitionAttributes:- *id:* string (inherited)- *name:* string- *id_prefix:* string, prefix that is added to all data source ids- *location*- *credentials:*"
+    attributes:
+      id_prefix:
+        range: string
+      credentials:
+        range: string ## TODO
+      name:
+        range: string
+      id:
+        range: string
+      location:
+        range: string
+
+  HorizontalCoordinate:
+    class_uri: sorepscd:HorizontalCoordinate
+    is_a: Base
+    attributes:
+      type:
+        range: HorizontalCoordinateTypeEnum
+      datum:
+        range: HorizontalCoordinateDatumEnum
+      x:
+        range: float
+        aliases:
+          - longitude
+        comments:
+          - in models.py this is a float but tuples appear to be allowed
+      y:
+        range: float
+        aliases:
+          - latitude
+        comments:
+          - in models.py this is a float but tuples appear to be allowed
