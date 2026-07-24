@@ -11,9 +11,13 @@ LinkML schemas pulled from public sources across a range of domains, to find
 where it breaks or loses information, document those gaps honestly, and surface
 them on the site.
 
-This is a **stress-test and hardening** exercise, not a showcase. Failures and
-lossy conversions are the payload, not something to hide. The existing otters
-walkthrough stays as the canonical happy-path example.
+This is both a **hardening** exercise and a **showcase**. We push the generator
+against real, complicated schemas to find and fix where it breaks or loses
+information — and, just as importantly, to demonstrate where it already works
+well on non-trivial input. Failures and lossy conversions are documented
+honestly rather than hidden; clean conversions of complex, multi-domain schemas
+are highlighted as evidence the approach scales beyond the toy otters example,
+which stays as the canonical happy-path walkthrough.
 
 ## Goal (from the request)
 
@@ -25,10 +29,13 @@ walkthrough stays as the canonical happy-path example.
 
 ## Non-goals / scope boundaries (YAGNI)
 
-- **Generator rewrites are out of scope.** When a schema exposes a gap, that is
-  recorded as a finding. Only small, clearly-warranted fixes (e.g. an obvious
-  crash on a common construct) are made, decided case by case. Larger redesigns
-  are follow-up work, not part of this spec.
+- **Generator fixes are in scope.** When a schema exposes a real shortcoming in
+  `gen_data_dict.py` — a crash, a wrong mapping, an avoidable loss — fix it, with
+  a regression test and the otters example kept passing. What stays *out* of
+  scope is speculative rework not driven by an observed failure (YAGNI): we don't
+  redesign the generator ahead of evidence, but every genuine gap the sweep
+  surfaces is a candidate to fix within this project, and the findings record
+  what was fixed versus what was left as an inherent format limitation.
 - **No Parquet / data-level validation** for registry schemas — there is no data
   for them, so only `validate-spec` (schema-only) applies. `validate-meta` and
   `validate-data` remain exercised solely by the otters example.
@@ -180,10 +187,12 @@ the request's minimum is 10 conversions.
 ## Findings write-up
 
 A new section on `site/findings.qmd` (and a short pointer in `README.md`)
-summarizes what the sweep revealed: which constructs survive across real
-schemas, the common reasons `validate-spec` fails (unfilled `examples`/`range`
-holes, inlined nested objects coerced to FKs, dynamic/empty enums), and the
-frequency of each. The existing otters pages are unchanged.
+summarizes what the sweep revealed: which constructs survive cleanly across real
+schemas (the showcase side), the shortcomings it exposed and which of those were
+**fixed in the generator** versus left as inherent data-dict format limitations,
+and the common reasons `validate-spec` still fails (unfilled `examples`/`range`
+holes, dynamic/empty enums, and any remaining construct gaps). The existing
+otters pages are unchanged and continue to pass.
 
 ## Verification
 
@@ -195,3 +204,5 @@ frequency of each. The existing otters pages are unchanged.
 - `quarto render site` succeeds with the new pages and no engine dependency.
 - At least 10 examples successfully produce a `data-dict.yaml`; the matrix
   honestly reflects each one's `validate-spec` verdict.
+- Any generator fix made in response to a finding ships with a regression test,
+  and the otters example (`validate-spec`/`-meta`/`-data`) still passes.
