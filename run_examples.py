@@ -16,12 +16,18 @@ Modes:
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import posixpath
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urljoin
 
 import yaml
+from linkml_runtime import SchemaView
+
+import gen_data_dict
 
 REPO_ROOT = Path(__file__).resolve().parent
 EXAMPLES_DIR = REPO_ROOT / "examples"
@@ -84,6 +90,136 @@ def cmd_fetch() -> None:
             print(f"        FAILED: {exc}", file=sys.stderr)
 
 
+def _columns(dd_doc: dict) -> list[dict]:
+    return [c for t in dd_doc.get("tables", []) for c in t.get("columns", [])]
+
+
+def classify_constructs(sv, dd_doc: dict, loss_lines: list[str]) -> dict:
+    loss = "\n".join(loss_lines)
+    cols = _columns(dd_doc)
+    classes = list(sv.all_classes().values())
+    out: dict[str, str] = {}
+
+    if any(c.abstract or c.mixin or c.is_a or c.mixins for c in classes):
+        out["inheritance"] = "flattened"
+    else:
+        out["inheritance"] = "n/a"
+
+    enum_cols = [c for c in cols if c.get("type") == "enum"]
+    if not enum_cols:
+        out["enums"] = "n/a"
+    elif any(not c.get("values") for c in enum_cols):
+        out["enums"] = "hole"
+    else:
+        out["enums"] = "clean"
+
+    out["units"] = "clean" if any("units" in c for c in cols) else "n/a"
+    out["foreign_keys"] = "clean" if dd_doc.get("relationships") else "n/a"
+
+    # nested / inlined class-valued slots forced into FK id columns
+    nested = False
+    for cname in sv.all_classes():
+        for s in sv.class_induced_slots(cname):
+            if s.range in sv.all_classes() and (s.multivalued or s.inlined or s.inlined_as_list):
+                nested = True
+    out["nested_objects"] = "fk-coerced" if nested else "n/a"
+
+    range_cols = [c for c in cols if "range" in c]
+    if "range [min,max]" in loss:
+        out["bounds"] = "hole"
+    elif range_cols:
+        out["bounds"] = "clean"
+    else:
+        out["bounds"] = "n/a"
+
+    ex_cols = [c for c in cols if "examples" in c]
+    if "non-empty examples" in loss:
+        out["examples"] = "hole"
+    elif any(c.get("examples") for c in ex_cols):
+        out["examples"] = "clean"
+    else:
+        out["examples"] = "n/a"
+
+    if sv.schema.prefixes or any(getattr(c, "class_uri", None) for c in classes):
+        out["uris"] = "dropped"
+    else:
+        out["uris"] = "n/a"
+    return out
+
+
+def _data_dict_bin() -> str:
+    return os.path.expanduser("~/.cargo/bin/data-dict")
+
+
+def build_report(entry: dict, src_path: Path, data_dict_bin: str) -> dict:
+    report = {
+        "name": entry["name"], "domain": entry.get("domain", ""),
+        "source_url": entry.get("source_url", ""), "ref": entry.get("ref", ""),
+        "load": {"ok": False, "error": None},
+        "generate": {"ok": False, "error": None},
+        "counts": {}, "constructs": {},
+        "validate_spec": {"ok": False, "output": ""},
+    }
+    out_dir = src_path.parent
+    try:
+        sv = SchemaView(str(src_path))
+        sv.all_classes()  # force resolution of imports
+        report["load"]["ok"] = True
+    except Exception as exc:
+        report["load"]["error"] = f"{type(exc).__name__}: {exc}"
+        return report
+    try:
+        gen_data_dict.LOSS.clear()
+        out = gen_data_dict.generate(str(src_path))
+        loss_lines = list(gen_data_dict.LOSS)
+        (out_dir / ".." / "data-dict.yaml").resolve().write_text(out)
+        (out_dir / ".." / "loss.log").resolve().write_text("\n".join(loss_lines) + "\n")
+        report["generate"]["ok"] = True
+    except Exception as exc:
+        report["generate"]["error"] = f"{type(exc).__name__}: {exc}"
+        return report
+    dd_doc = yaml.safe_load(out)
+    report["counts"] = {
+        "classes": len(sv.all_classes()),
+        "tables": len(dd_doc.get("tables", [])),
+        "enums": len(sv.all_enums()),
+        "columns": len(_columns(dd_doc)),
+        "relationships": len(dd_doc.get("relationships", [])),
+        "scaffold_holes": sum("INCOMPLETE SCHEMA" in ln for ln in loss_lines),
+    }
+    report["constructs"] = classify_constructs(sv, dd_doc, loss_lines)
+    proc = subprocess.run(
+        [data_dict_bin, "validate-spec", str((out_dir / ".." / "data-dict.yaml").resolve())],
+        capture_output=True, text=True,
+    )
+    report["validate_spec"] = {"ok": proc.returncode == 0, "output": proc.stdout + proc.stderr}
+    return report
+
+
+def cmd_offline() -> None:
+    data_dict_bin = _data_dict_bin()
+    ok = holes = failed = 0
+    for entry in load_manifest(str(EXAMPLES_DIR / "manifest.yaml")):
+        ex_dir = EXAMPLES_DIR / entry["name"]
+        src_path = ex_dir / "src" / entry["entrypoint"]
+        if not src_path.exists():
+            print(f"[skip] {entry['name']}: no vendored src", file=sys.stderr)
+            continue
+        report = build_report(entry, src_path, data_dict_bin)
+        (ex_dir / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+        if not report["generate"]["ok"]:
+            failed += 1
+            state = "FAILED"
+        elif report["validate_spec"]["ok"]:
+            ok += 1
+            state = "ok"
+        else:
+            holes += 1
+            state = "spec-invalid"
+        print(f"[report] {entry['name']}: {state}", file=sys.stderr)
+    print(f"\nSummary: {ok} ok, {holes} spec-invalid, {failed} failed", file=sys.stderr)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--fetch", action="store_true",
@@ -92,7 +228,7 @@ def main() -> None:
     if args.fetch:
         cmd_fetch()
     else:
-        raise SystemExit("offline mode is added in Task 3")
+        cmd_offline()
 
 
 if __name__ == "__main__":
