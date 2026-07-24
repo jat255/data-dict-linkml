@@ -78,6 +78,26 @@ def note_loss(msg: str) -> None:
     LOSS.append(msg)
 
 
+def _clean_name(name) -> str:
+    """Collapse all internal whitespace (including embedded newlines) to single
+    underscores. Upstream spreadsheet-to-LinkML artifacts sometimes produce
+    slot/class names like 'period_start\\n\\n  start'; a raw newline dropped
+    into a data-dict name or `join: "A.slot = B.id"` expression breaks the
+    parser (S04).
+
+    Empirically (verified against `data-dict validate-spec`), a plain `name:`
+    field tolerates internal spaces fine (it's matched as an opaque string),
+    but a `join`/`assert` expression's identifier grammar does NOT: a bare
+    multi-word identifier like `Parent.weird name` fails to parse (still S04),
+    and no quoting mechanism (double quotes, backticks, brackets, backslash)
+    is accepted for such identifiers either. So whitespace must be collapsed
+    to something that is never itself whitespace -- an underscore -- not
+    merely collapsed to a single space, or names that participate in a join
+    would still break it. Ordinary underscore/single-word names pass through
+    unchanged (idempotent)."""
+    return "_".join(str(name).split())
+
+
 # ---------------------------------------------------------------------------
 # data-dict type system (from validate_spec.rs).
 # ---------------------------------------------------------------------------
@@ -130,7 +150,7 @@ def _coerce_example(dd_type, val):
 
 def build_column(sv, cls_name, slot, enums, classes, relationships):
     col = OrderedDict()
-    col["name"] = slot.name
+    col["name"] = _clean_name(slot.name)
     if slot.title:
         col["label"] = slot.title
     if slot.description:
@@ -263,9 +283,10 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
     if valid_fk:
         relationships.append(
             OrderedDict(
-                join=f"{cls_name}.{slot.name} = {rng}.{tid.name}",
+                join=f"{_clean_name(cls_name)}.{_clean_name(slot.name)} = "
+                     f"{_clean_name(rng)}.{_clean_name(tid.name)}",
                 cardinality="many-to-one",
-                description=f"Each {cls_name} references a {rng}.",
+                description=f"Each {_clean_name(cls_name)} references a {_clean_name(rng)}.",
             )
         )
 
@@ -309,7 +330,7 @@ def generate(schema_path, emit_source=False):
     for cls_name in concrete:
         cls = all_classes[cls_name]
         table = OrderedDict()
-        table["name"] = cls_name
+        table["name"] = _clean_name(cls_name)
         if cls.title:
             table["label"] = cls.title
         if cls.description:

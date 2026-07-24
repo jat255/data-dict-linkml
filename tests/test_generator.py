@@ -214,3 +214,60 @@ def test_multivalued_fk_is_dropped_not_one_to_many(data_dict_bin):
     assert not any(
         "has no data-dict type" in m for m in gen_data_dict.LOSS
     ), gen_data_dict.LOSS
+
+
+NEWLINE_NAME_SCHEMA = """
+    id: https://example.org/newline
+    name: newline_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Child:
+        description: A referenced class with a proper identifier.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: c1
+              - value: c2
+      Parent:
+        description: A parent whose single-valued FK slot name has an embedded newline.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: p1
+              - value: p2
+          "weird\\nname":
+            range: Child
+"""
+
+
+def test_embedded_newline_in_slot_name_is_sanitized(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(NEWLINE_NAME_SCHEMA)
+
+    # No raw whitespace (newline OR space -- see _clean_name's docstring: a
+    # bare join/assert identifier can't parse a multi-word name even without
+    # a newline) survives anywhere in the emitted names.
+    doc = _yaml.safe_load(out)
+
+    parent = next(t for t in doc["tables"] if t["name"] == "Parent")
+    col_names = [c["name"] for c in parent["columns"]]
+    assert "weird_name" in col_names, col_names
+    assert not any("\n" in n or " " in n for n in col_names), col_names
+
+    rels = doc.get("relationships", [])
+    assert len(rels) == 1, rels
+    join = rels[0]["join"]
+    assert "\n" not in join, join
+    assert join == "Parent.weird_name = Child.id", join
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
