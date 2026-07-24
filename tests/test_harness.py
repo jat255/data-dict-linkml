@@ -40,3 +40,15 @@ def test_raw_github_url_resolves_relative_import():
     assert run_examples.raw_github_url(src, "../shared/types") == (
         "https://raw.githubusercontent.com/org/repo/abc123/src/shared/types.yaml"
     )
+
+
+def test_build_report_on_unloadable_schema(tmp_path):
+    bad = tmp_path / "src" / "bad.yaml"
+    bad.parent.mkdir(parents=True)
+    bad.write_text("this: is: not: valid: linkml\n\t- broken")
+    entry = {"name": "bad", "domain": "x", "source_url": "", "ref": ""}
+    report = run_examples.build_report(entry, bad, "/nonexistent/data-dict")
+    assert report["load"]["ok"] is False
+    assert report["load"]["error"]
+    assert set(report["constructs"]) == set(run_examples.CONSTRUCT_KEYS)
+    assert set(report["counts"]) == set(run_examples.COUNT_KEYS)

@@ -32,6 +32,10 @@ import gen_data_dict
 REPO_ROOT = Path(__file__).resolve().parent
 EXAMPLES_DIR = REPO_ROOT / "examples"
 
+CONSTRUCT_KEYS = ["inheritance", "enums", "units", "foreign_keys",
+                  "bounds", "examples", "uris", "nested_objects"]
+COUNT_KEYS = ["classes", "tables", "enums", "columns", "relationships", "scaffold_holes"]
+
 
 def load_manifest(path: str) -> list[dict]:
     with open(path) as fh:
@@ -157,10 +161,12 @@ def build_report(entry: dict, src_path: Path, data_dict_bin: str) -> dict:
         "source_url": entry.get("source_url", ""), "ref": entry.get("ref", ""),
         "load": {"ok": False, "error": None},
         "generate": {"ok": False, "error": None},
-        "counts": {}, "constructs": {},
+        "counts": {k: 0 for k in COUNT_KEYS},
+        "constructs": {k: "failed" for k in CONSTRUCT_KEYS},
         "validate_spec": {"ok": False, "output": ""},
     }
     out_dir = src_path.parent
+    dd_path = (out_dir / ".." / "data-dict.yaml").resolve()
     try:
         sv = SchemaView(str(src_path))
         sv.all_classes()  # force resolution of imports
@@ -172,27 +178,30 @@ def build_report(entry: dict, src_path: Path, data_dict_bin: str) -> dict:
         gen_data_dict.LOSS.clear()
         out = gen_data_dict.generate(str(src_path))
         loss_lines = list(gen_data_dict.LOSS)
-        (out_dir / ".." / "data-dict.yaml").resolve().write_text(out)
+        dd_path.write_text(out)
         (out_dir / ".." / "loss.log").resolve().write_text("\n".join(loss_lines) + "\n")
         report["generate"]["ok"] = True
     except Exception as exc:
         report["generate"]["error"] = f"{type(exc).__name__}: {exc}"
         return report
-    dd_doc = yaml.safe_load(out)
-    report["counts"] = {
-        "classes": len(sv.all_classes()),
-        "tables": len(dd_doc.get("tables", [])),
-        "enums": len(sv.all_enums()),
-        "columns": len(_columns(dd_doc)),
-        "relationships": len(dd_doc.get("relationships", [])),
-        "scaffold_holes": sum("INCOMPLETE SCHEMA" in ln for ln in loss_lines),
-    }
-    report["constructs"] = classify_constructs(sv, dd_doc, loss_lines)
-    proc = subprocess.run(
-        [data_dict_bin, "validate-spec", str((out_dir / ".." / "data-dict.yaml").resolve())],
-        capture_output=True, text=True,
-    )
-    report["validate_spec"] = {"ok": proc.returncode == 0, "output": proc.stdout + proc.stderr}
+    try:
+        dd_doc = yaml.safe_load(out)
+        report["counts"] = {
+            "classes": len(sv.all_classes()),
+            "tables": len(dd_doc.get("tables", [])),
+            "enums": len(sv.all_enums()),
+            "columns": len(_columns(dd_doc)),
+            "relationships": len(dd_doc.get("relationships", [])),
+            "scaffold_holes": sum("INCOMPLETE SCHEMA" in ln for ln in loss_lines),
+        }
+        report["constructs"] = classify_constructs(sv, dd_doc, loss_lines)
+        proc = subprocess.run(
+            [data_dict_bin, "validate-spec", str(dd_path)],
+            capture_output=True, text=True,
+        )
+        report["validate_spec"] = {"ok": proc.returncode == 0, "output": proc.stdout + proc.stderr}
+    except Exception as exc:
+        report["validate_spec"] = {"ok": False, "output": f"{type(exc).__name__}: {exc}"}
     return report
 
 
@@ -205,7 +214,18 @@ def cmd_offline() -> None:
         if not src_path.exists():
             print(f"[skip] {entry['name']}: no vendored src", file=sys.stderr)
             continue
-        report = build_report(entry, src_path, data_dict_bin)
+        try:
+            report = build_report(entry, src_path, data_dict_bin)
+        except Exception as exc:  # never let one bad schema abort the sweep
+            report = {
+                "name": entry["name"], "domain": entry.get("domain", ""),
+                "source_url": entry.get("source_url", ""), "ref": entry.get("ref", ""),
+                "load": {"ok": False, "error": f"{type(exc).__name__}: {exc}"},
+                "generate": {"ok": False, "error": None},
+                "counts": {k: 0 for k in COUNT_KEYS},
+                "constructs": {k: "failed" for k in CONSTRUCT_KEYS},
+                "validate_spec": {"ok": False, "output": ""},
+            }
         (ex_dir / "report.json").write_text(json.dumps(report, indent=2) + "\n")
         if not report["generate"]["ok"]:
             failed += 1
