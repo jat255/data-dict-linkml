@@ -5,7 +5,7 @@ import gen_data_dict
 import run_examples
 from linkml_runtime import SchemaView
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+from tests.conftest import REPO_ROOT
 
 
 def test_classify_constructs_on_otters():
@@ -52,3 +52,39 @@ def test_build_report_on_unloadable_schema(tmp_path):
     assert report["load"]["error"]
     assert set(report["constructs"]) == set(run_examples.CONSTRUCT_KEYS)
     assert set(report["counts"]) == set(run_examples.COUNT_KEYS)
+
+
+def test_build_report_catches_post_generate_exception(tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("classify blew up")
+    monkeypatch.setattr(run_examples, "classify_constructs", boom)
+    # otters lives at repo root; build_report writes data-dict.yaml next to src/
+    src = REPO_ROOT / "otters.linkml.yaml"
+    # copy otters into a tmp src/ dir so generated files land in tmp, not the repo
+    work = tmp_path / "otters" / "src"
+    work.mkdir(parents=True)
+    (work / "otters.linkml.yaml").write_text(src.read_text())
+    entry = {"name": "otters", "domain": "x", "source_url": "", "ref": ""}
+    report = run_examples.build_report(entry, work / "otters.linkml.yaml", "/nonexistent/data-dict")
+    assert report["generate"]["ok"] is True          # got past generate
+    assert report["validate_spec"]["ok"] is False     # post-generate failure recorded
+    assert report["validate_spec"]["output"]          # error text captured
+    assert set(report["constructs"]) == set(run_examples.CONSTRUCT_KEYS)
+
+
+def test_cmd_offline_continues_after_build_report_raises(tmp_path, monkeypatch):
+    ex = tmp_path / "examples"
+    for name in ("one", "two"):
+        (ex / name / "src").mkdir(parents=True)
+        (ex / name / "src" / "s.yaml").write_text("name: x\n")
+    (ex / "manifest.yaml").write_text(
+        "- {name: one, domain: d, entrypoint: s.yaml}\n"
+        "- {name: two, domain: d, entrypoint: s.yaml}\n"
+    )
+    monkeypatch.setattr(run_examples, "EXAMPLES_DIR", ex)
+    def boom(*a, **k):
+        raise RuntimeError("build blew up")
+    monkeypatch.setattr(run_examples, "build_report", boom)
+    run_examples.cmd_offline()
+    assert (ex / "one" / "report.json").exists()
+    assert (ex / "two" / "report.json").exists()   # loop did NOT abort on the first
