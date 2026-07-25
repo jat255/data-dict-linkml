@@ -95,11 +95,33 @@ Five bugs got fixed:
    version string is now dropped, with a loss note, instead of forwarded.
 
 After those fixes, re-running the same 10 schemas: 4 now pass `validate-spec`
-clean — ccdhmodel (41 tables, 335 columns), environmental-data (22 tables),
-ghga-metadata-schema (18 tables), and infdb-metadata (4 tables, the smallest
-and cleanest of the set). Each of those four was hitting exactly the bugs
-above and nothing else, so fixing the bugs was enough to take them all the
-way to zero errors.
+clean — ccdhmodel (41 tables, 335 columns, 0 relationships),
+environmental-data (22 tables, 0 relationships), ghga-metadata-schema (18
+tables, 18 relationships), and infdb-metadata (4 tables, 0 relationships).
+Each of those four was hitting exactly the bugs above and nothing else, so
+fixing the bugs was enough to take them all the way to zero `validate-spec`
+errors.
+
+"Clean" here is only ever a claim about `validate-spec`, not about how much
+of the source schema's structure made it across. Three of the four —
+ccdhmodel, environmental-data, and infdb-metadata — emit *zero*
+relationships: every class-valued slot in those schemas either targets a
+class with no identifier slot, or is multivalued (LinkML's flattened take on
+one-to-many containment), so the generator can't express it as a valid
+foreign key and drops it to a plain string column instead (bug #1 and #2
+above, working as intended, not as a bug now). Each drop gets a
+`relationship lost` note in `loss.log` — 263 of them for ccdhmodel, 20 for
+environmental-data, 4 for infdb-metadata. infdb-metadata is the clearest
+case: those 4 notes are its *entire* `Database` → `Schema` → `Table` →
+`Column`/`primary_key` containment chain. It looks like the smallest,
+simplest schema in the set, but that's because none of its structure
+survived as a data-dict relationship — the four tables sit side by side with
+no FK linking them at all. ghga-metadata-schema is the one exception: its 18
+relationships are real (single-valued class references to classes that do
+have identifiers convert cleanly), but it still drops 9 other class-valued
+slots the same way as the other three. So of the four passing examples,
+only one keeps any cross-table relationships, and even that one loses most
+of its class references.
 
 The other 6 (biolink-model, kgx, mixs, nmdc-schema, sssom,
 ukgov-metadata-exchange-model) still fail, but on one single code every time:

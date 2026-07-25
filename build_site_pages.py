@@ -25,9 +25,10 @@ CONSTRUCT_COLS = [
 LEGEND = {
     "clean": "carried across intact",
     "flattened": "inheritance collapsed into concrete tables",
-    "dropped": "no data-dict home (URIs/mappings)",
+    "dropped": "present in LinkML but no valid data-dict representation — "
+               "omitted (URIs/mappings, or a class reference/relationship "
+               "that can't be expressed as a foreign key)",
     "hole": "needs a representation the schema didn't supply",
-    "fk-coerced": "class-valued slot forced into an FK id column",
     "failed": "caused a load/generate/validate error",
     "n/a": "not present in this schema",
 }

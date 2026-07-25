@@ -1,3 +1,5 @@
+import textwrap
+
 import yaml as _yaml
 from pathlib import Path
 
@@ -21,6 +23,63 @@ def test_classify_constructs_on_otters():
     assert c["bounds"] == "clean"            # area maximum_value, etc.
     assert c["examples"] == "clean"          # slot_usage supplies examples
     assert c["uris"] == "dropped"            # schema has prefixes
+    assert c["nested_objects"] == "n/a"      # the one class ref formed a valid FK; nothing dropped
+
+
+# A multivalued class-valued slot whose target DOES have an identifier: still
+# can't form a valid data-dict FK (parent-side multivalued -> S06), so the
+# generator drops the reference to a plain string column and logs a
+# "relationship lost" loss note. classify_constructs should call this
+# "dropped", not the old "fk-coerced" (nothing is coerced into an FK column).
+MULTIVALUED_SCHEMA = """
+    id: https://example.org/mv
+    name: mv_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Schema:
+        description: A schema with a proper identifier.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: s1
+              - value: s2
+      Database:
+        description: A database containing many schemas (multivalued FK).
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: d1
+              - value: d2
+          schemas:
+            range: Schema
+            multivalued: true
+            examples:
+              - value: s1
+              - value: s2
+"""
+
+
+def test_classify_constructs_labels_dropped_class_reference(tmp_path):
+    gen_data_dict.LOSS.clear()
+    schema_path = tmp_path / "mv.yaml"
+    schema_path.write_text(textwrap.dedent(MULTIVALUED_SCHEMA))
+    out = gen_data_dict.generate(str(schema_path))
+    dd_doc = _yaml.safe_load(out)
+    sv = SchemaView(str(schema_path))
+    c = run_examples.classify_constructs(sv, dd_doc, list(gen_data_dict.LOSS))
+    # No valid relationship was emitted, but the schema DOES have a
+    # class-valued slot (Database.schemas) -- so this must read "dropped",
+    # not the misleading "n/a" (which would imply no class references exist).
+    assert c["foreign_keys"] == "dropped"
+    assert c["nested_objects"] == "dropped"
 
 
 def test_local_imports_drops_linkml_builtins():

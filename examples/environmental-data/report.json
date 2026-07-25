@@ -23,8 +23,8 @@
     "inheritance": "flattened",
     "enums": "clean",
     "units": "n/a",
-    "foreign_keys": "n/a",
-    "nested_objects": "fk-coerced",
+    "foreign_keys": "dropped",
+    "nested_objects": "dropped",
     "bounds": "n/a",
     "examples": "hole",
     "uris": "dropped"

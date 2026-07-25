@@ -118,15 +118,23 @@ def classify_constructs(sv, dd_doc: dict, loss_lines: list[str]) -> dict:
         out["enums"] = "clean"
 
     out["units"] = "clean" if any("units" in c for c in cols) else "n/a"
-    out["foreign_keys"] = "clean" if dd_doc.get("relationships") else "n/a"
 
-    # nested / inlined class-valued slots forced into FK id columns
-    nested = False
-    for cname in sv.all_classes():
-        for s in sv.class_induced_slots(cname):
-            if s.range in sv.all_classes() and (s.multivalued or s.inlined or s.inlined_as_list):
-                nested = True
-    out["nested_objects"] = "fk-coerced" if nested else "n/a"
+    all_classes = set(sv.all_classes())
+    has_class_slot = any(
+        s.range in all_classes
+        for cname in sv.all_classes()
+        for s in sv.class_induced_slots(cname)
+    )
+    dropped_ref = "relationship lost" in loss
+
+    if dd_doc.get("relationships"):
+        out["foreign_keys"] = "clean"
+    elif has_class_slot:
+        out["foreign_keys"] = "dropped"
+    else:
+        out["foreign_keys"] = "n/a"
+
+    out["nested_objects"] = "dropped" if dropped_ref else "n/a"
 
     range_cols = [c for c in cols if "range" in c]
     if "range [min,max]" in loss:

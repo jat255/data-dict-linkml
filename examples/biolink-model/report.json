@@ -24,7 +24,7 @@
     "enums": "clean",
     "units": "n/a",
     "foreign_keys": "clean",
-    "nested_objects": "fk-coerced",
+    "nested_objects": "dropped",
     "bounds": "hole",
     "examples": "hole",
     "uris": "dropped"
