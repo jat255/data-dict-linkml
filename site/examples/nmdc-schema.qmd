@@ -11,67 +11,67 @@ title: "nmdc-schema"
 ## LinkML source (excerpt)
 
 ```yaml
-name: portal_enums
-description: This file defines terms that are shared by the portal_*.yaml files that were previously grouped in a portal/ directory
-title: 'NMDC Schema supplement for Submission Portal: shared enumerations'
-id: https://w3id.org/nmdc/portal_enums
+id: https://w3id.org/nmdc/nmdc
+name: NMDC
+title: NMDC Schema
+notes:
+  - not importing any MIxS terms where the relationship between the name (SCN) and the id isn't 1:1
+description: >-
+  The NMDC Schema is a foundational framework designed to standardize metadata for the National Microbiome Data 
+  Collaborative (NMDC) and collaborating data providors. By establishing a structured approach to metadata, the NMDC Schema enables researchers to organize, 
+  share, and interpret complex datasets with consistency and clarity. The NMDC Schema is critical substrate used to facilitate 
+  interoperability and collaboration, as it provide a common language for data exchange across systems and disciplines. 
+  In the context of the NMDC, this schema supports the integration of microbiome data from medicine, agriculture, 
+  bioenergy, and environmental science into a cohesive platform.
 license: https://creativecommons.org/publicdomain/zero/1.0/
-prefixes:
-  OBI: "http://purl.obolibrary.org/obo/OBI_"
-  nmdc: "https://w3id.org/nmdc/"
+version: 0.0.0
 
-default_prefix: nmdc
-enums:
-  SampleTypeEnum:
-    permissible_values:
-      soil:
-      soil - water extract:
-      plant associated:
-      sediment:
-      water:
-  YesNoEnum:
-    description: replaces DnaDnaseEnum and DnaseRnaEnum
-    permissible_values:
-      'no': { }
-      'yes': { }
-  AnalysisTypeEnum:
-    permissible_values:
-      metabolomics:
-        description: Mass spectrometry-based analysis of metabolites.
-      lipidomics:
-        description: Mass spectrometry-based analysis of lipids.
-      metagenomics:
-        description: Standard short-read metagenomic sequencing
-        title: Metagenomics
-      metagenomics_long_read:
-        description: Long-read metagenomic sequencing
-        title: Metagenomics (long read)
-      metaproteomics:
-        description: Mass spectrometry-based analysis of proteins from a mixed community.
-      metatranscriptomics:
-        description: Short-read metatranscriptomic sequencing of RNA from a mixed community.
-      natural organic matter:
-        description: Analysis of natural organic matter (NOM), such as by Fourier-transform ion cyclotron resonance mass spectrometry (FTICR-MS).
-      bulk chemistry:
-        description: Analysis of bulk chemical properties of a sample, such as pH, conductivity, total carbon, total nitrogen, etc.
-      amplicon sequencing assay:
-        meaning: OBI:0002767
-        title: Amplicon sequencing assay
-      isolate genome sequencing:
-        description: Sequencing of DNA from an isolated organism, such as a pure culture.
-        broad_mappings:
-          - OBI:0002117
-        title: Isolate genome sequencing
-      isolate transcriptome sequencing:
-        description: Sequencing of RNA from an isolated organism, such as a pure culture.
-        broad_mappings:
-          - OBI:0001177
-        title: Isolate transcriptome sequencing
-  SubmissionStatusEnum:
-    permissible_values:
-      InProgress:
-        title: In Progress
-# ... (19 more lines; see the vendored file)
+imports:
+  - annotation # also brings core and portal_*
+  - workflow_execution_activity
+
+prefixes:
+  BFO: "http://purl.obolibrary.org/obo/BFO_"
+  CATH: "https://bioregistry.io/cath:"
+  CHEBI: "http://purl.obolibrary.org/obo/CHEBI_"
+  CHEMBL.COMPOUND: "https://bioregistry.io/chembl.compound:" # https://bioregistry.io/chembl.compound:CHEMBL465070
+  CHMO: "http://purl.obolibrary.org/obo/CHMO_"
+  COG: "https://bioregistry.io/cog:"
+  Contaminant: "http://example.org/contaminant/" # only because it is present in MongoDB
+  DRUGBANK: "https://bioregistry.io/drugbank:" # https://bioregistry.io/drugbank:DB14938
+  EC: "https://bioregistry.io/eccode:" # https://bioregistry.io/eccode:1.1.1.1
+  EFO: "http://www.ebi.ac.uk/efo/"
+  EGGNOG: "https://bioregistry.io/eggnog:" # https://bioregistry.io/eggnog:veNOG12876
+  ENVO: "http://purl.obolibrary.org/obo/ENVO_"
+  FBcv: "http://purl.obolibrary.org/obo/FBcv_" # for Biosample only
+  GENEPIO: "http://purl.obolibrary.org/obo/GENEPIO_" # for library_preparation_kit, contig identifier and count only
+  GO: "http://purl.obolibrary.org/obo/GO_"
+  HMDB: "https://bioregistry.io/hmdb:" # https://bioregistry.io/hmdb:HMDB00001
+  ISA: "http://example.org/isa/"
+  KEGG.COMPOUND: "https://bioregistry.io/kegg.compound:"
+  KEGG.MODULE: "https://bioregistry.io/kegg.module:" #https://bioregistry.io/kegg.module:M00002
+  KEGG.ORTHOLOGY: "https://bioregistry.io/kegg.orthology:"  # https://github.com/prefixcommons/biocontext/blob/master/registry/idot_context.jsonld
+  KEGG.REACTION: "https://bioregistry.io/kegg.reaction:"
+  KEGG_PATHWAY: "https://bioregistry.io/kegg.pathway:"
+  MASSIVE: "https://bioregistry.io/reference/massive:"
+  MCO: "http://purl.obolibrary.org/obo/MICRO_"
+  MESH: "https://bioregistry.io/mesh:" # https://bioregistry.io/mesh:C063233
+  MISO: "http://purl.obolibrary.org/obo/MISO_"
+  MIXS: "https://w3id.org/mixs/"
+  MS: "http://purl.obolibrary.org/obo/MS_"
+  MetaCyc: "https://bioregistry.io/metacyc.compound:"
+  MetaNetX: "http://example.org/metanetx/"
+  NCBI: "http://example.org/ncbitaxon/" # temporary. see https://github.com/microbiomedata/issues/issues/893
+  NCBITaxon: "http://purl.obolibrary.org/obo/NCBITaxon_"
+  NCIT: "http://purl.obolibrary.org/obo/NCIT_" # for Biosample, Study, StudyCategoryEnum PVs, doi_provider, funding_sources, extraction_targets, 'BAI File' only
+  OBI: "http://purl.obolibrary.org/obo/OBI_"
+  OMIT: "http://purl.obolibrary.org/obo/OMIT_" # for RNA subtypes only
+  ORCID: "https://orcid.org/"
+  PANTHER.FAMILY: "https://bioregistry.io/panther.family:" # https://bioregistry.io/panther.family:PTHR12345
+  PATO: "http://purl.obolibrary.org/obo/PATO_"
+  PFAM.CLAN: "https://bioregistry.io/pfam.clan:" # https://bioregistry.io/pfam.clan:CL0192
+  PFAM: "https://bioregistry.io/pfam:" # https://bioregistry.io/pfam:PF11779
+# ... (1559 more lines; see the vendored file)
 ```
 
 ## Generated data-dict (excerpt)

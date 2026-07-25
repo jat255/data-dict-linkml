@@ -9,7 +9,10 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
+
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent
 EXAMPLES_DIR = REPO_ROOT / "examples"
@@ -42,6 +45,42 @@ def _load_reports() -> list[dict]:
     return reports
 
 
+def _load_manifest(examples_dir: Path = EXAMPLES_DIR) -> dict[str, str]:
+    """name -> entrypoint filename, from examples/manifest.yaml."""
+    manifest_path = examples_dir / "manifest.yaml"
+    if not manifest_path.exists():
+        return {}
+    entries = yaml.safe_load(manifest_path.read_text()) or []
+    return {e["name"]: e["entrypoint"] for e in entries if e.get("entrypoint")}
+
+
+def source_excerpt_for(
+    name: str,
+    examples_dir: Path = EXAMPLES_DIR,
+    manifest: dict[str, str] | None = None,
+) -> str:
+    """Pick the example's real LinkML entrypoint (per manifest) and excerpt it.
+
+    Falls back to an arbitrary vendored *.yaml only if the manifest has no
+    entry for this example, or the named entrypoint file is missing (e.g. a
+    failed-to-vendor example) -- so page generation still degrades gracefully.
+    """
+    if manifest is None:
+        manifest = _load_manifest(examples_dir)
+    src_dir = examples_dir / name / "src"
+    entry_src = None
+    entrypoint = manifest.get(name)
+    if entrypoint:
+        candidate = src_dir / entrypoint
+        if candidate.exists():
+            entry_src = candidate
+    if entry_src is None:
+        entry_src = next(src_dir.glob("*.yaml"), None)
+    if entry_src is None:
+        return "(no vendored source)"
+    return _excerpt(entry_src.read_text())
+
+
 def matrix_page(reports: list[dict]) -> str:
     lines = ["---", 'title: "Examples"', "---", "",
              "Each row is a real LinkML schema run through `gen_data_dict.py`. "
@@ -61,6 +100,22 @@ def matrix_page(reports: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _fence_for(content: str) -> str:
+    """A backtick fence long enough to safely contain any ``` run in content.
+
+    CommonMark allows fences of >=3 backticks as long as the fence itself is
+    longer than any backtick run inside the fenced content, so this returns
+    the shortest fence (min 3 backticks) that satisfies that.
+    """
+    longest_run = max((len(m) for m in re.findall(r"`+", content)), default=0)
+    return "`" * max(3, longest_run + 1)
+
+
+def _fenced_block(content: str, lang: str = "") -> list[str]:
+    fence = _fence_for(content)
+    return [f"{fence}{lang}", content.rstrip(), fence]
+
+
 def example_page(report: dict, src_excerpt: str, dd_text: str, loss: str) -> str:
     name = report["name"]
     verdict = "✅ ok" if report.get("validate_spec", {}).get("ok") else "❌ spec-invalid"
@@ -76,14 +131,12 @@ def example_page(report: dict, src_excerpt: str, dd_text: str, loss: str) -> str
     ]
     if err:
         parts += ["::: {.callout-warning}", f"Load/generate error: `{err}`", ":::", ""]
-    parts += [
-        "## LinkML source (excerpt)", "", "```yaml", src_excerpt.rstrip(), "```", "",
-        "## Generated data-dict (excerpt)", "", "```yaml", dd_text.rstrip(), "```", "",
-        "## Lossiness log", "", "```", loss.rstrip() or "(none)", "```", "",
-    ]
+    parts += ["## LinkML source (excerpt)", ""] + _fenced_block(src_excerpt, "yaml") + [""]
+    parts += ["## Generated data-dict (excerpt)", ""] + _fenced_block(dd_text, "yaml") + [""]
+    parts += ["## Lossiness log", ""] + _fenced_block(loss.rstrip() or "(none)") + [""]
     vs = report.get("validate_spec", {}).get("output", "").strip()
     if vs:
-        parts += ["## validate-spec output", "", "```", vs, "```", ""]
+        parts += ["## validate-spec output", ""] + _fenced_block(vs) + [""]
     return "\n".join(parts) + "\n"
 
 
@@ -98,10 +151,10 @@ def main() -> None:
     (SITE_DIR / "examples").mkdir(parents=True, exist_ok=True)
     reports = _load_reports()
     (SITE_DIR / "examples.qmd").write_text(matrix_page(reports))
+    manifest = _load_manifest(EXAMPLES_DIR)
     for r in reports:
         ex = EXAMPLES_DIR / r["name"]
-        entry_src = next((ex / "src").glob("*.yaml"), None)
-        src_excerpt = _excerpt(entry_src.read_text()) if entry_src else "(no vendored source)"
+        src_excerpt = source_excerpt_for(r["name"], EXAMPLES_DIR, manifest)
         dd = ex / "data-dict.yaml"
         dd_text = _excerpt(dd.read_text()) if dd.exists() else "(not generated)"
         loss = (ex / "loss.log").read_text() if (ex / "loss.log").exists() else ""

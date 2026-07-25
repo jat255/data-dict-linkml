@@ -11,67 +11,29 @@ title: "environmental-data"
 ## LinkML source (excerpt)
 
 ```yaml
-id: https://w3id.org/cmungall/basin3d_schema/vocabulary
-name: vocabulary
+id: https://w3id.org/cmungall/basin3d_schema
+name: basin3d_schema
+title: basin3d_schema
+description: |-
+  EXPERIMENTAL rendering of basin3d as linkml
+license: BSD-3
+see_also:
+  - https://cmungall.github.io/basin3d_schema
+
 prefixes:
   basin3d_schema: https://w3id.org/cmungall/basin3d_schema/
   linkml: https://w3id.org/linkml/
-  UO: http://purl.obolibrary.org/obo/UO_
-  STATO: http://purl.obolibrary.org/obo/STATO_
-  ENVO: http://purl.obolibrary.org/obo/ENVO_
-  qudt: http://qudt.org/schema/qudt/
-  quantityKind: https://qudt.org/vocab/quantitykind/
+  biolink: https://w3id.org/biolink/
+  schema: http://schema.org/
+  PATO: http://purl.obolibrary.org/obo/PATO_
+  example: https://example.org/
 default_prefix: basin3d_schema
 default_range: string
+
 imports:
   - linkml:types
-
-enums:
-  TimeFrequencyEnum:
-    permissible_values:
-      YEAR:
-        meaning: UO:0000036 ## year
-        unit:
-          ucum_code: a
-        annotations:
-          pandas: A
-      MONTH:
-        meaning: UO:0000035 ## month
-        unit:
-          ucum_code: mo
-        annotations:
-          pandas: M
-      DAY:
-        meaning: UO:0000033 ## day
-        unit:
-          ucum_code: d
-        annotations:
-          pandas: D
-      HOUR:
-        meaning: UO:0000032 ## hour
-        unit:
-          ucum_code: h
-        annotations:
-          pandas: H
-      MINUTE:
-        meaning: UO:0000031 ## minute
-        unit:
-          ucum_code: min
-        annotations:
-          pandas: M
-      SECOND:
-        meaning: UO:0000010 ## second
-        unit:
-          ucum_code: s
-        annotations:
-          pandas: S
-
-  CoordinateUnitEnum:
-    permissible_values:
-      ScalarDegreeUnit:
-        description: Grouping for enums that are scalars
-      CompoundDegreeUnit:
-# ... (205 more lines; see the vendored file)
+  - core
+  - vocabulary
 ```
 
 ## Generated data-dict (excerpt)
