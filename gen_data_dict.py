@@ -74,6 +74,11 @@ _OrderedDumper.ignore_aliases = lambda *_a: True  # type: ignore[assignment]
 
 LOSS: list[str] = []
 
+# (original -> cleaned) name pairs already logged as a loss this generate()
+# run. Reset at the start of generate() (see there); NOT cleared alongside
+# LOSS, since LOSS is owned/cleared by callers, not by generate() itself.
+_NAME_NORMALIZATIONS: set = set()
+
 
 def note_loss(msg: str) -> None:
     LOSS.append(msg)
@@ -95,8 +100,23 @@ def _clean_name(name) -> str:
     to something that is never itself whitespace -- an underscore -- not
     merely collapsed to a single space, or names that participate in a join
     would still break it. Ordinary underscore/single-word names pass through
-    unchanged (idempotent)."""
-    return "_".join(str(name).split())
+    unchanged (idempotent).
+
+    Every genuine (original -> cleaned) change is itself a fidelity loss --
+    the emitted name silently diverges from the schema's declared name -- so
+    it is recorded via note_loss(), once per distinct pair per generate()
+    run (see _NAME_NORMALIZATIONS)."""
+    original = str(name)
+    cleaned = "_".join(original.split())
+    if cleaned != original:
+        pair = (original, cleaned)
+        if pair not in _NAME_NORMALIZATIONS:
+            _NAME_NORMALIZATIONS.add(pair)
+            note_loss(
+                f"name '{original}' normalized to '{cleaned}' (whitespace "
+                f"collapsed to '_' for data-dict join-identifier compatibility)"
+            )
+    return cleaned
 
 
 # ---------------------------------------------------------------------------
@@ -314,6 +334,7 @@ def _ordered_slots(sv, cls_name):
 
 
 def generate(schema_path, emit_source=False):
+    _NAME_NORMALIZATIONS.clear()
     sv = SchemaView(schema_path)
     schema = sv.schema
 

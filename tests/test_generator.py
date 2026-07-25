@@ -339,3 +339,64 @@ def test_valid_dotted_numeric_version_is_emitted(data_dict_bin):
 
     ok, output = run_validate_spec(out, data_dict_bin)
     assert ok, output
+
+
+SPACED_SLOT_NAME_SCHEMA = """
+    id: https://example.org/spacedname
+    name: spacedname_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Thing:
+        description: A class with two columns sharing a spaced-name pattern.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: t1
+              - value: t2
+          "creation date":
+            range: string
+            examples:
+              - value: "2024-01-01"
+      OtherThing:
+        description: Another class, reusing the same spaced-name pattern.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: o1
+              - value: o2
+          "creation date":
+            range: string
+            examples:
+              - value: "2024-01-01"
+"""
+
+
+def test_spaced_name_is_cleaned_and_logged_as_loss_once(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(SPACED_SLOT_NAME_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    for cls_name in ("Thing", "OtherThing"):
+        table = next(t for t in doc["tables"] if t["name"] == cls_name)
+        col_names = [c["name"] for c in table["columns"]]
+        assert "creation_date" in col_names, col_names
+
+    normalization_notes = [m for m in gen_data_dict.LOSS if "normalized to" in m]
+    assert any(
+        "creation date" in m and "creation_date" in m for m in normalization_notes
+    ), gen_data_dict.LOSS
+    # Same (original -> cleaned) pair logged on two columns in two tables:
+    # must be deduplicated to exactly one note.
+    assert len(normalization_notes) == 1, normalization_notes
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
