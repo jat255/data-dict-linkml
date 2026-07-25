@@ -58,12 +58,6 @@ flowchart TD
     class green done;
 ```
 
-## TODO
-
-- [ ] Generalize this example beyond the otters schema to cover many prototypical
-  LinkML schemas pulled from public sources, exercising the generator against a
-  wider range of real-world constructs.
-
 ## Where to go next
 
 - [Mapping & Rules](mapping.qmd) covers how each LinkML construct lands in
@@ -72,3 +66,5 @@ flowchart TD
   command.
 - [Findings](findings.qmd) is what I took away from it, including the thing I got
   wrong on the first pass.
+- [Examples](examples.qmd) runs the generator across a dozen real registry
+  schemas, not just otters.

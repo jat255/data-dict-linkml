@@ -51,6 +51,20 @@ out of the validator source,
 | `number(ordinal)`, `number(quantity)`, `date`, `datetime` | `range: [min, max]` | Yes, if both bounds are declared |
 | `string`, `number`, `number(id)` | a non-empty `examples` list | Yes, from slot `examples:` (otherwise you get a flagged hole) |
 
+## Name normalization
+
+Because of the join/assert identifier grammar limitation described in
+[Findings](findings.qmd#a-data-dict-inconsistency-unreferenceable-names),
+every table and column name the generator emits has its whitespace collapsed
+to a single underscore before it's written anywhere — in a `name:` field or
+inside a `join:` expression alike, and including embedded newlines, not just
+spaces. `creation date` becomes `creation_date`; ccdhmodel's
+`period_start\n\n  start` (an upstream spreadsheet-export artifact) becomes
+`period_start_start`. That keeps every emitted name usable from a join or
+assertion, at the cost of no longer matching the schema's declared name
+exactly. Each distinct normalization is recorded in the loss log as a
+definitive loss, the same as a dropped URI or a flattened parent class.
+
 ## What doesn't make it across
 
 The generator logs everything it drops to stderr. Two of those drops are permanent,

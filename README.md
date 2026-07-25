@@ -132,10 +132,11 @@ Same rows either way.
 
 The [Findings](site/findings.qmd) page has some additional details.
 
-## TODO
-
-- [ ] Generalize this example beyond the otters schema to cover many prototypical LinkML schemas pulled from public sources, exercising the generator against a
-  wider range of real-world constructs.
+The generator has also been run across a dozen real registry schemas (UK
+government metadata, cancer data harmonization, biomedical ontologies, and
+more) to see how it holds up beyond the otters toy example. See the rendered
+[Examples](https://jat255.github.io/data-dict-linkml/examples.html) page, or
+the `examples/` directory (`examples/SWEEP_NOTES.md` has the full triage).
 
 ## Docs site
 
