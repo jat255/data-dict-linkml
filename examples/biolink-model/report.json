@@ -16,8 +16,8 @@
     "tables": 270,
     "enums": 30,
     "columns": 9222,
-    "relationships": 1884,
-    "scaffold_holes": 7052
+    "relationships": 521,
+    "scaffold_holes": 7357
   },
   "constructs": {
     "inheritance": "flattened",
@@ -31,6 +31,6 @@
   },
   "validate_spec": {
     "ok": false,
-    "output": "error[Q-1-11]: A value must have the type its schema requires.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/biolink-model/data-dict.yaml:3005:7\n     |\n3005 |     - null\n     |       ^^^^ Expected number, got null\n     |\n     = help: Use a numeric value without quotes?\n"
+    "output": "error[Q-1-11]: A value must have the type its schema requires.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/biolink-model/data-dict.yaml:2944:7\n     |\n2944 |     - null\n     |       ^^^^ Expected number, got null\n     |\n     = help: Use a numeric value without quotes?\n"
   }
 }

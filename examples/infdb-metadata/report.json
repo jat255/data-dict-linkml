@@ -16,21 +16,21 @@
     "tables": 4,
     "enums": 0,
     "columns": 21,
-    "relationships": 4,
+    "relationships": 0,
     "scaffold_holes": 20
   },
   "constructs": {
     "inheritance": "n/a",
     "enums": "n/a",
     "units": "n/a",
-    "foreign_keys": "clean",
+    "foreign_keys": "n/a",
     "nested_objects": "fk-coerced",
     "bounds": "n/a",
     "examples": "hole",
     "uris": "dropped"
   },
   "validate_spec": {
-    "ok": false,
-    "output": "error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left (\"one\") side.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml:116:16\n    |\n115 | - join: Database.schemas = Schema.id\n116 |   cardinality: one-to-many\n    |                ^^^^^^^^^^^ the left-side join column on `Database` is not marked `primary_key` or `unique`\nerror[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left (\"one\") side.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml:119:16\n    |\n118 | - join: Schema.tables = Table.id\n119 |   cardinality: one-to-many\n    |                ^^^^^^^^^^^ the left-side join column on `Schema` is not marked `primary_key` or `unique`\nerror[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left (\"one\") side.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml:122:16\n    |\n121 | - join: Table.columns = Column.id\n122 |   cardinality: one-to-many\n    |                ^^^^^^^^^^^ the left-side join column on `Table` is not marked `primary_key` or `unique`\nerror[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left (\"one\") side.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml:125:16\n    |\n124 | - join: Table.primary_key = Column.id\n125 |   cardinality: one-to-many\n    |                ^^^^^^^^^^^ the left-side join column on `Table` is not marked `primary_key` or `unique`\n"
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml: ok\n"
   }
 }

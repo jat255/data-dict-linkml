@@ -19,9 +19,7 @@ tables:
     examples: []
   - name: schemas
     description: Schemas included in the database.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
 - name: Schema
   description: A schema inside a database that groups related tables.
@@ -41,9 +39,7 @@ tables:
     examples: []
   - name: tables
     description: Tables defined in this schema.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
 - name: Table
   description: A table within a schema.
@@ -60,15 +56,11 @@ tables:
     examples: []
   - name: columns
     description: Columns of the table.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: primary_key
     description: PK columns of the table.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: table_type
     description: Type of the table (e.g., BASE TABLE, VIEW).
@@ -111,16 +103,3 @@ tables:
     description: The position of the column in the table (1-based index).
     type: number
     examples: []
-relationships:
-- join: Database.schemas = Schema.id
-  cardinality: one-to-many
-  description: Each Database references a Schema.
-- join: Schema.tables = Table.id
-  cardinality: one-to-many
-  description: Each Schema references a Table.
-- join: Table.columns = Column.id
-  cardinality: one-to-many
-  description: Each Table references a Column.
-- join: Table.primary_key = Column.id
-  cardinality: one-to-many
-  description: Each Table references a Column.

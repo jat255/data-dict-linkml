@@ -16,14 +16,14 @@
     "tables": 9,
     "enums": 4,
     "columns": 110,
-    "relationships": 4,
+    "relationships": 0,
     "scaffold_holes": 27
   },
   "constructs": {
     "inheritance": "n/a",
     "enums": "clean",
     "units": "n/a",
-    "foreign_keys": "clean",
+    "foreign_keys": "n/a",
     "nested_objects": "fk-coerced",
     "bounds": "hole",
     "examples": "hole",
@@ -31,6 +31,6 @@
   },
   "validate_spec": {
     "ok": false,
-    "output": "error[Q-1-11]: A value must have the type its schema requires.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/sssom/data-dict.yaml:233:7\n    |\n233 |     - null\n    |       ^^^^ Expected number, got null\n    |\n    = help: Use a numeric value without quotes?\n"
+    "output": "error[Q-1-11]: A value must have the type its schema requires.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/sssom/data-dict.yaml:229:7\n    |\n229 |     - null\n    |       ^^^^ Expected number, got null\n    |\n    = help: Use a numeric value without quotes?\n"
   }
 }

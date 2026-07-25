@@ -4,9 +4,9 @@ title: "ghga-metadata-schema"
 
 **Domain:** Human genome-phenome archive metadata  
 **Source:** <https://raw.githubusercontent.com/ghga-de/ghga-metadata-schema/cfc65e155b511eac2d4b5e6fd4841660615efd1c/src/schema/submission.yaml> (pinned `cfc65e155b511eac2d4b5e6fd4841660615efd1c`)  
-**validate-spec:** ❌ spec-invalid
+**validate-spec:** ✅ ok
 
-**Counts:** classes: 22, tables: 18, enums: 29, columns: 170, relationships: 27, scaffold_holes: 136
+**Counts:** classes: 22, tables: 18, enums: 29, columns: 170, relationships: 18, scaffold_holes: 136
 
 ## LinkML source (excerpt)
 
@@ -137,7 +137,7 @@ tables:
     description: One or more types of this Study (e.g., Cancer Genomics, Epigenetics,
       Exome Sequencing).
     type: enum
-# ... (1756 more lines; see the vendored file)
+# ... (1713 more lines; see the vendored file)
 ```
 
 ## Lossiness log
@@ -152,7 +152,8 @@ INCOMPLETE SCHEMA: column 'Study.title' (string) needs non-empty examples; none 
 INCOMPLETE SCHEMA: column 'Study.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Study.ega_accession' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Study.affiliations' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Study.attributes' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'Study.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'Study.attributes' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Experiment.alias' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Experiment.experiment_method' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Experiment.title' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -160,7 +161,8 @@ INCOMPLETE SCHEMA: column 'Experiment.description' (string) needs non-empty exam
 INCOMPLETE SCHEMA: column 'Experiment.type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Experiment.ega_accession' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Experiment.sample' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Experiment.attributes' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'Experiment.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'Experiment.attributes' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ExperimentMethod.alias' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ExperimentMethod.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ExperimentMethod.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -173,7 +175,8 @@ INCOMPLETE SCHEMA: column 'ExperimentMethod.sequencing_read_length' (string) nee
 INCOMPLETE SCHEMA: column 'ExperimentMethod.target_coverage' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ExperimentMethod.flow_cell_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ExperimentMethod.ega_accession' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ExperimentMethod.attributes' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'ExperimentMethod.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'ExperimentMethod.attributes' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Sample.alias' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Sample.individual' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Sample.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -186,7 +189,8 @@ INCOMPLETE SCHEMA: column 'Sample.biospecimen_type' (string) needs non-empty exa
 INCOMPLETE SCHEMA: column 'Sample.biospecimen_description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Sample.biospecimen_tissue_term' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Sample.biospecimen_tissue_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Sample.attributes' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'Sample.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'Sample.attributes' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Individual.alias' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Individual.phenotypic_features_terms' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Individual.phenotypic_features_ids' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -202,7 +206,8 @@ INCOMPLETE SCHEMA: column 'Analysis.title' (string) needs non-empty examples; no
 INCOMPLETE SCHEMA: column 'Analysis.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Analysis.type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Analysis.ega_accession' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Analysis.research_data_files' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'Analysis.research_data_files' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'Analysis.research_data_files' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'AnalysisMethod.alias' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'AnalysisMethod.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'AnalysisMethod.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -212,13 +217,16 @@ INCOMPLETE SCHEMA: column 'AnalysisMethod.workflow_version' (string) needs non-e
 INCOMPLETE SCHEMA: column 'AnalysisMethod.workflow_repository' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'AnalysisMethod.workflow_doi' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'AnalysisMethod.workflow_tasks' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'AnalysisMethod.parameters' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'AnalysisMethod.software_versions' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'AnalysisMethod.parameters' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'AnalysisMethod.parameters' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'AnalysisMethod.software_versions' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'AnalysisMethod.software_versions' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'AnalysisMethod.reference_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'AnalysisMethod.reference_source' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'AnalysisMethod.reference_link' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'AnalysisMethod.reference_version' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'AnalysisMethod.attributes' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'AnalysisMethod.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'AnalysisMethod.attributes' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Dataset.alias' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Dataset.title' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Dataset.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -255,7 +263,8 @@ INCOMPLETE SCHEMA: column 'File.ega_accession' (string) needs non-empty examples
 INCOMPLETE SCHEMA: column 'ResearchDataFile.alias' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ResearchDataFile.technical_replicate' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ResearchDataFile.sequencing_lane_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ResearchDataFile.experiments' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'ResearchDataFile.experiments' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'ResearchDataFile.experiments' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ResearchDataFile.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ResearchDataFile.dataset' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ResearchDataFile.ega_accession' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -288,115 +297,6 @@ class 'IdentifiedByAliasMixin': abstract/mixin flattened away (inheritance lost)
 ## validate-spec output
 
 ```
-error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
-   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:114:7
-    |
- 32 | - name: Study
-...
-110 |   - name: attributes
-...
-114 |     - foreign_key
-    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
-error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
-   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:164:7
-    |
-116 | - name: Experiment
-...
-160 |   - name: attributes
-...
-164 |     - foreign_key
-    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
-error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
-   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:708:7
-    |
-166 | - name: ExperimentMethod
-...
-704 |   - name: attributes
-...
-708 |     - foreign_key
-    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
-error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
-   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:897:7
-    |
-710 | - name: Sample
-...
-893 |   - name: attributes
-...
-897 |     - foreign_key
-    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
-error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1079:7
-     |
-1017 | - name: AnalysisMethod
-...
-1073 |   - name: parameters
-...
-1079 |     - foreign_key
-     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
-error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1087:7
-     |
-1017 | - name: AnalysisMethod
-...
-1081 |   - name: software_versions
-...
-1087 |     - foreign_key
-     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
-error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1122:7
-     |
-1017 | - name: AnalysisMethod
-...
-1118 |   - name: attributes
-...
-1122 |     - foreign_key
-     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
-error[S03]: A `join` must refer to known columns.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1731:28
-     |
-1731 | - join: Study.attributes = Attribute.id
-     |                            ^^^^^^^^^^^^ table `Attribute` has no column `id`
-error[S03]: A `join` must refer to known columns.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1740:33
-     |
-1740 | - join: Experiment.attributes = Attribute.id
-     |                                 ^^^^^^^^^^^^ table `Attribute` has no column `id`
-error[S03]: A `join` must refer to known columns.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1743:39
-     |
-1743 | - join: ExperimentMethod.attributes = Attribute.id
-     |                                       ^^^^^^^^^^^^ table `Attribute` has no column `id`
-error[S03]: A `join` must refer to known columns.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1749:29
-     |
-1749 | - join: Sample.attributes = Attribute.id
-     |                             ^^^^^^^^^^^^ table `Attribute` has no column `id`
-error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left ("one") side.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1756:16
-     |
-1755 | - join: Analysis.research_data_files = ResearchDataFile.alias
-1756 |   cardinality: one-to-many
-     |                ^^^^^^^^^^^ the left-side join column on `Analysis` is not marked `primary_key` or `unique`
-error[S03]: A `join` must refer to known columns.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1758:37
-     |
-1758 | - join: AnalysisMethod.parameters = Attribute.id
-     |                                     ^^^^^^^^^^^^ table `Attribute` has no column `id`
-error[S03]: A `join` must refer to known columns.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1761:44
-     |
-1761 | - join: AnalysisMethod.software_versions = Attribute.id
-     |                                            ^^^^^^^^^^^^ table `Attribute` has no column `id`
-error[S03]: A `join` must refer to known columns.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1764:37
-     |
-1764 | - join: AnalysisMethod.attributes = Attribute.id
-     |                                     ^^^^^^^^^^^^ table `Attribute` has no column `id`
-error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left ("one") side.
-    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml:1783:16
-     |
-1782 | - join: ResearchDataFile.experiments = Experiment.alias
-1783 |   cardinality: one-to-many
-     |                ^^^^^^^^^^^ the left-side join column on `ResearchDataFile` is not marked `primary_key` or `unique`
+/Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml: ok
 ```
 

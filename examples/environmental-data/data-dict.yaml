@@ -8,9 +8,7 @@ tables:
   description: A feature upon which monitoring is made. OGC Timeseries Profile OM_MonitoringFeature.
   columns:
   - name: related_party
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: description_reference
     type: string
@@ -22,14 +20,10 @@ tables:
     type: string
     examples: []
   - name: coordinates
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: related_sampling_feature_complex
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: feature_type
     type: string
@@ -51,9 +45,7 @@ tables:
     SF_SamplingFeature.
   columns:
   - name: related_sampling_feature_complex
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: feature_type
     type: string
@@ -83,9 +75,7 @@ tables:
     type: string
     examples: []
   - name: related_sampling_feature
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
 - name: TimeValuePair
   description: Tuple that represents a time value pair.  This will handle timestamp
@@ -174,14 +164,10 @@ tables:
     type: string
     examples: []
   - name: coordinates
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: related_sampling_feature_complex
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: feature_type
     type: string
@@ -226,14 +212,10 @@ tables:
     type: number
     examples: []
   - name: feature_of_interest
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: observed_property
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: phenomenon_time
     type: string
@@ -256,9 +238,7 @@ tables:
     type: string
     examples: []
   - name: observed_property_variable
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: sampling_medium
     type: string
@@ -267,9 +247,7 @@ tables:
     type: string
     examples: []
   - name: datasource
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
 - name: MeasurementTimeseriesTVPObservation
   description: Series of measurement (numerical) observations in TVP format grouped
@@ -303,9 +281,7 @@ tables:
     type: string
     examples: []
   - name: result_points
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: feature_of_interest_type
     type: enum
@@ -331,14 +307,10 @@ tables:
     type: number
     examples: []
   - name: feature_of_interest
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: observed_property
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: phenomenon_time
     type: string
@@ -357,14 +329,10 @@ tables:
     collections of discrete points describing a feature are supported.
   columns:
   - name: vertical_extent
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: horizontal_position
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
 - name: RepresentativeCoordinate
   description: Representative coordinates describe the location of a feature by a
@@ -375,14 +343,10 @@ tables:
     point types are also expandable as use cases require.
   columns:
   - name: representative_point
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: vertical_position
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: representative_point_type
     type: enum
@@ -433,14 +397,10 @@ tables:
     :class:`RepresentativeCoordinate`
   columns:
   - name: representative
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: absolute
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
 - name: VerticalCoordinate
   description: The vertical position of the feature (altitudes or depths).The reference
@@ -578,64 +538,3 @@ tables:
   - name: y
     type: number
     examples: []
-relationships:
-- join: MonitoringFeature.related_party = Person.id
-  cardinality: one-to-many
-  description: Each MonitoringFeature references a Person.
-- join: MonitoringFeature.coordinates = Coordinate.id
-  cardinality: many-to-one
-  description: Each MonitoringFeature references a Coordinate.
-- join: MonitoringFeature.related_sampling_feature_complex = SamplingFeature.id
-  cardinality: one-to-many
-  description: Each MonitoringFeature references a SamplingFeature.
-- join: SamplingFeature.related_sampling_feature_complex = SamplingFeature.id
-  cardinality: one-to-many
-  description: Each SamplingFeature references a SamplingFeature.
-- join: RelatedSamplingFeature.related_sampling_feature = SamplingFeature.id
-  cardinality: many-to-one
-  description: Each RelatedSamplingFeature references a SamplingFeature.
-- join: SpatialSamplingFeature.coordinates = Coordinate.id
-  cardinality: many-to-one
-  description: Each SpatialSamplingFeature references a Coordinate.
-- join: SpatialSamplingFeature.related_sampling_feature_complex = SamplingFeature.id
-  cardinality: one-to-many
-  description: Each SpatialSamplingFeature references a SamplingFeature.
-- join: Observation.feature_of_interest = MonitoringFeature.id
-  cardinality: many-to-one
-  description: Each Observation references a MonitoringFeature.
-- join: Observation.observed_property = ObservedProperty.id
-  cardinality: many-to-one
-  description: Each Observation references a ObservedProperty.
-- join: ObservedProperty.observed_property_variable = ObservedPropertyVariable.id
-  cardinality: many-to-one
-  description: Each ObservedProperty references a ObservedPropertyVariable.
-- join: ObservedProperty.datasource = DataSource.id
-  cardinality: many-to-one
-  description: Each ObservedProperty references a DataSource.
-- join: MeasurementTimeseriesTVPObservation.result_points = TimeValuePair.id
-  cardinality: one-to-many
-  description: Each MeasurementTimeseriesTVPObservation references a TimeValuePair.
-- join: MeasurementTimeseriesTVPObservation.feature_of_interest = MonitoringFeature.id
-  cardinality: many-to-one
-  description: Each MeasurementTimeseriesTVPObservation references a MonitoringFeature.
-- join: MeasurementTimeseriesTVPObservation.observed_property = ObservedProperty.id
-  cardinality: many-to-one
-  description: Each MeasurementTimeseriesTVPObservation references a ObservedProperty.
-- join: AbsoluteCoordinate.vertical_extent = AltitudeCoordinate.id
-  cardinality: one-to-many
-  description: Each AbsoluteCoordinate references a AltitudeCoordinate.
-- join: AbsoluteCoordinate.horizontal_position = GeographicCoordinate.id
-  cardinality: one-to-many
-  description: Each AbsoluteCoordinate references a GeographicCoordinate.
-- join: RepresentativeCoordinate.representative_point = AbsoluteCoordinate.id
-  cardinality: many-to-one
-  description: Each RepresentativeCoordinate references a AbsoluteCoordinate.
-- join: RepresentativeCoordinate.vertical_position = DepthCoordinate.id
-  cardinality: many-to-one
-  description: Each RepresentativeCoordinate references a DepthCoordinate.
-- join: Coordinate.representative = RepresentativeCoordinate.id
-  cardinality: many-to-one
-  description: Each Coordinate references a RepresentativeCoordinate.
-- join: Coordinate.absolute = AbsoluteCoordinate.id
-  cardinality: many-to-one
-  description: Each Coordinate references a AbsoluteCoordinate.

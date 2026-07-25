@@ -130,9 +130,8 @@ tables:
   - name: contactPoint
     description: The organisational contact to obtain further information or provide
       feedback about an information resource.
-    type: number(id)
+    type: string
     constraints:
-    - foreign_key
     - required
     examples: []
   - name: created
@@ -3133,9 +3132,8 @@ tables:
   - name: contactPoint
     description: The organisational contact to obtain further information or provide
       feedback about an information resource.
-    type: number(id)
+    type: string
     constraints:
-    - foreign_key
     - required
     examples: []
   - name: created
@@ -6191,10 +6189,3 @@ tables:
     constraints:
     - required
     examples: []
-relationships:
-- join: DataService.contactPoint = ContactPoint.id
-  cardinality: many-to-one
-  description: Each DataService references a ContactPoint.
-- join: Dataset.contactPoint = ContactPoint.id
-  cardinality: many-to-one
-  description: Each Dataset references a ContactPoint.

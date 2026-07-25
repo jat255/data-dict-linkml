@@ -1,15 +1,19 @@
-INCOMPLETE SCHEMA: column 'MonitoringFeature.related_party' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'MonitoringFeature.related_party' -> target 'Person' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'MonitoringFeature.related_party' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MonitoringFeature.description_reference' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MonitoringFeature.utc_offset' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MonitoringFeature.shape' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.coordinates' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.related_sampling_feature_complex' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'MonitoringFeature.coordinates' -> target 'Coordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'MonitoringFeature.coordinates' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'MonitoringFeature.related_sampling_feature_complex' -> target 'SamplingFeature' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'MonitoringFeature.related_sampling_feature_complex' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MonitoringFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MonitoringFeature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MonitoringFeature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MonitoringFeature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MonitoringFeature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SamplingFeature.related_sampling_feature_complex' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'SamplingFeature.related_sampling_feature_complex' -> target 'SamplingFeature' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'SamplingFeature.related_sampling_feature_complex' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'SamplingFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'SamplingFeature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'SamplingFeature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -17,7 +21,8 @@ INCOMPLETE SCHEMA: column 'SamplingFeature.id' (string) needs non-empty examples
 INCOMPLETE SCHEMA: column 'SamplingFeature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.role' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.related_sampling_feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.related_sampling_feature' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'RelatedSamplingFeature.related_sampling_feature' -> target 'SamplingFeature' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.related_sampling_feature' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'TimeValuePair.timestamp' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'TimeValuePair.value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ObservedPropertyVariable.basin3d_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -33,40 +38,55 @@ INCOMPLETE SCHEMA: column 'Person.institution' (string) needs non-empty examples
 INCOMPLETE SCHEMA: column 'Person.first_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Person.role' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.shape' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.coordinates' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.related_sampling_feature_complex' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'SpatialSamplingFeature.coordinates' -> target 'Coordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.coordinates' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'SpatialSamplingFeature.related_sampling_feature_complex' -> target 'SamplingFeature' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.related_sampling_feature_complex' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Observation.utc_offset' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Observation.feature_of_interest' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Observation.observed_property' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'Observation.feature_of_interest' -> target 'MonitoringFeature' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'Observation.feature_of_interest' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'Observation.observed_property' -> target 'ObservedProperty' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'Observation.observed_property' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Observation.phenomenon_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Observation.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ObservedProperty.datasource_variable' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ObservedProperty.observed_property_variable' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'ObservedProperty.observed_property_variable' -> target 'ObservedPropertyVariable' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'ObservedProperty.observed_property_variable' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ObservedProperty.sampling_medium' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'ObservedProperty.datasource_description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ObservedProperty.datasource' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'ObservedProperty.datasource' -> target 'DataSource' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'ObservedProperty.datasource' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.statistic' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.observed_property_variable' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.unit_of_measurement' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.result_points' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'MeasurementTimeseriesTVPObservation.result_points' -> target 'TimeValuePair' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.result_points' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.utc_offset' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.feature_of_interest' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.observed_property' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'MeasurementTimeseriesTVPObservation.feature_of_interest' -> target 'MonitoringFeature' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.feature_of_interest' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'MeasurementTimeseriesTVPObservation.observed_property' -> target 'ObservedProperty' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.observed_property' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.phenomenon_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'AbsoluteCoordinate.vertical_extent' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'AbsoluteCoordinate.horizontal_position' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'RepresentativeCoordinate.representative_point' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'RepresentativeCoordinate.vertical_position' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'AbsoluteCoordinate.vertical_extent' -> target 'AltitudeCoordinate' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'AbsoluteCoordinate.vertical_extent' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'AbsoluteCoordinate.horizontal_position' -> target 'GeographicCoordinate' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'AbsoluteCoordinate.horizontal_position' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'RepresentativeCoordinate.representative_point' -> target 'AbsoluteCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'RepresentativeCoordinate.representative_point' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'RepresentativeCoordinate.vertical_position' -> target 'DepthCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'RepresentativeCoordinate.vertical_position' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'DepthCoordinate.value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'DepthCoordinate.resolution' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Coordinate.representative' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Coordinate.absolute' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'Coordinate.representative' -> target 'RepresentativeCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'Coordinate.representative' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'Coordinate.absolute' -> target 'AbsoluteCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'Coordinate.absolute' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'VerticalCoordinate.value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'VerticalCoordinate.datum' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'VerticalCoordinate.resolution' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).

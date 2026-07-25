@@ -16,14 +16,14 @@
     "tables": 5,
     "enums": 6,
     "columns": 63,
-    "relationships": 2,
+    "relationships": 0,
     "scaffold_holes": 50
   },
   "constructs": {
     "inheritance": "flattened",
     "enums": "clean",
     "units": "n/a",
-    "foreign_keys": "clean",
+    "foreign_keys": "n/a",
     "nested_objects": "n/a",
     "bounds": "hole",
     "examples": "hole",
@@ -31,6 +31,6 @@
   },
   "validate_spec": {
     "ok": false,
-    "output": "error[Q-1-11]: A value must have the type its schema requires.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ukgov-metadata-exchange-model/data-dict.yaml:145:7\n    |\n145 |     - null\n    |       ^^^^ Expected number, got null\n    |\n    = help: Use a numeric value without quotes?\n"
+    "output": "error[Q-1-11]: A value must have the type its schema requires.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ukgov-metadata-exchange-model/data-dict.yaml:144:7\n    |\n144 |     - null\n    |       ^^^^ Expected number, got null\n    |\n    = help: Use a numeric value without quotes?\n"
   }
 }

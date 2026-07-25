@@ -16,8 +16,8 @@
     "tables": 65,
     "enums": 148,
     "columns": 1486,
-    "relationships": 563,
-    "scaffold_holes": 784
+    "relationships": 28,
+    "scaffold_holes": 786
   },
   "constructs": {
     "inheritance": "flattened",
@@ -31,6 +31,6 @@
   },
   "validate_spec": {
     "ok": false,
-    "output": "error[Q-1-11]: A value must have the type its schema requires.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:1671:7\n     |\n1671 |     - null\n     |       ^^^^ Expected number, got null\n     |\n     = help: Use a numeric value without quotes?\n"
+    "output": "error[Q-1-11]: A value must have the type its schema requires.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:1640:7\n     |\n1640 |     - null\n     |       ^^^^ Expected number, got null\n     |\n     = help: Use a numeric value without quotes?\n"
   }
 }

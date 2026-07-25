@@ -16,8 +16,8 @@
     "tables": 270,
     "enums": 30,
     "columns": 9240,
-    "relationships": 1887,
-    "scaffold_holes": 7070
+    "relationships": 523,
+    "scaffold_holes": 7375
   },
   "constructs": {
     "inheritance": "flattened",
@@ -31,6 +31,6 @@
   },
   "validate_spec": {
     "ok": false,
-    "output": "error[Q-1-11]: A value must have the type its schema requires.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/kgx/data-dict.yaml:3134:7\n     |\n3134 |     - null\n     |       ^^^^ Expected number, got null\n     |\n     = help: Use a numeric value without quotes?\n"
+    "output": "error[Q-1-11]: A value must have the type its schema requires.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/kgx/data-dict.yaml:3071:7\n     |\n3071 |     - null\n     |       ^^^^ Expected number, got null\n     |\n     = help: Use a numeric value without quotes?\n"
   }
 }

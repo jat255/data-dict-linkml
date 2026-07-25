@@ -6,7 +6,7 @@ title: "sssom"
 **Source:** <https://raw.githubusercontent.com/mapping-commons/sssom/25857209004bb3f3d0d111501bb097752012ebcd/src/sssom_schema/schema/sssom_schema.yaml> (pinned `25857209004bb3f3d0d111501bb097752012ebcd`)  
 **validate-spec:** ❌ spec-invalid
 
-**Counts:** classes: 9, tables: 9, enums: 4, columns: 110, relationships: 4, scaffold_holes: 27
+**Counts:** classes: 9, tables: 9, enums: 4, columns: 110, relationships: 0, scaffold_holes: 27
 
 ## LinkML source (excerpt)
 
@@ -82,7 +82,7 @@ $learn_more: https://github.com/mapping-commons/sssom
 name: sssom
 description: Datamodel for Simple Standard for Sharing Ontological Mappings (SSSOM)
 tables:
-- name: mapping set
+- name: mapping_set
   description: Represents a set of mappings.
   columns:
   - name: sssom_version
@@ -95,15 +95,11 @@ tables:
   - name: curie_map
     description: A dictionary that contains prefixes as keys and their URI expansions
       as values.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: mappings
     description: Contains a list of mapping objects.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: mapping_set_id
     description: A globally unique identifier for the mapping set (not each individual
@@ -137,14 +133,21 @@ tables:
     - This mapping set was produced to integrate human and mouse phenotype data at
       the IMPC. It is primarily used for making mouse phenotypes searchable by human
       synonyms at https://mousephenotype.org/.
-# ... (929 more lines; see the vendored file)
+  - name: mapping_set_confidence
+    description: 'Mapping-set level confidence is assigned by the creator of the mapping
+      set to indicate their overall confidence in the correctness (i.e., precision)
+      of mappings in the mapping set. Mapping set confidence is intended to be used
+# ... (908 more lines; see the vendored file)
 ```
 
 ## Lossiness log
 
 ```
-INCOMPLETE SCHEMA: column 'mapping set.curie_map' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'mapping set.mappings' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+name 'mapping set' normalized to 'mapping_set' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
+class-valued slot 'mapping set.curie_map' -> target 'prefix' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'mapping set.curie_map' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'mapping set.mappings' -> target 'mapping' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'mapping set.mappings' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 slot 'mapping_set_id': range 'NonRelativeURI' has no data-dict type; mapped to string
 slot 'mapping_set_source': range 'NonRelativeURI' has no data-dict type; mapped to string
 slot 'creator_id': range 'EntityReference' has no data-dict type; mapped to string
@@ -163,7 +166,8 @@ slot 'curation_rule': range 'EntityReference' has no data-dict type; mapped to s
 slot 'see_also': range 'NonRelativeURI' has no data-dict type; mapped to string
 slot 'issue_tracker': range 'NonRelativeURI' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'mapping set.other' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'mapping set.extension_definitions' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'mapping set.extension_definitions' -> target 'extension definition' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'mapping set.extension_definitions' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 slot 'record_id': range 'EntityReference' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'mapping.record_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 slot 'subject_id': range 'EntityReference' has no data-dict type; mapped to string
@@ -193,18 +197,21 @@ slot 'see_also': range 'NonRelativeURI' has no data-dict type; mapped to string
 slot 'issue_tracker_item': range 'EntityReference' has no data-dict type; mapped to string
 slot 'derived_from': range 'EntityReference' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'mapping.other' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+name 'mapping registry' normalized to 'mapping_registry' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
 slot 'mapping_registry_id': range 'EntityReference' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'mapping registry.mapping_registry_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'mapping registry.mapping_registry_title' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'mapping registry.mapping_registry_description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 slot 'imports': range 'NonRelativeURI' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'mapping registry.imports' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'mapping registry.mapping_set_references' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'mapping registry.mapping_set_references' -> target 'mapping set reference' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'mapping registry.mapping_set_references' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 slot 'documentation': range 'NonRelativeURI' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'mapping registry.documentation' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 slot 'homepage': range 'NonRelativeURI' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'mapping registry.homepage' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 slot 'issue_tracker': range 'NonRelativeURI' has no data-dict type; mapped to string
+name 'mapping set reference' normalized to 'mapping_set_reference' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
 slot 'mapping_set_id': range 'NonRelativeURI' has no data-dict type; mapped to string
 slot 'mirror_from': range 'NonRelativeURI' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'mapping set reference.mirror_from' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
@@ -215,6 +222,7 @@ slot 'prefix_name': range 'ncname' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'prefix.prefix_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 slot 'prefix_url': range 'uri' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'prefix.prefix_url' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+name 'extension definition' normalized to 'extension_definition' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
 slot 'slot_name': range 'ncname' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'extension definition.slot_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 slot 'property': range 'uriorcurie' has no data-dict type; mapped to string
@@ -228,9 +236,9 @@ schema prefixes/URIs dropped (data-dict has no URI concept)
 
 ```
 error[Q-1-11]: A value must have the type its schema requires.
-   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/sssom/data-dict.yaml:233:7
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/sssom/data-dict.yaml:229:7
     |
-233 |     - null
+229 |     - null
     |       ^^^^ Expected number, got null
     |
     = help: Use a numeric value without quotes?

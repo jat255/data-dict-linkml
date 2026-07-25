@@ -3,7 +3,7 @@ $learn_more: https://github.com/mapping-commons/sssom
 name: sssom
 description: Datamodel for Simple Standard for Sharing Ontological Mappings (SSSOM)
 tables:
-- name: mapping set
+- name: mapping_set
   description: Represents a set of mappings.
   columns:
   - name: sssom_version
@@ -16,15 +16,11 @@ tables:
   - name: curie_map
     description: A dictionary that contains prefixes as keys and their URI expansions
       as values.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: mappings
     description: Contains a list of mapping objects.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: mapping_set_id
     description: A globally unique identifier for the mapping set (not each individual
@@ -338,9 +334,7 @@ tables:
       very different.
   - name: extension_definitions
     description: A list that defines the extension slots used in the mapping set.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
 - name: mapping
   description: Represents an individual mapping between a pair of entities.
@@ -835,7 +829,7 @@ tables:
     examples:
     - This mapping is weird in that the hierarchical position of the two terms is
       very different.
-- name: mapping registry
+- name: mapping_registry
   description: A registry for managing mapping sets. It holds a set of mapping set
     references, and can import other registries.
   columns:
@@ -859,9 +853,7 @@ tables:
     examples: []
   - name: mapping_set_references
     description: A list of mapping set references.
-    type: number(id)
-    constraints:
-    - foreign_key
+    type: string
     examples: []
   - name: documentation
     description: A URL to the documentation of this mapping commons.
@@ -876,7 +868,7 @@ tables:
     type: string
     examples:
     - https://github.com/mapping-commons/mh_mapping_initiative/issues
-- name: mapping set reference
+- name: mapping_set_reference
   description: A reference to a mapping set. It allows to augment mapping set metadata
     from the perspective of the registry, for example, providing confidence, or a
     local filename or a grouping.
@@ -930,7 +922,7 @@ tables:
   - name: prefix_url
     type: string
     examples: []
-- name: extension definition
+- name: extension_definition
   description: A definition of an extension (non-standard) slot.
   columns:
   - name: slot_name
@@ -974,16 +966,3 @@ tables:
     with a corresponding subject_source or object_source to signify where the term
     was not found.
   columns: []
-relationships:
-- join: mapping set.curie_map = prefix.id
-  cardinality: one-to-many
-  description: Each mapping set references a prefix.
-- join: mapping set.mappings = mapping.id
-  cardinality: one-to-many
-  description: Each mapping set references a mapping.
-- join: mapping set.extension_definitions = extension definition.id
-  cardinality: one-to-many
-  description: Each mapping set references a extension definition.
-- join: mapping registry.mapping_set_references = mapping set reference.id
-  cardinality: one-to-many
-  description: Each mapping registry references a mapping set reference.

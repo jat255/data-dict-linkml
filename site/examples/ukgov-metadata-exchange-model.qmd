@@ -6,7 +6,7 @@ title: "ukgov-metadata-exchange-model"
 **Source:** <https://raw.githubusercontent.com/co-cddo/ukgov-metadata-exchange-model/d6d9a24b7b617e7a9e211a58694f8ff9be887515/src/model/uk_cross_government_metadata_exchange_model.yaml> (pinned `d6d9a24b7b617e7a9e211a58694f8ff9be887515`)  
 **validate-spec:** ❌ spec-invalid
 
-**Counts:** classes: 6, tables: 5, enums: 6, columns: 63, relationships: 2, scaffold_holes: 50
+**Counts:** classes: 6, tables: 5, enums: 6, columns: 63, relationships: 0, scaffold_holes: 50
 
 ## LinkML source (excerpt)
 
@@ -137,7 +137,7 @@ tables:
     type: string
     constraints:
     - required
-# ... (6140 more lines; see the vendored file)
+# ... (6131 more lines; see the vendored file)
 ```
 
 ## Lossiness log
@@ -157,7 +157,8 @@ INCOMPLETE SCHEMA: column 'DataService.endpointURL' (string) needs non-empty exa
 slot 'servesData': range 'uriorcurie' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'DataService.servesData' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'DataService.alternativeTitle' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'DataService.contactPoint' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'DataService.contactPoint' -> target 'ContactPoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'DataService.contactPoint' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'DataService.created' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
 INCOMPLETE SCHEMA: column 'DataService.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'DataService.issued' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
@@ -180,7 +181,8 @@ INCOMPLETE SCHEMA: column 'Dataset.identifier' (string) needs non-empty examples
 slot 'distribution': range 'uriorcurie' has no data-dict type; mapped to string
 INCOMPLETE SCHEMA: column 'Dataset.distribution' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Dataset.alternativeTitle' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Dataset.contactPoint' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+class-valued slot 'Dataset.contactPoint' -> target 'ContactPoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+INCOMPLETE SCHEMA: column 'Dataset.contactPoint' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Dataset.created' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
 INCOMPLETE SCHEMA: column 'Dataset.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
 INCOMPLETE SCHEMA: column 'Dataset.issued' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
@@ -225,9 +227,9 @@ class 'CataloguedResource': abstract/mixin flattened away (inheritance lost)
 
 ```
 error[Q-1-11]: A value must have the type its schema requires.
-   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ukgov-metadata-exchange-model/data-dict.yaml:145:7
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ukgov-metadata-exchange-model/data-dict.yaml:144:7
     |
-145 |     - null
+144 |     - null
     |       ^^^^ Expected number, got null
     |
     = help: Use a numeric value without quotes?

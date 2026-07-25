@@ -153,3 +153,62 @@ are all things data-dict can express and the generator could produce.
 5. **Unvalidated `version:` string forwarded to `version.number`** (`S17`). Reproduces in: ccdhmodel (1 instance).
 
 Not a Task 6 fix (by design, per the generator's own documented "surface the gap" behavior): the `range: [null, null]` SCHEMA INCOMPLETE holes causing the `Q-1-11` type error in 6 examples. Worth a design discussion, though — see concerns below.
+
+---
+
+## After Task 6 fixes (regenerated 2026-07-24)
+
+`gen_data_dict.py` was fixed for the 5 bugs above. Full offline sweep re-run
+via `uv run run_examples.py`, site pages rebuilt via `uv run
+build_site_pages.py`.
+
+**New Summary: 4 ok, 6 spec-invalid, 1 failed (of 11 attempted).**
+(Was: 0 ok, 10 spec-invalid, 1 failed.)
+
+| example | before | after |
+| --- | --- | --- |
+| biolink-model | spec-invalid | spec-invalid (unchanged reason) |
+| biotic-interactions | failed | failed (unchanged reason) |
+| ccdhmodel | spec-invalid | **ok** |
+| environmental-data | spec-invalid | **ok** |
+| ghga-metadata-schema | spec-invalid | **ok** |
+| infdb-metadata | spec-invalid | **ok** |
+| kgx | spec-invalid | spec-invalid (unchanged reason) |
+| mixs | spec-invalid | spec-invalid (unchanged reason, byte-identical report) |
+| nmdc-schema | spec-invalid | spec-invalid (unchanged reason) |
+| sssom | spec-invalid | spec-invalid (unchanged reason) |
+| ukgov-metadata-exchange-model | spec-invalid | spec-invalid (unchanged reason) |
+
+**Now PASS `validate-spec`:** ccdhmodel, environmental-data,
+ghga-metadata-schema, infdb-metadata — exactly the four examples whose
+pre-fix failures were the *fully-visible* error sets (`S01`/`S03`/`S06`/
+`S12`/`S04`/`S17`, bugs #1–#5), i.e. every example that was *not* masked
+behind a `Q-1-11` schema-incomplete short-circuit now validates clean. This
+matches the fix tally above: ccdhmodel exercised bugs #1–#5 and now has 0
+lingering errors; environmental-data and ghga-metadata-schema exercised bugs
+#1 and #2 and now have 0; infdb-metadata (the isolated bug #2 repro) now has
+0. Relationship counts dropped accordingly where the generator now declines
+to emit a broken join rather than fabricate one (e.g. infdb-metadata
+4→0, ccdhmodel 263→0, environmental-data 20→0, ghga-metadata-schema 27→18) —
+consistent with "stop emitting garbage relationships" rather than
+"reverse the join direction," which is a valid resolution of bugs #1/#2.
+
+**Still spec-invalid / failed — confirmed all for documented reasons only:**
+- biolink-model, kgx, mixs, nmdc-schema, sssom,
+  ukgov-metadata-exchange-model: each reports a single `error[Q-1-11]`
+  pointing at a `range:\n- null\n- null` hole on an unbound `date`/`datetime`
+  column (e.g. biolink-model/kgx `creation_date`, mixs `cult_isol_date`,
+  nmdc-schema `add_date`, sssom `mapping_date`,
+  ukgov-metadata-exchange-model `DataService.created`) — the documented
+  SCHEMA-INCOMPLETE bounds-hole category, unrelated to Task 6's fixes and
+  not something the generator can manufacture from a schema that never
+  declared bounds. mixs's report/data-dict/loss.log are byte-identical to
+  the pre-fix baseline (no diff at all), as expected since mixs has no
+  class-valued/FK slots for bugs #1/#2 to touch.
+- biotic-interactions: unchanged `ScannerError: mapping values are not
+  allowed in this context ... line 11, column 6` — the documented upstream
+  `interaction.yaml` syntax bug (doubled `: :` in the `prefixes:` block),
+  a hard parse failure that occurs before generation even runs.
+
+No new or unexpected errors were introduced by the fixes; every remaining
+non-`ok` example falls into one of the two categories documented above.
