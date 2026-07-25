@@ -1,0 +1,530 @@
+---
+title: "environmental-data"
+---
+
+**Domain:** Water / environmental monitoring (BASIN3D)  
+**Source:** <https://raw.githubusercontent.com/cmungall/basin3d_schema/996d460de7dd2ab6ddd1d0f18952732afb79ec52/src/basin3d_schema/schema/basin3d_schema.yaml> (pinned `996d460de7dd2ab6ddd1d0f18952732afb79ec52`)  
+**validate-spec:** ❌ spec-invalid
+
+**Counts:** classes: 26, tables: 22, enums: 16, columns: 110, relationships: 20, scaffold_holes: 86
+
+## LinkML source (excerpt)
+
+```yaml
+id: https://w3id.org/cmungall/basin3d_schema/vocabulary
+name: vocabulary
+prefixes:
+  basin3d_schema: https://w3id.org/cmungall/basin3d_schema/
+  linkml: https://w3id.org/linkml/
+  UO: http://purl.obolibrary.org/obo/UO_
+  STATO: http://purl.obolibrary.org/obo/STATO_
+  ENVO: http://purl.obolibrary.org/obo/ENVO_
+  qudt: http://qudt.org/schema/qudt/
+  quantityKind: https://qudt.org/vocab/quantitykind/
+default_prefix: basin3d_schema
+default_range: string
+imports:
+  - linkml:types
+
+enums:
+  TimeFrequencyEnum:
+    permissible_values:
+      YEAR:
+        meaning: UO:0000036 ## year
+        unit:
+          ucum_code: a
+        annotations:
+          pandas: A
+      MONTH:
+        meaning: UO:0000035 ## month
+        unit:
+          ucum_code: mo
+        annotations:
+          pandas: M
+      DAY:
+        meaning: UO:0000033 ## day
+        unit:
+          ucum_code: d
+        annotations:
+          pandas: D
+      HOUR:
+        meaning: UO:0000032 ## hour
+        unit:
+          ucum_code: h
+        annotations:
+          pandas: H
+      MINUTE:
+        meaning: UO:0000031 ## minute
+        unit:
+          ucum_code: min
+        annotations:
+          pandas: M
+      SECOND:
+        meaning: UO:0000010 ## second
+        unit:
+          ucum_code: s
+        annotations:
+          pandas: S
+
+  CoordinateUnitEnum:
+    permissible_values:
+      ScalarDegreeUnit:
+        description: Grouping for enums that are scalars
+      CompoundDegreeUnit:
+# ... (205 more lines; see the vendored file)
+```
+
+## Generated data-dict (excerpt)
+
+```yaml
+$version: 0.1.0
+$learn_more: https://cmungall.github.io/basin3d_schema
+name: basin3d_schema
+label: basin3d_schema
+description: EXPERIMENTAL rendering of basin3d as linkml
+tables:
+- name: MonitoringFeature
+  description: A feature upon which monitoring is made. OGC Timeseries Profile OM_MonitoringFeature.
+  columns:
+  - name: related_party
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples: []
+  - name: description_reference
+    type: string
+    examples: []
+  - name: utc_offset
+    type: number
+    examples: []
+  - name: shape
+    type: string
+    examples: []
+  - name: coordinates
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples: []
+  - name: related_sampling_feature_complex
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples: []
+  - name: feature_type
+    type: string
+    examples: []
+  - name: description
+    type: string
+    examples: []
+  - name: name
+    type: string
+    examples: []
+  - name: id
+    type: string
+    examples: []
+  - name: observed_property_variables
+    type: string
+    examples: []
+- name: SamplingFeature
+  description: A feature where sampling is conducted. OGC Observation & Measurements
+    SF_SamplingFeature.
+  columns:
+  - name: related_sampling_feature_complex
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples: []
+  - name: feature_type
+    type: string
+    examples: []
+# ... (581 more lines; see the vendored file)
+```
+
+## Lossiness log
+
+```
+INCOMPLETE SCHEMA: column 'MonitoringFeature.related_party' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.description_reference' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.utc_offset' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.shape' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.coordinates' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.related_sampling_feature_complex' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MonitoringFeature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SamplingFeature.related_sampling_feature_complex' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SamplingFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SamplingFeature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SamplingFeature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SamplingFeature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SamplingFeature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.role' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.related_sampling_feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.related_sampling_feature' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'TimeValuePair.timestamp' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'TimeValuePair.value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ObservedPropertyVariable.basin3d_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ObservedPropertyVariable.units' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ObservedPropertyVariable.categories' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ObservedPropertyVariable.full_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GeographicCoordinate.units' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GeographicCoordinate.x' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'GeographicCoordinate.y' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Person.email' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Person.last_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Person.institution' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Person.first_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Person.role' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.shape' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.coordinates' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.related_sampling_feature_complex' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Observation.utc_offset' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Observation.feature_of_interest' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Observation.observed_property' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Observation.phenomenon_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Observation.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ObservedProperty.datasource_variable' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ObservedProperty.observed_property_variable' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ObservedProperty.sampling_medium' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ObservedProperty.datasource_description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'ObservedProperty.datasource' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.statistic' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.observed_property_variable' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.unit_of_measurement' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.result_points' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.utc_offset' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.feature_of_interest' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.observed_property' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.phenomenon_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'AbsoluteCoordinate.vertical_extent' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'AbsoluteCoordinate.horizontal_position' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'RepresentativeCoordinate.representative_point' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'RepresentativeCoordinate.vertical_position' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DepthCoordinate.value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DepthCoordinate.resolution' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Coordinate.representative' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Coordinate.absolute' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'VerticalCoordinate.value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'VerticalCoordinate.datum' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'VerticalCoordinate.resolution' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'AltitudeCoordinate.value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'AltitudeCoordinate.resolution' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Feature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Feature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Feature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Feature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Feature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataSource.id_prefix' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataSource.credentials' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataSource.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataSource.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'DataSource.location' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'HorizontalCoordinate.x' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'HorizontalCoordinate.y' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+schema prefixes/URIs dropped (data-dict has no URI concept)
+class 'MeasurementResultMixin': abstract/mixin flattened away (inheritance lost)
+class 'TimeMetadataMixin': abstract/mixin flattened away (inheritance lost)
+class 'MeasurementTimeseriesTVPResultMixin': abstract/mixin flattened away (inheritance lost)
+class 'MeasurementMetadataMixin': abstract/mixin flattened away (inheritance lost)
+```
+
+## validate-spec output
+
+```
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+  --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:13:7
+   |
+ 7 | - name: MonitoringFeature
+...
+10 |   - name: related_party
+...
+13 |     - foreign_key
+   |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+  --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:27:7
+   |
+ 7 | - name: MonitoringFeature
+...
+24 |   - name: coordinates
+...
+27 |     - foreign_key
+   |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+  --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:32:7
+   |
+ 7 | - name: MonitoringFeature
+...
+29 |   - name: related_sampling_feature_complex
+...
+32 |     - foreign_key
+   |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+  --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:56:7
+   |
+49 | - name: SamplingFeature
+...
+53 |   - name: related_sampling_feature_complex
+...
+56 |     - foreign_key
+   |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+  --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:88:7
+   |
+73 | - name: RelatedSamplingFeature
+...
+85 |   - name: related_sampling_feature
+...
+88 |     - foreign_key
+   |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:179:7
+    |
+169 | - name: SpatialSamplingFeature
+...
+176 |   - name: coordinates
+...
+179 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:184:7
+    |
+169 | - name: SpatialSamplingFeature
+...
+181 |   - name: related_sampling_feature_complex
+...
+184 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:231:7
+    |
+201 | - name: Observation
+...
+228 |   - name: feature_of_interest
+...
+231 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:236:7
+    |
+201 | - name: Observation
+...
+233 |   - name: observed_property
+...
+236 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:261:7
+    |
+249 | - name: ObservedProperty
+...
+258 |   - name: observed_property_variable
+...
+261 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:272:7
+    |
+249 | - name: ObservedProperty
+...
+269 |   - name: datasource
+...
+272 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:308:7
+    |
+274 | - name: MeasurementTimeseriesTVPObservation
+...
+305 |   - name: result_points
+...
+308 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:336:7
+    |
+274 | - name: MeasurementTimeseriesTVPObservation
+...
+333 |   - name: feature_of_interest
+...
+336 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:341:7
+    |
+274 | - name: MeasurementTimeseriesTVPObservation
+...
+338 |   - name: observed_property
+...
+341 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:362:7
+    |
+354 | - name: AbsoluteCoordinate
+...
+359 |   - name: vertical_extent
+...
+362 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:367:7
+    |
+354 | - name: AbsoluteCoordinate
+...
+364 |   - name: horizontal_position
+...
+367 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:380:7
+    |
+369 | - name: RepresentativeCoordinate
+...
+377 |   - name: representative_point
+...
+380 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:385:7
+    |
+369 | - name: RepresentativeCoordinate
+...
+382 |   - name: vertical_position
+...
+385 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:438:7
+    |
+431 | - name: Coordinate
+...
+435 |   - name: representative
+...
+438 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:443:7
+    |
+431 | - name: Coordinate
+...
+440 |   - name: absolute
+...
+443 |     - foreign_key
+    |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:582:43
+    |
+582 | - join: MonitoringFeature.related_party = Person.id
+    |                                           ^^^^^^^^^ table `Person` has no column `id`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:585:41
+    |
+585 | - join: MonitoringFeature.coordinates = Coordinate.id
+    |                                         ^^^^^^^^^^^^^ table `Coordinate` has no column `id`
+error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:589:16
+    |
+588 | - join: MonitoringFeature.related_sampling_feature_complex = SamplingFeature.id
+589 |   cardinality: one-to-many
+    |                ^^^^^^^^^^^ the left-side join column on `MonitoringFeature` is not marked `primary_key` or `unique`
+error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:592:16
+    |
+591 | - join: SamplingFeature.related_sampling_feature_complex = SamplingFeature.id
+592 |   cardinality: one-to-many
+    |                ^^^^^^^^^^^ the left-side join column on `SamplingFeature` is not marked `primary_key` or `unique`
+error[S06]: A `many-to-one` join must have a `primary_key` or `unique` column on its right ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:595:16
+    |
+594 | - join: RelatedSamplingFeature.related_sampling_feature = SamplingFeature.id
+595 |   cardinality: many-to-one
+    |                ^^^^^^^^^^^ the right-side join column on `SamplingFeature` is not marked `primary_key` or `unique`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:597:46
+    |
+597 | - join: SpatialSamplingFeature.coordinates = Coordinate.id
+    |                                              ^^^^^^^^^^^^^ table `Coordinate` has no column `id`
+error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:601:16
+    |
+600 | - join: SpatialSamplingFeature.related_sampling_feature_complex = SamplingFeature.id
+601 |   cardinality: one-to-many
+    |                ^^^^^^^^^^^ the left-side join column on `SpatialSamplingFeature` is not marked `primary_key` or `unique`
+error[S06]: A `many-to-one` join must have a `primary_key` or `unique` column on its right ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:604:16
+    |
+603 | - join: Observation.feature_of_interest = MonitoringFeature.id
+604 |   cardinality: many-to-one
+    |                ^^^^^^^^^^^ the right-side join column on `MonitoringFeature` is not marked `primary_key` or `unique`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:606:41
+    |
+606 | - join: Observation.observed_property = ObservedProperty.id
+    |                                         ^^^^^^^^^^^^^^^^^^^ table `ObservedProperty` has no column `id`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:609:55
+    |
+609 | - join: ObservedProperty.observed_property_variable = ObservedPropertyVariable.id
+    |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ table `ObservedPropertyVariable` has no column `id`
+error[S06]: A `many-to-one` join must have a `primary_key` or `unique` column on its right ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:613:16
+    |
+612 | - join: ObservedProperty.datasource = DataSource.id
+613 |   cardinality: many-to-one
+    |                ^^^^^^^^^^^ the right-side join column on `DataSource` is not marked `primary_key` or `unique`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:615:61
+    |
+615 | - join: MeasurementTimeseriesTVPObservation.result_points = TimeValuePair.id
+    |                                                             ^^^^^^^^^^^^^^^^ table `TimeValuePair` has no column `id`
+error[S06]: A `many-to-one` join must have a `primary_key` or `unique` column on its right ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:619:16
+    |
+618 | - join: MeasurementTimeseriesTVPObservation.feature_of_interest = MonitoringFeature.id
+619 |   cardinality: many-to-one
+    |                ^^^^^^^^^^^ the right-side join column on `MonitoringFeature` is not marked `primary_key` or `unique`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:621:65
+    |
+621 | - join: MeasurementTimeseriesTVPObservation.observed_property = ObservedProperty.id
+    |                                                                 ^^^^^^^^^^^^^^^^^^^ table `ObservedProperty` has no column `id`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:624:46
+    |
+624 | - join: AbsoluteCoordinate.vertical_extent = AltitudeCoordinate.id
+    |                                              ^^^^^^^^^^^^^^^^^^^^^ table `AltitudeCoordinate` has no column `id`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:627:50
+    |
+627 | - join: AbsoluteCoordinate.horizontal_position = GeographicCoordinate.id
+    |                                                  ^^^^^^^^^^^^^^^^^^^^^^^ table `GeographicCoordinate` has no column `id`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:630:57
+    |
+630 | - join: RepresentativeCoordinate.representative_point = AbsoluteCoordinate.id
+    |                                                         ^^^^^^^^^^^^^^^^^^^^^ table `AbsoluteCoordinate` has no column `id`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:633:54
+    |
+633 | - join: RepresentativeCoordinate.vertical_position = DepthCoordinate.id
+    |                                                      ^^^^^^^^^^^^^^^^^^ table `DepthCoordinate` has no column `id`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:636:37
+    |
+636 | - join: Coordinate.representative = RepresentativeCoordinate.id
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ table `RepresentativeCoordinate` has no column `id`
+error[S03]: A `join` must refer to known columns.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml:639:31
+    |
+639 | - join: Coordinate.absolute = AbsoluteCoordinate.id
+    |                               ^^^^^^^^^^^^^^^^^^^^^ table `AbsoluteCoordinate` has no column `id`
+```
+

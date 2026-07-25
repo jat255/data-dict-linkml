@@ -1,0 +1,238 @@
+---
+title: "sssom"
+---
+
+**Domain:** Ontology mapping standard  
+**Source:** <https://raw.githubusercontent.com/mapping-commons/sssom/25857209004bb3f3d0d111501bb097752012ebcd/src/sssom_schema/schema/sssom_schema.yaml> (pinned `25857209004bb3f3d0d111501bb097752012ebcd`)  
+**validate-spec:** ❌ spec-invalid
+
+**Counts:** classes: 9, tables: 9, enums: 4, columns: 110, relationships: 4, scaffold_holes: 27
+
+## LinkML source (excerpt)
+
+```yaml
+id: https://w3id.org/sssom/schema/
+name: sssom
+description:
+  Datamodel for Simple Standard for Sharing Ontological Mappings (SSSOM)
+imports:
+  - linkml:types
+prefixes:
+  dcterms: http://purl.org/dc/terms/
+  linkml: https://w3id.org/linkml/
+  sssom: https://w3id.org/sssom/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  oboInOwl: http://www.geneontology.org/formats/oboInOwl#
+  pav: http://purl.org/pav/
+  prov: http://www.w3.org/ns/prov#
+  skos: http://www.w3.org/2004/02/skos/core#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  semapv: https://w3id.org/semapv/vocab/
+see_also:
+  - https://github.com/mapping-commons/sssom
+  - https://mapping-commons.github.io/sssom/home/
+default_curi_maps:
+  - semweb_context
+  - obo_context
+default_prefix: sssom
+default_range: string
+
+enums:
+  sssom_version_enum:
+    permissible_values:
+      "1.0":
+        meaning: sssom:version1.0
+        description: SSSOM specification version 1.0
+      "1.1":
+        meaning: sssom:version1.1
+        description: SSSOM specification version 1.1
+  entity_type_enum:
+    permissible_values:
+      owl class:
+        meaning: owl:Class
+      owl object property:
+        meaning: owl:ObjectProperty
+      owl data property:
+        meaning: owl:DataProperty
+      owl annotation property:
+        meaning: owl:AnnotationProperty
+      owl named individual:
+        meaning: owl:NamedIndividual
+      skos concept:
+        meaning: skos:Concept
+      rdfs resource:
+        meaning: rdfs:Resource
+      rdfs class:
+        meaning: rdfs:Class
+      rdfs literal:
+        meaning: rdfs:Literal
+        description:
+          This value indicates that the entity being mapped is not a semantic
+          entity with a distinct identifier, but is instead represented entirely
+          by its literal label. This value MUST NOT be used in the
+# ... (1459 more lines; see the vendored file)
+```
+
+## Generated data-dict (excerpt)
+
+```yaml
+$version: 0.1.0
+$learn_more: https://github.com/mapping-commons/sssom
+name: sssom
+description: Datamodel for Simple Standard for Sharing Ontological Mappings (SSSOM)
+tables:
+- name: mapping set
+  description: Represents a set of mappings.
+  columns:
+  - name: sssom_version
+    description: The version of the SSSOM specification a mapping set is compliant
+      with.
+    type: enum
+    values:
+      '1.0': SSSOM specification version 1.0
+      '1.1': SSSOM specification version 1.1
+  - name: curie_map
+    description: A dictionary that contains prefixes as keys and their URI expansions
+      as values.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples: []
+  - name: mappings
+    description: Contains a list of mapping objects.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples: []
+  - name: mapping_set_id
+    description: A globally unique identifier for the mapping set (not each individual
+      mapping). Should ideally be resolvable.
+    type: string
+    constraints:
+    - required
+    examples:
+    - http://purl.obolibrary.org/obo/mondo/mappings/mondo_exactmatch_ncit.sssom.tsv
+  - name: mapping_set_version
+    description: A version string for the mapping.
+    type: string
+    examples:
+    - '2020-01-01'
+    - 1.2.1
+  - name: mapping_set_source
+    description: A mapping set or set of mapping set that was used to derive the mapping
+      set.
+    type: string
+    examples:
+    - http://purl.obolibrary.org/obo/mondo/mappings/2022-05-20/mondo_exactmatch_ncit.sssom.tsv
+  - name: mapping_set_title
+    description: The display name of a mapping set.
+    type: string
+    examples:
+    - The Mondo-OMIM mappings by Monarch Initiative.
+  - name: mapping_set_description
+    description: A description of the mapping set.
+    type: string
+    examples:
+    - This mapping set was produced to integrate human and mouse phenotype data at
+      the IMPC. It is primarily used for making mouse phenotypes searchable by human
+      synonyms at https://mousephenotype.org/.
+# ... (929 more lines; see the vendored file)
+```
+
+## Lossiness log
+
+```
+INCOMPLETE SCHEMA: column 'mapping set.curie_map' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping set.mappings' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'mapping_set_id': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_set_source': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'creator_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'license': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'subject_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_provider': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_tool_id': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping set.mapping_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+INCOMPLETE SCHEMA: column 'mapping set.publication_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+slot 'subject_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'subject_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'curation_rule': range 'EntityReference' has no data-dict type; mapped to string
+slot 'see_also': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'issue_tracker': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping set.other' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping set.extension_definitions' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'record_id': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping.record_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'subject_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'predicate_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_justification': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_justification': regex pattern dropped (no data-dict equivalent)
+slot 'mapping_justification': logical constraint dropped
+slot 'author_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'reviewer_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'creator_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'license': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'subject_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_provider': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_tool_id': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping.mapping_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+INCOMPLETE SCHEMA: column 'mapping.publication_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+INCOMPLETE SCHEMA: column 'mapping.review_date' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+slot 'curation_rule': range 'EntityReference' has no data-dict type; mapped to string
+slot 'subject_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'subject_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'see_also': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'issue_tracker_item': range 'EntityReference' has no data-dict type; mapped to string
+slot 'derived_from': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping.other' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'mapping_registry_id': range 'EntityReference' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping registry.mapping_registry_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping registry.mapping_registry_title' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping registry.mapping_registry_description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'imports': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping registry.imports' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping registry.mapping_set_references' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'documentation': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping registry.documentation' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'homepage': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping registry.homepage' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'issue_tracker': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_set_id': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mirror_from': range 'NonRelativeURI' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'mapping set reference.mirror_from' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping set reference.mapping_set_group' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'mapping set reference.last_updated' (date) needs range [min,max]; LinkML declares no bound. Add minimum_value/maximum_value to the slot.
+INCOMPLETE SCHEMA: column 'mapping set reference.local_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'prefix_name': range 'ncname' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'prefix.prefix_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'prefix_url': range 'uri' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'prefix.prefix_url' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'slot_name': range 'ncname' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'extension definition.slot_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'property': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'extension definition.property' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'type_hint': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'extension definition.type_hint' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+schema prefixes/URIs dropped (data-dict has no URI concept)
+```
+
+## validate-spec output
+
+```
+error[Q-1-11]: A value must have the type its schema requires.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/sssom/data-dict.yaml:233:7
+    |
+233 |     - null
+    |       ^^^^ Expected number, got null
+    |
+    = help: Use a numeric value without quotes?
+```
+

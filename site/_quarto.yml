@@ -9,6 +9,8 @@ website:
     left:
       - href: index.qmd
         text: Overview
+      - href: examples.qmd
+        text: Examples
       - href: mapping.qmd
         text: Mapping & Rules
       - href: walkthrough.qmd
@@ -28,3 +30,4 @@ format:
     toc: true
     code-copy: true
     code-overflow: wrap
+    css: styles.css

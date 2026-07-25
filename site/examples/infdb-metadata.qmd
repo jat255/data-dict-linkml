@@ -1,0 +1,201 @@
+---
+title: "infdb-metadata"
+---
+
+**Domain:** Relational database metadata (energy infrastructure)  
+**Source:** <https://raw.githubusercontent.com/tum-ens/InfDB/5f6784257cbc0c8a0ecf0454c75abfa3db5d9d4d/tools/infdb-metadata/src/schema.yaml> (pinned `5f6784257cbc0c8a0ecf0454c75abfa3db5d9d4d`)  
+**validate-spec:** ❌ spec-invalid
+
+**Counts:** classes: 4, tables: 4, enums: 0, columns: 21, relationships: 4, scaffold_holes: 20
+
+## LinkML source (excerpt)
+
+```yaml
+id: https://id.need.energy/dataschema
+name: dataschema
+description: A LinkML model for relational database metadata (Database → Schema → Table → Column).
+prefixes:
+  schema: http://schema.org/
+  linkml: https://w3id.org/linkml/
+  dataschema: https://id.need.energy/dataschema/
+default_curi_maps: 
+  - semweb_context
+default_prefix: dataschema
+default_range: string
+imports:
+  - linkml:types
+id_prefixes:
+  - dataschema
+
+########################
+#      CLASSES         #
+########################
+
+classes:
+  Database:
+    description: A relational database that contains one or more schemas.
+    attributes:
+      id:
+        identifier: true
+        range: uriorcurie
+        description: IRI of this database instance.
+      name:
+        range: string
+      schemas:
+        range: Schema
+        multivalued: true
+        inlined: true
+        description: Schemas included in the database.
+
+  Schema:
+    description: A schema inside a database that groups related tables.
+    attributes:
+      id:
+        identifier: true
+        range: uriorcurie
+        description: IRI of this schema instance.
+      catalog_name:
+        range: string
+      schema_name:
+        range: string
+      tables:
+        range: Table
+        multivalued: true
+        inlined: true
+        description: Tables defined in this schema.
+
+  Table:
+    description: A table within a schema.
+    attributes:
+      id:
+        identifier: true
+        range: uriorcurie
+        description: IRI of this table instance.
+# ... (45 more lines; see the vendored file)
+```
+
+## Generated data-dict (excerpt)
+
+```yaml
+$version: 0.1.0
+$learn_more: http://data-dict.tidyverse.org/
+name: dataschema
+description: "A LinkML model for relational database metadata (Database \u2192 Schema\
+  \ \u2192 Table \u2192 Column)."
+tables:
+- name: Database
+  description: A relational database that contains one or more schemas.
+  columns:
+  - name: id
+    description: IRI of this database instance.
+    type: string
+    constraints:
+    - primary_key
+    - required
+    examples: []
+  - name: name
+    type: string
+    examples: []
+  - name: schemas
+    description: Schemas included in the database.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples: []
+- name: Schema
+  description: A schema inside a database that groups related tables.
+  columns:
+  - name: id
+    description: IRI of this schema instance.
+    type: string
+    constraints:
+    - primary_key
+    - required
+    examples: []
+  - name: catalog_name
+    type: string
+    examples: []
+  - name: schema_name
+    type: string
+    examples: []
+  - name: tables
+    description: Tables defined in this schema.
+    type: number(id)
+    constraints:
+    - foreign_key
+    examples: []
+- name: Table
+  description: A table within a schema.
+  columns:
+  - name: id
+    description: IRI of this table instance.
+    type: string
+    constraints:
+    - primary_key
+    - required
+    examples: []
+  - name: table_name
+    type: string
+    examples: []
+# ... (66 more lines; see the vendored file)
+```
+
+## Lossiness log
+
+```
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Database.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Database.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Database.schemas' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Schema.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Schema.catalog_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Schema.schema_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Schema.tables' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Table.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Table.table_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Table.columns' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Table.primary_key' (number(id)) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Table.table_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+INCOMPLETE SCHEMA: column 'Column.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.table_catalog' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.table_schema' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.table_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.column_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.data_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.column_default' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+INCOMPLETE SCHEMA: column 'Column.ordinal_position' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+schema prefixes/URIs dropped (data-dict has no URI concept)
+```
+
+## validate-spec output
+
+```
+error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml:116:16
+    |
+115 | - join: Database.schemas = Schema.id
+116 |   cardinality: one-to-many
+    |                ^^^^^^^^^^^ the left-side join column on `Database` is not marked `primary_key` or `unique`
+error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml:119:16
+    |
+118 | - join: Schema.tables = Table.id
+119 |   cardinality: one-to-many
+    |                ^^^^^^^^^^^ the left-side join column on `Schema` is not marked `primary_key` or `unique`
+error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml:122:16
+    |
+121 | - join: Table.columns = Column.id
+122 |   cardinality: one-to-many
+    |                ^^^^^^^^^^^ the left-side join column on `Table` is not marked `primary_key` or `unique`
+error[S06]: A `one-to-many` join must have a `primary_key` or `unique` column on its left ("one") side.
+   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml:125:16
+    |
+124 | - join: Table.primary_key = Column.id
+125 |   cardinality: one-to-many
+    |                ^^^^^^^^^^^ the left-side join column on `Table` is not marked `primary_key` or `unique`
+```
+
