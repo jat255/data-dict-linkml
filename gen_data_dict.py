@@ -133,7 +133,12 @@ _NUMERIC = {"integer", "float", "double", "decimal"}
 # `+` (semver-ish). "1.2.3", "1.2.0", "01.2.3", "1.2.3-alpha", "1.2.3+build",
 # and "1.2.3-rc.1" all pass; "1.2", "1", "v1.2.3", "1.2.3.4", and "1.a.3" all
 # fail S17.
-_VERSION_RE = re.compile(r"^\d+\.\d+\.\d+([-+].*)?$")
+#
+# The trailing anchor is `\Z`, not `$`: in Python (non-MULTILINE), `$` matches
+# immediately before a trailing '\n', so a bare `$` would let "1.2.3\n" pass
+# this check even though data-dict itself rejects it (bug #5 follow-up). `\Z`
+# only matches the true end of the string, closing that gap.
+_VERSION_RE = re.compile(r"^\d+\.\d+\.\d+([-+].*)?\Z")
 
 
 def _is_valid_dd_version(v) -> bool:
@@ -364,14 +369,18 @@ def generate(schema_path, emit_source=False):
     for cls_name in concrete:
         cls = all_classes[cls_name]
         table = OrderedDict()
-        table["name"] = _clean_name(cls_name)
+        table_name = _clean_name(cls_name)
+        table["name"] = table_name
         if cls.title:
             table["label"] = cls.title
         if cls.description:
             table["description"] = cls.description
         if emit_source:
             # A location pointer, not data. Convention: lowercased class name.
-            table["source"] = OrderedDict(parquet=f"{cls_name.lower()}.parquet")
+            # Use the already-sanitized table name, not the raw cls_name, so a
+            # class name with embedded whitespace can't leak a raw space/
+            # newline into the parquet path.
+            table["source"] = OrderedDict(parquet=f"{table_name.lower()}.parquet")
         table["columns"] = [
             build_column(sv, cls_name, s, enums, class_names, relationships)
             for s in _ordered_slots(sv, cls_name)

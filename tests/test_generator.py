@@ -341,6 +341,45 @@ def test_valid_dotted_numeric_version_is_emitted(data_dict_bin):
     assert ok, output
 
 
+TRAILING_NEWLINE_VERSION_SCHEMA = """
+    id: https://example.org/trailingnewlineversion
+    name: trailingnewlineversion_test
+    version: "1.2.3\\n"
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Thing:
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: t1
+              - value: t2
+"""
+
+
+def test_version_with_trailing_newline_is_rejected(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(TRAILING_NEWLINE_VERSION_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    # Python's `$` (non-MULTILINE) matches before a trailing '\n', so a naive
+    # regex would let "1.2.3\n" slip through the generator's own gate even
+    # though data-dict itself rejects it. The gate must be airtight on its own.
+    assert "version" not in doc, doc.get("version")
+    assert any(
+        "not a valid data-dict" in m and "version" in m for m in gen_data_dict.LOSS
+    ), gen_data_dict.LOSS
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
 SPACED_SLOT_NAME_SCHEMA = """
     id: https://example.org/spacedname
     name: spacedname_test
