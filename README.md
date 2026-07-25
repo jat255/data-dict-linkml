@@ -132,7 +132,7 @@ Same rows either way.
 
 The [Findings](site/findings.qmd) page has some additional details.
 
-The generator has also been run across a dozen real registry schemas (UK
+The generator has also been run across 11 real registry schemas (UK
 government metadata, cancer data harmonization, biomedical ontologies, and
 more) to see how it holds up beyond the otters toy example. See the rendered
 [Examples](https://jat255.github.io/data-dict-linkml/examples.html) page, or

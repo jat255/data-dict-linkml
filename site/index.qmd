@@ -66,5 +66,5 @@ flowchart TD
   command.
 - [Findings](findings.qmd) is what I took away from it, including the thing I got
   wrong on the first pass.
-- [Examples](examples.qmd) runs the generator across a dozen real registry
+- [Examples](examples.qmd) runs the generator across 11 real registry
   schemas, not just otters.
