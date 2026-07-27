@@ -548,6 +548,110 @@ def test_fk_to_integer_identifier_is_number_id(data_dict_bin):
     assert ok, output
 
 
+FK_INT_ID_NO_EXAMPLES_SCHEMA = """
+    id: https://example.org/fkintnoex
+    name: fkintnoex_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Territory:
+        description: A referenced class whose identifier is an integer.
+        attributes:
+          id:
+            identifier: true
+            range: integer
+            examples:
+              - value: "1"
+              - value: "2"
+      Otter:
+        description: A class with a single-valued FK to Territory, but the FK
+          slot itself declares NO examples.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: o1
+              - value: o2
+          territory:
+            range: Territory
+"""
+
+
+def test_fk_to_integer_identifier_with_no_examples_is_typeless(data_dict_bin):
+    """Regression for the example-hole bug: a FK column whose target
+    identifier is number(id), with no examples of its own, must NOT be
+    re-typed to number(quantity) (that would disagree in type with
+    Territory.id and silently break the FK/PK type-matching guarantee).
+    It must instead be emitted typeless (no `type` key at all)."""
+    import yaml as _yaml
+
+    out = _generate_from_text(FK_INT_ID_NO_EXAMPLES_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    otter = next(t for t in doc["tables"] if t["name"] == "Otter")
+    territory = next(c for c in otter["columns"] if c["name"] == "territory")
+    assert "type" not in territory, territory
+    assert "foreign_key" in territory.get("constraints", []), territory
+    assert "examples" not in territory, territory
+
+    rels = doc.get("relationships", [])
+    assert any(r["join"] == "Otter.territory = Territory.id" for r in rels), rels
+
+    assert any("NO ID EXAMPLES" in m for m in gen_data_dict.LOSS), gen_data_dict.LOSS
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+ID_NO_EXAMPLES_SCHEMA = """
+    id: https://example.org/idnoex
+    name: idnoex_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Widget:
+        description: A class whose identifier slot is a plain integer with no
+          example values.
+        attributes:
+          id:
+            identifier: true
+            range: integer
+          label:
+            range: string
+            examples:
+              - value: foo
+              - value: bar
+"""
+
+
+def test_plain_id_with_no_examples_is_typeless(data_dict_bin):
+    """A plain number(id) primary key with no examples must also fall back to
+    typeless rather than being re-typed to number(quantity), which would strip
+    id-semantics from the identifier."""
+    import yaml as _yaml
+
+    out = _generate_from_text(ID_NO_EXAMPLES_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    widget = next(t for t in doc["tables"] if t["name"] == "Widget")
+    id_col = next(c for c in widget["columns"] if c["name"] == "id")
+    assert "type" not in id_col, id_col
+    assert "primary_key" in id_col.get("constraints", []), id_col
+    assert "examples" not in id_col, id_col
+
+    assert any("NO ID EXAMPLES" in m for m in gen_data_dict.LOSS), gen_data_dict.LOSS
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
 DATE_NO_BOUNDS_SCHEMA = """
     id: https://example.org/dateunbounded
     name: dateunbounded_test

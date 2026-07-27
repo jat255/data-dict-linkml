@@ -29,11 +29,16 @@ validate_spec.rs, rule S07), and LinkML supplies each one:
 Where the schema omits an `examples:` list or a bound, the generator fills it
 HONESTLY rather than dropping the column to typeless or inventing real-looking
 data: an absent range bound becomes the matching infinity (`[-.inf, +.inf]`,
-which data-dict reads as "observed min/max unknown"); an example-less numeric
-column is re-typed to `number(quantity)` with an unbounded range; an
-example-less string column gets an obviously-fake placeholder marker. Each fill
-is recorded as a loss (UNBOUNDED/PARTIAL RANGE, NUMERIC NO EXAMPLES,
-PLACEHOLDER EXAMPLES) so the gap is visible; annotate the LinkML to close it.
+which data-dict reads as "observed min/max unknown"); an example-less
+`number` column is re-typed to `number(quantity)` with an unbounded range; an
+example-less string column gets an obviously-fake placeholder marker. The one
+exception is `number(id)`: re-typing an identifier/FK column would break the
+FK-to-target-identifier type agreement (validate-spec does not type-check
+join sides, so the break would pass silently), and there is no honest numeric
+value to invent for an id, so an example-less `number(id)` column DOES drop to
+typeless (name only, no `type`) instead. Each fill is recorded as a loss
+(UNBOUNDED/PARTIAL RANGE, NUMERIC NO EXAMPLES, NO ID EXAMPLES, PLACEHOLDER
+EXAMPLES) so the gap is visible; annotate the LinkML to close it.
 
 Losses data-dict has no concept for:
   * URIs / prefixes / ontology mappings -> dropped.
@@ -347,7 +352,27 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
     else:  # EXAMPLE_TYPES: string, number, number(id)
         if examples:
             col["examples"] = examples
-        elif dd_type in ("number", "number(id)"):
+        elif dd_type == "number(id)":
+            # No honest "unknown" numeric value exists for an identifier, and
+            # unlike a plain number(quantity) hole, re-typing here is actively
+            # wrong: a FK column carries the data-dict type of the identifier
+            # it joins to (see valid_fk above), so clobbering an id-typed
+            # column to number(quantity) would make the FK and the target's
+            # primary key disagree in type -- a silent break of the FK/PK
+            # type-matching guarantee that validate-spec does NOT catch (it
+            # doesn't type-check join sides). Fall back to the spec-sanctioned
+            # typeless column instead: a column may be listed with only its
+            # `name` and no `type`, "acknowledging the column without
+            # describing it" -- never representation-checked, so this is
+            # honest rather than invented. Constraints (primary_key/
+            # foreign_key) and any relationships[] entry are unaffected.
+            col.pop("type", None)
+            note_loss(
+                f"NO ID EXAMPLES: column '{cls_name}.{slot.name}' (number(id)) has no "
+                f"example values; emitted typeless (acknowledged, not described) -- cannot "
+                f"fabricate identifiers or re-type without breaking key/FK type agreement."
+            )
+        elif dd_type == "number":
             # No honest "unknown" numeric value exists (a string placeholder
             # fails S12; any number would look real), so keep it numeric by
             # re-typing to number(quantity) with an unbounded observed range.

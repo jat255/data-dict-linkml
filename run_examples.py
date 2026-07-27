@@ -37,8 +37,12 @@ CONSTRUCT_KEYS = ["inheritance", "enums", "units", "foreign_keys",
 COUNT_KEYS = ["classes", "tables", "enums", "columns", "relationships", "filled"]
 
 # Loss-marker prefixes for honest fills (see gen_data_dict). Counted as `filled`
-# and keyed on by classify_constructs.
-FILL_MARKERS = ("UNBOUNDED RANGE", "PARTIAL RANGE", "NUMERIC NO EXAMPLES", "PLACEHOLDER EXAMPLES")
+# and keyed on by classify_constructs. Grouped by which construct they fill so
+# classify_constructs can key on the group directly instead of re-listing the
+# same literal strings.
+RANGE_FILL_MARKERS = ("UNBOUNDED RANGE", "PARTIAL RANGE")
+EXAMPLE_FILL_MARKERS = ("NUMERIC NO EXAMPLES", "PLACEHOLDER EXAMPLES", "NO ID EXAMPLES")
+FILL_MARKERS = RANGE_FILL_MARKERS + EXAMPLE_FILL_MARKERS
 
 
 def load_manifest(path: str) -> list[dict]:
@@ -141,7 +145,7 @@ def classify_constructs(sv, dd_doc: dict, loss_lines: list[str]) -> dict:
     out["nested_objects"] = "dropped" if dropped_ref else "n/a"
 
     range_cols = [c for c in cols if "range" in c]
-    if "UNBOUNDED RANGE" in loss or "PARTIAL RANGE" in loss:
+    if any(m in loss for m in RANGE_FILL_MARKERS):
         out["bounds"] = "filled"
     elif range_cols:
         out["bounds"] = "clean"
@@ -149,7 +153,7 @@ def classify_constructs(sv, dd_doc: dict, loss_lines: list[str]) -> dict:
         out["bounds"] = "n/a"
 
     ex_cols = [c for c in cols if "examples" in c]
-    if "PLACEHOLDER EXAMPLES" in loss or "NUMERIC NO EXAMPLES" in loss:
+    if any(m in loss for m in EXAMPLE_FILL_MARKERS):
         out["examples"] = "filled"
     elif any(c.get("examples") for c in ex_cols):
         out["examples"] = "clean"
