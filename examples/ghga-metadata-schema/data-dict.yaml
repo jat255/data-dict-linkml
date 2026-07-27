@@ -12,23 +12,27 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: key_type
     description: A semantic type that characterizes the attribute key (e.g., oxygen
       saturation measurement (MAXO:0000616)).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: value
     description: The value for an attribute (e.g., a numerical value without the units).
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: value_type
     description: The value_type that characterizes the attribute value (e.g., percentage
       (SIO:001413)).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Study
   description: A Study is an experimental investigation of a particular phenomenon.
     It involves a detailed examination and analysis of a subject to learn more about
@@ -40,20 +44,23 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: title
     description: A comprehensive title for this Study.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: description
     description: A detailed description (abstract) that describes the goals of this
       Study.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: types
     description: One or more types of this Study (e.g., Cancer Genomics, Epigenetics,
       Exome Sequencing).
@@ -100,17 +107,20 @@ tables:
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: affiliations
     description: The affiliations associated with this Study.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: attributes
     description: Key/value pairs corresponding to an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Experiment
   description: An Experiment is an investigation that consists of a coordinated set
     of actions and observations designed to generate data with the goal of verifying,
@@ -122,43 +132,51 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: experiment_method
     description: The alias of the Experiment Method that is associated with this Experiment.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: title
     description: The title for this Experiment (e.g., GHGAE_PBMC_RNAseq).
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: description
     description: A detailed description of this Experiment.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: type
     description: The type of this Experiment.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession of the 'Run' entity (EGAR).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: sample
     description: The alias of one or more Samples that are associated with this Experiment.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: attributes
     description: Key/value pairs corresponding to an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: ExperimentMethod
   description: The Experiment Method captures technical metadata describing the parameters
     used to generate output from the Sample.
@@ -169,25 +187,29 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: A short name identifying this Experiment Method.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: description
     description: A short description of this Experiment Method.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: type
     description: The type associated with this Experiment Method.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: library_type
     description: Describe the level of omics analysis (e.g., WGS, ATAC).
     type: enum
@@ -250,7 +272,8 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: library_preparation_kit_retail_name
     description: The retail name for the kit used to construct a genomic library.
       This may include the vendor name, kit name and kit version (e.g., Agilent sure
@@ -517,7 +540,8 @@ tables:
   - name: library_preparation_kit_manufacturer
     description: The manufacturer of the kit used for library preparation.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: primer
     description: The type of primer used for reverse transcription (e.g., oligo-dT
       or random).
@@ -543,7 +567,8 @@ tables:
     description: Subset of genes or specific regions of the genome, which are most
       likely to be involved in the phenotype under study.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: rnaseq_strandedness
     description: The strandedness of the library, whether reads come from both strands
       of the cDNA or only from the first (antisense) or the second (sense) strand.
@@ -631,12 +656,14 @@ tables:
   - name: sequencing_center
     description: Center where sample was sequenced.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: sequencing_read_length
     description: Length of sequencing reads (e.g., long or short or actual number
       of the read length).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: sequencing_layout
     description: Describe whether the library was sequenced in single-end (forward
       or reverse) or paired-end mode.
@@ -652,11 +679,13 @@ tables:
       for whole exome and targeted sequencing, (i.e. the number of times a particular
       locus was sequenced).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: flow_cell_id
     description: Flow cell ID (e.g., Experiment ID_Cell 1_Lane_1).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: flow_cell_type
     description: Type of flow cell used (e.g., S4, S2 for NovaSeq; PromethION, Flongle
       for Nanopore).
@@ -696,11 +725,13 @@ tables:
   - name: ega_accession
     description: The EGA accession of the 'Experiment' entity (EGAX).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: attributes
     description: Key/value pairs corresponding to an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Sample
   description: A Sample is a limited quantity of something to be used for testing,
     analysis, inspection, investigation, demonstration, or trial use.  It is prepared
@@ -712,22 +743,25 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: individual
     description: The alias of the Individual entity from which this Biospecimen or
       Sample was derived.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: A descriptive name of this Sample (e.g., GHGAS_Blood_Sample1 or GHGAS_PBMC_RNAseq_S1).
       This property must not include any personally identifiable data.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: type
     description: The type of the Sample.
     type: enum
@@ -748,15 +782,18 @@ tables:
       OTHER: A sample type differing from the available options was used for sequencing.
   - name: biological_replicate
     description: An integer to indicate the number of a biological replicate.
-    type: number
-    examples: []
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
   - name: description
     description: A concise description about the Sample source, the collection method,
       and the protocol which was followed to process this Sample.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: storage
     description: Methods by which a Sample is stored.
     type: enum
@@ -794,26 +831,31 @@ tables:
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: xref
     description: One or more cross-references for this Sample (e.g., this Sample may
       have an EBI BioSamples accession ID).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: biospecimen_name
     description: A descriptive name of this Biospecimen (e.g., GHGAB_caudate_nucleus_biospecimen).
       This property must not include any personally identifiable data.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: biospecimen_type
     description: The type of Biospecimen.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: biospecimen_description
     description: A concise description about the Biospecimen source, the collection
       method, and the protocol which was followed to process this Biospecimen.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: biospecimen_age_at_sampling
     description: The age of the Individual at the time of isolating this biospecimen.
     type: enum
@@ -850,12 +892,14 @@ tables:
     description: The tissue this Biospecimen originated from. Should be a term from
       the BRENDA Tissue Ontology vocabulary (e.g., kidney, blood, melanoma cell).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: biospecimen_tissue_id
     description: The corresponding ontology ID for the biospecimen_tissue_term (e.g.,
       BTO:0000671, BTO:0000089, BTO:0000848).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: biospecimen_isolation
     description: Method or device employed for collecting/isolating this Biospecimen.
     type: enum
@@ -887,7 +931,8 @@ tables:
   - name: attributes
     description: Key/value pairs corresponding to an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Individual
   description: An Individual is a Person who is participating in a Study.
   columns:
@@ -897,31 +942,36 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: phenotypic_features_terms
     description: The phenotypic feature concepts that the entity is associated with
       at the time of retrieval from the organism. The Phenotypic Feature is captured
       using a concept from the Human Phenotype Ontology (e.g., Lymph node hypoplasia,
       Cough, Hypotension).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: phenotypic_features_ids
     description: The corresponding ID to the HPO vocabulary (e.g., HP:0002732, HP:0012735,
       HP:0002615).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: diagnosis_ids
     description: One or more diagnoses that the entity is associated with at the time
       of retrieval from the organism. The diagnosis is captured using a code from
       ICD-10 (WHO version). Please restrict the ICD code to the chapter letter and
       two digits for the main diagnosis (e.g., E10, C01).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: diagnosis_terms
     description: The ICD-10 terms corresponding to the ICD-10 codes (e.g., Type 1
       diabetes mellitus, Malignant neoplasm of base of tongue).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: sex
     description: The biological sex of the Individual (e.g., female).
     type: enum
@@ -944,23 +994,27 @@ tables:
     description: 'The Individual''s geographical region. The used terms should be
       descendants of ''NCIT:C25464: country'' (e.g., Austria, Germany, Italy).'
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: geographical_region_id
     description: The corresponding ID to the NCIT vocabulary (e.g., NCIT:C16312, NCIT:C16636,
       NCIT:C16761).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ancestry_terms
     description: 'A person''s descent or lineage from a population. The used terms
       should be descendants of ''HANCESTRO:0004: ancestry category'' (e.g., African,
       European, Oceanian).'
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ancestry_ids
     description: The corresponding ID to the HANCESTRO vocabulary (e.g., HANCESTRO:0010,
       HANCESTRO:0005, HANCESTRO:0017).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Analysis
   description: An Analysis is a data transformation that transforms input data to
     output data.
@@ -971,40 +1025,47 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: analysis_method
     description: The alias of the Analysis Method that is associated with this Analysis.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: title
     description: The title that describes an entity.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: description
     description: A description summarizing how this Analysis was carried out (e.g.,
       description of computational tools, pipelines, workflows).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: type
     description: The type of this Analysis.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession of the 'Analysis' entity (EGAZ).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: research_data_files
     description: One or more aliases of the Research Data Files that this Analysis
       used as input to create Process Data Files.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: AnalysisMethod
   description: An Analysis Method captures the workflow steps that were performed
     to analyze data obtained from an Experiment.
@@ -1015,68 +1076,80 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: A name identifying this Analysis Method.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: description
     description: Description of an entity.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: type
     description: 'The type of an entity. Note: Not to be confused with rdf:type.'
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: workflow_name
     description: The workflow name.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: workflow_version
     description: The workflow version.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: workflow_repository
     description: The workflow repository (e.g., the URL).
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: workflow_doi
     description: A digital object identifier for the workflow. Can be a publication
       or the workflow commit that was used for the Analysis.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: workflow_tasks
     description: Tasks performed by the workflow
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: parameters
     description: Key/value pairs where key corresponds to a parameter name and value
       corresponds to a parameter value (e.g., 'aligner' = 'star_salmon',  'hisat2_build_memory'
       = '200.GB', 'split_fastq' = 50000000).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: software_versions
     description: key/value pairs where key corresponds to a software name and value
       corresponds to a version descriptor (e.g., `salmon` = '1.3.0', `trim-galore`
       = '0.6.6', `bedtools` = '2.29.2').
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: reference_name
     description: Name or identifier of the reference, e.g., "hg38", "dbSNP"
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: reference_type
     description: Type of reference data used
     type: enum
@@ -1093,19 +1166,23 @@ tables:
   - name: reference_source
     description: Source or provider of the reference, e.g., "UCSC", "Ensembl"
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: reference_link
     description: URL to the reference
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: reference_version
     description: Version or release identifier of the reference data
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: attributes
     description: Key/value pairs corresponding to an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Dataset
   description: A Dataset is a collection of Files that is prepared for distribution
     and is tied to a Data Access Policy.
@@ -1116,43 +1193,50 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: title
     description: A title for this Dataset.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: description
     description: A description summarizing this Dataset.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: types
     description: The type of this Dataset.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: data_access_policy
     description: The Data Access Policy that applies to this Dataset.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: study
     description: The Study associated with this Dataset.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: DataAccessPolicy
   description: A Data Access Policy specifies under which circumstances, legal or
     otherwise, a user can have access to one or more Datasets belonging to one or
@@ -1164,31 +1248,36 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: A name for this Data Access Policy.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: description
     description: A short description for this Data Access Policy.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: policy_text
     description: The complete text for the Data Access Policy.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: policy_url
     description: An alternative to the Data Access Policy text is to provide the URL
       for the policy. This is useful if the terms of the policy are available online
       at a resolvable URL.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: data_use_permission_term
     description: 'The Data Use Permission associated with this Data Use Policy. The
       used term should be a descendant of ''DUO:0000001: data use permission'' (e.g.,
@@ -1213,7 +1302,8 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: data_use_modifier_terms
     description: 'One or more Data Use Modifiers for the Data Use Permission associated
       with this Data Use Policy. The used terms should be descendants of ''DUO:0000017:
@@ -1270,18 +1360,21 @@ tables:
   - name: data_use_modifier_ids
     description: The DUO IDs corresponding to the Data Use Modifier terms (e.g., DUO:0000043).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: data_access_committee
     description: The Data Access Committee linked to this Data Use Policy.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: DataAccessCommittee
   description: A group of members that are delegated to grant access to one or more
     datasets after ensuring the criteria for data sharing has been met,  and request
@@ -1293,24 +1386,28 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: email
     description: The email of the Data Access Committee (e.g., DAC[at]email.com).
       This property must not include any personally identifiable data.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: institute
     description: The Institute a person is affiliated with.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Publication
   description: A Publication represents an article that is published. The minimum
     expectation is that the publication has a valid DOI.
@@ -1321,43 +1418,53 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: study
     description: The Study entity associated with this Publication.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: title
     description: The title for this Publication.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: abstract
     description: The study abstract that describes the goals. Can also hold abstract
       from a publication related to this Study.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: author
     description: Author(s) of this Publication.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: year
     description: The year in which the paper was published.
-    type: number
-    examples: []
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
   - name: journal
     description: The name of the journal.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: doi
     description: DOI identifier of a publication.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: xref
     description: One or more cross-references for this Publication.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: File
   description: A file is an object that contains information generated from a process,
     either an Experiment or an Analysis.
@@ -1368,24 +1475,28 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: The given filename.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: dataset
     description: The Dataset alias associated with this File.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: included_in_submission
     description: Whether a File is included in the Submission or not.
     type: boolean
@@ -1401,7 +1512,8 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: format
     description: The file format of the Research Data File (e.g., FASTQ, uBAM, FASTA).
     type: enum
@@ -1423,37 +1535,44 @@ tables:
       OTHER: A file format not captured by the controlled vocabulary.
   - name: technical_replicate
     description: An integer to indicate the technical replicate of this File.
-    type: number
+    type: number(quantity)
     constraints:
     - required
-    examples: []
+    range:
+    - -.inf
+    - .inf
   - name: sequencing_lane_id
     description: The identifier of a sequencing lane.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: experiments
     description: The aliases of the Experiments that produced this Research Data File.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: The given filename.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: dataset
     description: The Dataset alias associated with this File.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: included_in_submission
     description: Whether a File is included in the Submission or not.
     type: boolean
@@ -1469,7 +1588,8 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: format
     description: The file format of the Process Data File (e.g., CRAM, BAM).
     type: enum
@@ -1509,28 +1629,32 @@ tables:
       OTHER: A file format not captured by the controlled vocabulary.
   - name: analysis
     description: The alias of the Analysis that produced this Process Data File.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: The given filename.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: dataset
     description: The Dataset alias associated with this File.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: included_in_submission
     description: Whether a File is included in the Submission or not.
     type: boolean
@@ -1546,7 +1670,8 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: format
     description: The file format of the Supporting File (e.g., TXT, JSON).
     type: enum
@@ -1567,28 +1692,32 @@ tables:
       OTHER: A file format not captured by the controlled vocabulary.
   - name: experiment_method
     description: The Experiment Method associated with an entity.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: The given filename.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: dataset
     description: The Dataset alias associated with this File.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: included_in_submission
     description: Whether a File is included in the Submission or not.
     type: boolean
@@ -1605,7 +1734,8 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: format
     description: The file format of the Supporting File (e.g., TXT, JSON).
     type: enum
@@ -1626,28 +1756,32 @@ tables:
       OTHER: A file format not captured by the controlled vocabulary.
   - name: analysis_method
     description: The Analysis Process associated with an entity.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: The given filename.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: dataset
     description: The Dataset alias associated with this File.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: included_in_submission
     description: Whether a File is included in the Submission or not.
     type: boolean
@@ -1663,7 +1797,8 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: format
     description: The file format of the Supporting File (e.g., TXT, JSON).
     type: enum
@@ -1684,28 +1819,32 @@ tables:
       OTHER: A file format not captured by the controlled vocabulary.
   - name: individual
     description: The Individual associated with an entity.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     description: The given filename.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: dataset
     description: The Dataset alias associated with this File.
-    type: number(id)
+    type: string
     constraints:
     - foreign_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ega_accession
     description: The EGA accession ID of an entity.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: included_in_submission
     description: Whether a File is included in the Submission or not.
     type: boolean

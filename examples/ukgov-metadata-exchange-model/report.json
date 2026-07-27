@@ -17,7 +17,7 @@
     "enums": 6,
     "columns": 63,
     "relationships": 0,
-    "scaffold_holes": 50
+    "filled": 50
   },
   "constructs": {
     "inheritance": "flattened",
@@ -25,12 +25,12 @@
     "units": "n/a",
     "foreign_keys": "dropped",
     "nested_objects": "dropped",
-    "bounds": "hole",
-    "examples": "hole",
+    "bounds": "filled",
+    "examples": "filled",
     "uris": "dropped"
   },
   "validate_spec": {
-    "ok": false,
-    "output": "error[Q-1-11]: A value must have the type its schema requires.\n   --> /Users/josh/Documents/experiments/data-dict_linkml/examples/ukgov-metadata-exchange-model/data-dict.yaml:144:7\n    |\n144 |     - null\n    |       ^^^^ Expected number, got null\n    |\n    = help: Use a numeric value without quotes?\n"
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/ukgov-metadata-exchange-model/data-dict.yaml: ok\n"
   }
 }

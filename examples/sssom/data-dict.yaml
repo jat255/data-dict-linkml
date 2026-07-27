@@ -17,11 +17,13 @@ tables:
     description: A dictionary that contains prefixes as keys and their URI expansions
       as values.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: mappings
     description: Contains a list of mapping objects.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: mapping_set_id
     description: A globally unique identifier for the mapping set (not each individual
       mapping). Should ideally be resolvable.
@@ -226,15 +228,15 @@ tables:
       the mapping was published or compiled in a SSSOM file.
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: publication_date
     description: The date the mapping was published. This is different from the date
       the mapping was asserted.
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: subject_match_field
     description: A list of properties, annotations or attributes related to the subject
       that was used to establish the match. This property is recommended for use in
@@ -324,7 +326,8 @@ tables:
       https://github.com/mapping-commons/sssom/blob/master/examples/schema/extension-slots.sssom.tsv
       for an alternative approach based on extension slots.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: comment
     description: Free text field containing either curator notes or text generated
       by tool providing additional informative information.
@@ -335,7 +338,8 @@ tables:
   - name: extension_definitions
     description: A list that defines the extension slots used in the mapping set.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: mapping
   description: Represents an individual mapping between a pair of entities.
   columns:
@@ -352,7 +356,8 @@ tables:
       \ value. The identifier MUST be a URI; beyond that, its format is unconstrained\
       \ and the identifier MUST be treated as an opaque string."
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: subject_id
     description: The ID of the subject of the mapping.
     type: string
@@ -667,23 +672,23 @@ tables:
       the mapping was published or compiled in a SSSOM file.
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: publication_date
     description: The date the mapping was published. This is different from the date
       the mapping was asserted.
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: review_date
     description: The date the mapping was reviewed. This is different from the date
       the mapping was asserted and published. If this field is used in a mapping,
       reviewer_id and/or reviewer_label MUST also be be set.
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: confidence
     description: 'A value assigned by the creator of the mapping to denote the creator''s
       confidence or estimated probability that the mapping record is correct. A value
@@ -821,7 +826,8 @@ tables:
       https://github.com/mapping-commons/sssom/blob/master/examples/schema/extension-slots.sssom.tsv
       for an alternative approach based on extension slots.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: comment
     description: Free text field containing either curator notes or text generated
       by tool providing additional informative information.
@@ -838,31 +844,38 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: mapping_registry_title
     description: The title of a mapping registry.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: mapping_registry_description
     description: The description of a mapping registry.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: imports
     description: A list of registries that should be imported into this one.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: mapping_set_references
     description: A list of mapping set references.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: documentation
     description: A URL to the documentation of this mapping commons.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: homepage
     description: A URL to a homepage of this mapping commons.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: issue_tracker
     description: A URL location of the issue tracker for this entity.
     type: string
@@ -885,7 +898,8 @@ tables:
     description: A URL location from which to obtain a resource, such as a mapping
       set.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: registry_confidence
     description: 'This value is set by the creator/maintainer of the mapping registry
       and reflects the confidence the mapping registry has in the correctness (i.e.,
@@ -900,28 +914,32 @@ tables:
     description: Set by the owners of the mapping registry. A way to group related
       mapping sets for example for UI purposes.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: last_updated
     description: The date this reference was last updated.
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: local_name
     description: The local name assigned to file that corresponds to the downloaded
       mapping set.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: prefix
   columns:
   - name: prefix_name
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: prefix_url
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: extension_definition
   description: A definition of an extension (non-standard) slot.
   columns:
@@ -930,17 +948,20 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: property
     description: The property associated with the extension slot. It is intended to
       provide a non-ambiguous meaning to the slot (contrary to the slot_name, which
       for brevity reasons may be ambiguous).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: type_hint
     description: Expected type of the values of the extension slot.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Propagatable
   description: Metamodel extension class to describe slots whose value can be propagated
     down from the MappingSet class to the Mapping class.

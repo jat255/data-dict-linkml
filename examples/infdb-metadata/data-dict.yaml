@@ -13,14 +13,17 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: name
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: schemas
     description: Schemas included in the database.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Schema
   description: A schema inside a database that groups related tables.
   columns:
@@ -30,17 +33,21 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: catalog_name
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: schema_name
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: tables
     description: Tables defined in this schema.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Table
   description: A table within a schema.
   columns:
@@ -50,22 +57,27 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: table_name
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: columns
     description: Columns of the table.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: primary_key
     description: PK columns of the table.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: table_type
     description: Type of the table (e.g., BASE TABLE, VIEW).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Column
   description: A column inside a table.
   columns:
@@ -75,31 +87,40 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: table_catalog
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: table_schema
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: table_name
     description: The name of the table this column belongs to.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: column_name
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: data_type
     description: The data type of the column (e.g., INTEGER, VARCHAR).
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: is_nullable
     description: Indicates if the column can contain null values.
     type: boolean
   - name: column_default
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: ordinal_position
     description: The position of the column in the table (1-based index).
-    type: number
-    examples: []
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf

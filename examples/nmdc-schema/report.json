@@ -17,7 +17,7 @@
     "enums": 148,
     "columns": 1486,
     "relationships": 28,
-    "scaffold_holes": 786
+    "filled": 785
   },
   "constructs": {
     "inheritance": "flattened",
@@ -25,12 +25,12 @@
     "units": "clean",
     "foreign_keys": "clean",
     "nested_objects": "dropped",
-    "bounds": "hole",
-    "examples": "hole",
+    "bounds": "filled",
+    "examples": "filled",
     "uris": "dropped"
   },
   "validate_spec": {
     "ok": false,
-    "output": "error[Q-1-11]: A value must have the type its schema requires.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:1640:7\n     |\n1640 |     - null\n     |       ^^^^ Expected number, got null\n     |\n     = help: Use a numeric value without quotes?\n"
+    "output": "error[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:1706:7\n     |\n1496 | - name: DataObject\n...\n1703 |   - name: was_generated_by\n...\n1706 |     - foreign_key\n     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:1721:7\n     |\n1496 | - name: DataObject\n...\n1715 |   - name: superseded_by\n...\n1721 |     - foreign_key\n     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:2018:7\n     |\n1936 | - name: MetagenomeAnnotation\n...\n2012 |   - name: superseded_by\n...\n2018 |     - foreign_key\n     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S01]: Every `foreign_key` column must have a matching relationship to a `primary_key`.\n    --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:9943:7\n     |\n9936 | - name: FunctionalAnnotationAggMember\n...\n9940 |   - name: was_generated_by\n...\n9943 |     - foreign_key\n     |       ^^^^^^^^^^^ is `foreign_key` but no relationship points it at a `primary_key`\nerror[S02]: A `join` must refer to known tables.\n     --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:11501:39\n      |\n11501 | - join: DataObject.was_generated_by = DataEmitterProcess.id\n      |                                       ^^^^^^^^^^^^^^^^^^^^^ table `DataEmitterProcess` is not defined\nerror[S02]: A `join` must refer to known tables.\n     --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:11504:36\n      |\n11504 | - join: DataObject.superseded_by = WorkflowExecution.id\n      |                                    ^^^^^^^^^^^^^^^^^^^^ table `WorkflowExecution` is not defined\nerror[S02]: A `join` must refer to known tables.\n     --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:11507:46\n      |\n11507 | - join: MetagenomeAnnotation.superseded_by = WorkflowExecution.id\n      |                                              ^^^^^^^^^^^^^^^^^^^^ table `WorkflowExecution` is not defined\nerror[S02]: A `join` must refer to known tables.\n     --> /Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml:11558:58\n      |\n11558 | - join: FunctionalAnnotationAggMember.was_generated_by = AnnotatingWorkflow.id\n      |                                                          ^^^^^^^^^^^^^^^^^^^^^ table `AnnotatingWorkflow` is not defined\n"
   }
 }

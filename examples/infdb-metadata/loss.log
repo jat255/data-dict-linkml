@@ -1,29 +1,29 @@
 slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
-INCOMPLETE SCHEMA: column 'Database.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Database.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Database.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Database.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'Database.schemas' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'Database.schemas' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Database.schemas' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
-INCOMPLETE SCHEMA: column 'Schema.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Schema.catalog_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Schema.schema_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Schema.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Schema.catalog_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Schema.schema_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'Schema.tables' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'Schema.tables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Schema.tables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
-INCOMPLETE SCHEMA: column 'Table.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Table.table_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Table.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Table.table_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'Table.columns' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'Table.columns' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Table.columns' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'Table.primary_key' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'Table.primary_key' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Table.table_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Table.primary_key' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Table.table_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
-INCOMPLETE SCHEMA: column 'Column.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Column.table_catalog' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Column.table_schema' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Column.table_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Column.column_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Column.data_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Column.column_default' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Column.ordinal_position' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Column.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.table_catalog' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.table_schema' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.table_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.column_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.data_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.column_default' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'Column.ordinal_position' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
 schema prefixes/URIs dropped (data-dict has no URI concept)

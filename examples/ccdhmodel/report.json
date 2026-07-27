@@ -17,7 +17,7 @@
     "enums": 106,
     "columns": 335,
     "relationships": 0,
-    "scaffold_holes": 0
+    "filled": 0
   },
   "constructs": {
     "inheritance": "flattened",

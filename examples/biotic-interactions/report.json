@@ -17,7 +17,7 @@
     "enums": 0,
     "columns": 0,
     "relationships": 0,
-    "scaffold_holes": 0
+    "filled": 0
   },
   "constructs": {
     "inheritance": "failed",

@@ -17,7 +17,7 @@
     "enums": 0,
     "columns": 21,
     "relationships": 0,
-    "scaffold_holes": 20
+    "filled": 20
   },
   "constructs": {
     "inheritance": "n/a",
@@ -25,8 +25,8 @@
     "units": "n/a",
     "foreign_keys": "dropped",
     "nested_objects": "dropped",
-    "bounds": "n/a",
-    "examples": "hole",
+    "bounds": "clean",
+    "examples": "filled",
     "uris": "dropped"
   },
   "validate_spec": {

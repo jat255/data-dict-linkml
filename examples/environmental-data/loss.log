@@ -1,109 +1,109 @@
 class-valued slot 'MonitoringFeature.related_party' -> target 'Person' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'MonitoringFeature.related_party' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.description_reference' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.utc_offset' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.shape' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.related_party' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.description_reference' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'MonitoringFeature.utc_offset' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.shape' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'MonitoringFeature.coordinates' -> target 'Coordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'MonitoringFeature.coordinates' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.coordinates' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'MonitoringFeature.related_sampling_feature_complex' -> target 'SamplingFeature' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'MonitoringFeature.related_sampling_feature_complex' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MonitoringFeature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.related_sampling_feature_complex' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.observed_property_variables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'SamplingFeature.related_sampling_feature_complex' -> target 'SamplingFeature' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'SamplingFeature.related_sampling_feature_complex' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SamplingFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SamplingFeature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SamplingFeature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SamplingFeature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SamplingFeature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.role' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.related_sampling_feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.related_sampling_feature_complex' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.observed_property_variables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'RelatedSamplingFeature.role' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'RelatedSamplingFeature.related_sampling_feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'RelatedSamplingFeature.related_sampling_feature' -> target 'SamplingFeature' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'RelatedSamplingFeature.related_sampling_feature' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'TimeValuePair.timestamp' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'TimeValuePair.value' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ObservedPropertyVariable.basin3d_id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ObservedPropertyVariable.units' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ObservedPropertyVariable.categories' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ObservedPropertyVariable.full_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'GeographicCoordinate.units' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'GeographicCoordinate.x' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'GeographicCoordinate.y' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Person.email' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Person.last_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Person.institution' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Person.first_name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Person.role' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.shape' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'RelatedSamplingFeature.related_sampling_feature' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'TimeValuePair.timestamp' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'TimeValuePair.value' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedPropertyVariable.basin3d_id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedPropertyVariable.units' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedPropertyVariable.categories' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedPropertyVariable.full_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'GeographicCoordinate.units' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'GeographicCoordinate.x' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'GeographicCoordinate.y' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.email' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.last_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.institution' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.first_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.role' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.shape' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'SpatialSamplingFeature.coordinates' -> target 'Coordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.coordinates' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.coordinates' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'SpatialSamplingFeature.related_sampling_feature_complex' -> target 'SamplingFeature' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.related_sampling_feature_complex' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'SpatialSamplingFeature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Observation.utc_offset' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.related_sampling_feature_complex' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.observed_property_variables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'Observation.utc_offset' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
 class-valued slot 'Observation.feature_of_interest' -> target 'MonitoringFeature' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'Observation.feature_of_interest' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Observation.feature_of_interest' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'Observation.observed_property' -> target 'ObservedProperty' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'Observation.observed_property' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Observation.phenomenon_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Observation.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ObservedProperty.datasource_variable' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Observation.observed_property' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Observation.phenomenon_time' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Observation.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.datasource_variable' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'ObservedProperty.observed_property_variable' -> target 'ObservedPropertyVariable' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'ObservedProperty.observed_property_variable' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ObservedProperty.sampling_medium' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'ObservedProperty.datasource_description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.observed_property_variable' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.sampling_medium' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.datasource_description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'ObservedProperty.datasource' -> target 'DataSource' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'ObservedProperty.datasource' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.statistic' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.observed_property_variable' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.unit_of_measurement' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.datasource' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.statistic' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.observed_property_variable' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.unit_of_measurement' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'MeasurementTimeseriesTVPObservation.result_points' -> target 'TimeValuePair' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.result_points' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.utc_offset' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.result_points' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'MeasurementTimeseriesTVPObservation.utc_offset' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
 class-valued slot 'MeasurementTimeseriesTVPObservation.feature_of_interest' -> target 'MonitoringFeature' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.feature_of_interest' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.feature_of_interest' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'MeasurementTimeseriesTVPObservation.observed_property' -> target 'ObservedProperty' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.observed_property' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.phenomenon_time' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'MeasurementTimeseriesTVPObservation.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.observed_property' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.phenomenon_time' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'AbsoluteCoordinate.vertical_extent' -> target 'AltitudeCoordinate' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'AbsoluteCoordinate.vertical_extent' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'AbsoluteCoordinate.vertical_extent' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'AbsoluteCoordinate.horizontal_position' -> target 'GeographicCoordinate' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'AbsoluteCoordinate.horizontal_position' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'AbsoluteCoordinate.horizontal_position' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'RepresentativeCoordinate.representative_point' -> target 'AbsoluteCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'RepresentativeCoordinate.representative_point' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'RepresentativeCoordinate.representative_point' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'RepresentativeCoordinate.vertical_position' -> target 'DepthCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'RepresentativeCoordinate.vertical_position' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'DepthCoordinate.value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'DepthCoordinate.resolution' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'RepresentativeCoordinate.vertical_position' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'DepthCoordinate.value' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'DepthCoordinate.resolution' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
 class-valued slot 'Coordinate.representative' -> target 'RepresentativeCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'Coordinate.representative' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Coordinate.representative' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
 class-valued slot 'Coordinate.absolute' -> target 'AbsoluteCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
-INCOMPLETE SCHEMA: column 'Coordinate.absolute' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'VerticalCoordinate.value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'VerticalCoordinate.datum' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'VerticalCoordinate.resolution' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'AltitudeCoordinate.value' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'AltitudeCoordinate.resolution' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Feature.feature_type' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Feature.description' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Feature.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Feature.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'Feature.observed_property_variables' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'DataSource.id_prefix' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'DataSource.credentials' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'DataSource.name' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'DataSource.id' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'DataSource.location' (string) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'HorizontalCoordinate.x' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
-INCOMPLETE SCHEMA: column 'HorizontalCoordinate.y' (number) needs non-empty examples; none declared. Add `examples:` to the LinkML slot (use slot_usage for per-table values).
+PLACEHOLDER EXAMPLES: column 'Coordinate.absolute' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'VerticalCoordinate.value' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'VerticalCoordinate.datum' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'VerticalCoordinate.resolution' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'AltitudeCoordinate.value' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'AltitudeCoordinate.resolution' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.observed_property_variables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.id_prefix' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.credentials' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.location' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'HorizontalCoordinate.x' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'HorizontalCoordinate.y' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
 schema prefixes/URIs dropped (data-dict has no URI concept)
 class 'MeasurementResultMixin': abstract/mixin flattened away (inheritance lost)
 class 'TimeMetadataMixin': abstract/mixin flattened away (inheritance lost)

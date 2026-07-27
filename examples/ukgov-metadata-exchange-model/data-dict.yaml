@@ -22,22 +22,26 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: email
     description: The e-mail address to be used to contact the organisational contact
       for the resource as listed in the [contact name](/ukgov-metadata-exchange-model/contactName).
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: telephone
     description: Telephone number for the contact team
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: address
     description: Address for the contact team
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: DataService
   description: A collection of operations that provides access to one or more datasets
     or data processing functions.
@@ -51,25 +55,29 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: endpointDescription
     description: A description of the services available via the end-points, including
       their operations, parameters etc.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: endpointURL
     description: 'The electronic location where the item (file) being described can
       be found. Note that there could be a security risk in sharing the endpoint URL
       for internal services, e.g. hackers can target the endpoint if they become aware
       of it. '
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: servesData
     description: A collection of data that this data service can distribute.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: serviceStatus
     description: "The status of the resource in the context of a particular workflow\
       \ process. \nLifecycle status"
@@ -126,14 +134,16 @@ tables:
     description: An alternative name used as a substitute or additional access point
       for an information resource.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: contactPoint
     description: The organisational contact to obtain further information or provide
       feedback about an information resource.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: created
     description: "The date, or date and time, on which the content of an information\
       \ resource is created or compiled. \n\n__When used on a metadata record__ The\
@@ -141,8 +151,8 @@ tables:
       \ catalogue."
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: creator
     description: The business entity responsible for creating or compiling the original
       content of an information resource.
@@ -1562,7 +1572,8 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: issued
     description: 'The date, or date and time, on which an information resource was
       originally published or otherwise made publicly available for the first time.
@@ -1570,13 +1581,14 @@ tables:
       Date of formal issuance (e.g., publication) of the distribution.'
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: keyword
     description: Uncontrolled terms (words or phrases) assigned to describe an information
       resource.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: licence
     description: 'Reference to the legal document outlining access and usage rights
       for an information resource.
@@ -1585,7 +1597,8 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: modified
     description: The date, or date and time, on which the content of an information
       resource is changed.
@@ -1593,8 +1606,8 @@ tables:
     constraints:
     - required
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: publisher
     description: The business entity responsible for making an information resource
       publicly available.
@@ -3010,7 +3023,8 @@ tables:
   - name: relatedResource
     description: A resource that bears a close relationship to the described resource.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: securityClassification
     description: An information security designation that identifies the minimum level
       of protection assigned to an information resource.
@@ -3028,7 +3042,8 @@ tables:
     description: 'A short textual summary of the resource with a maximum length of
       250 characters. '
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: title
     description: 'The full and formal name given to an information resource.
 
@@ -3036,13 +3051,15 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: type
     description: The type of the resource being defined
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: theme
     description: 'Topic
 
@@ -3054,13 +3071,15 @@ tables:
       A controlled term that expresses a topic of the intellectual content of an information
       resource.'
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: version
     description: The version indicator (name or identifier) of a resource.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Dataset
   description: A collection of data, published or curated by a single agent, and available
     for access or download in one or more representations.
@@ -3074,11 +3093,13 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: distribution
     description: An available distribution of the dataset.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: updateFrequency
     description: "The time interval at which new or updated versions of an information\
       \ resource are issued.\n\nThe frequency at which a dataset is published.\t\n\
@@ -3128,14 +3149,16 @@ tables:
     description: An alternative name used as a substitute or additional access point
       for an information resource.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: contactPoint
     description: The organisational contact to obtain further information or provide
       feedback about an information resource.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: created
     description: "The date, or date and time, on which the content of an information\
       \ resource is created or compiled. \n\n__When used on a metadata record__ The\
@@ -3143,8 +3166,8 @@ tables:
       \ catalogue."
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: creator
     description: The business entity responsible for creating or compiling the original
       content of an information resource.
@@ -4564,7 +4587,8 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: issued
     description: 'The date, or date and time, on which an information resource was
       originally published or otherwise made publicly available for the first time.
@@ -4572,13 +4596,14 @@ tables:
       Date of formal issuance (e.g., publication) of the distribution.'
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: keyword
     description: Uncontrolled terms (words or phrases) assigned to describe an information
       resource.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: licence
     description: 'Reference to the legal document outlining access and usage rights
       for an information resource.
@@ -4587,7 +4612,8 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: modified
     description: The date, or date and time, on which the content of an information
       resource is changed.
@@ -4595,8 +4621,8 @@ tables:
     constraints:
     - required
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: publisher
     description: The business entity responsible for making an information resource
       publicly available.
@@ -6012,7 +6038,8 @@ tables:
   - name: relatedResource
     description: A resource that bears a close relationship to the described resource.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: securityClassification
     description: An information security designation that identifies the minimum level
       of protection assigned to an information resource.
@@ -6030,7 +6057,8 @@ tables:
     description: 'A short textual summary of the resource with a maximum length of
       250 characters. '
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: title
     description: 'The full and formal name given to an information resource.
 
@@ -6038,13 +6066,15 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: type
     description: The type of the resource being defined
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: theme
     description: 'Topic
 
@@ -6056,13 +6086,15 @@ tables:
       A controlled term that expresses a topic of the intellectual content of an information
       resource.'
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: version
     description: The version indicator (name or identifier) of a resource.
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Distribution
   description: A specific representation of a dataset. A dataset might be available
     in multiple serializations that may differ in various ways, including natural
@@ -6078,7 +6110,8 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: accessRights
     description: A rights statement that concerns how the distribution is accessed.
     type: enum
@@ -6099,7 +6132,8 @@ tables:
   - name: accessService
     description: A data service that gives access to the distribution of the dataset.
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: byteSize
     description: 'The filesize of the item (file) being described.
 
@@ -6112,7 +6146,8 @@ tables:
 
       A free-text account of the distribution.'
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: downloadURL
     description: 'The electronic location where the item (file) being described can
       be found.
@@ -6120,7 +6155,8 @@ tables:
       The URL of the downloadable file in a given format. E.g., CSV file or RDF file.
       The format is indicated by the distribution''s `dcterms:format` and/or `dcat:mediaType`.'
     type: string
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: issued
     description: 'The date, or date and time, on which an information resource was
       originally published or otherwise made publicly available for the first time.
@@ -6128,8 +6164,8 @@ tables:
       Date of formal issuance (e.g., publication) of the distribution.'
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: licence
     description: 'Reference to the legal document outlining access and usage rights
       for an information resource.
@@ -6138,7 +6174,8 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: mediaType
     description: 'The file format or encoding method of the item (file) being described.
 
@@ -6146,14 +6183,15 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: modified
     description: The date, or date and time, on which the content of an information
       resource is changed.
     type: date
     range:
-    - null
-    - null
+    - -.inf
+    - .inf
   - name: title
     description: 'The full and formal name given to an information resource.
 
@@ -6161,13 +6199,15 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: type
     description: The type of the resource being defined
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
 - name: Organisation
   description: Represents an Organisation
   columns:
@@ -6180,7 +6220,8 @@ tables:
     constraints:
     - primary_key
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
   - name: title
     description: 'The full and formal name given to an information resource.
 
@@ -6188,4 +6229,5 @@ tables:
     type: string
     constraints:
     - required
-    examples: []
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
