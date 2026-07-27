@@ -26,8 +26,14 @@ validate_spec.rs, rule S07), and LinkML supplies each one:
     example types-> NON-EMPTY `examples`      from slot `examples:` (use
       (string, number, number(id))            `slot_usage` for per-table values)
 
-Where the schema omits an `examples:` list or a bound, the generator emits the
-column as a flagged SCAFFOLD hole; annotate the LinkML to close it.
+Where the schema omits an `examples:` list or a bound, the generator fills it
+HONESTLY rather than dropping the column to typeless or inventing real-looking
+data: an absent range bound becomes the matching infinity (`[-.inf, +.inf]`,
+which data-dict reads as "observed min/max unknown"); an example-less numeric
+column is re-typed to `number(quantity)` with an unbounded range; an
+example-less string column gets an obviously-fake placeholder marker. Each fill
+is recorded as a loss (UNBOUNDED/PARTIAL RANGE, NUMERIC NO EXAMPLES,
+PLACEHOLDER EXAMPLES) so the gap is visible; annotate the LinkML to close it.
 
 Losses data-dict has no concept for:
   * URIs / prefixes / ontology mappings -> dropped.
@@ -125,6 +131,11 @@ def _clean_name(name) -> str:
 RANGE_TYPES = {"number(ordinal)", "number(quantity)", "date", "datetime"}
 EXAMPLE_TYPES = {"string", "number", "number(id)"}  # boolean/enum handled apart
 
+# An obviously-fake marker for an example-type column the source under-annotated.
+# data-dict requires non-empty `examples` on string columns, but a schema-only
+# conversion has no observed data; this stands in without looking real.
+PLACEHOLDER_EXAMPLE = "<unknown: schema-only conversion, no example data>"
+
 _NUMERIC = {"integer", "float", "double", "decimal"}
 
 # data-dict's S17 rule (verified empirically against `data-dict validate-spec`,
@@ -145,11 +156,9 @@ def _is_valid_dd_version(v) -> bool:
     return bool(_VERSION_RE.match(str(v)))
 
 
-def map_type(sv: SchemaView, slot, is_enum: bool, is_fk: bool) -> str:
+def map_type(sv: SchemaView, slot, is_enum: bool) -> str:
     if is_enum:
         return "enum"
-    if is_fk:
-        return "number(id)"  # FK carries the referenced table's identifier
     rng = slot.range or sv.schema.default_range or "string"
     if slot.identifier and rng in _NUMERIC:
         return "number(id)"
@@ -240,8 +249,13 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
         # second, generic loss note on top of the precise one above. Set the
         # fallback type directly instead.
         dd_type = "string"
+    elif valid_fk:
+        # A foreign key carries the data-dict type of the identifier it
+        # references, so the FK column and the target's primary key agree
+        # (a string CURIE id -> string FK; an integer id -> number(id) FK).
+        dd_type = map_type(sv, tid, is_enum=False)
     else:
-        dd_type = map_type(sv, slot, is_enum, valid_fk)
+        dd_type = map_type(sv, slot, is_enum)
     col["type"] = dd_type
 
     # Constraints ----------------------------------------------------------
@@ -280,7 +294,18 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
 
     if dd_type == "enum":
         pvs = sv.get_enum(rng).permissible_values
-        if any(pv.description or pv.title for pv in pvs.values()):
+        if not pvs:
+            # A dynamic / reachable_from enum with no materialized permissible
+            # values would emit `values: []`, which fails S07. Treat it as a
+            # string hole and mark it with a placeholder (Change 3 string path).
+            col["type"] = "string"
+            col["examples"] = [PLACEHOLDER_EXAMPLE]
+            note_loss(
+                f"PLACEHOLDER EXAMPLES: column '{cls_name}.{slot.name}' (enum with no "
+                f"permissible values) supplies none in the source; emitted as a string "
+                f"placeholder marker (dynamic/reachable_from enum, no values to enumerate)."
+            )
+        elif any(pv.description or pv.title for pv in pvs.values()):
             col["values"] = OrderedDict(
                 (k, pv.title or pv.description or k) for k, pv in pvs.items()
             )
@@ -291,27 +316,55 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
         pass  # must carry none of values/range/examples
 
     elif dd_type in RANGE_TYPES:
+        # data-dict `range` describes *observed* min/max (a warning, not a
+        # constraint). A schema-only conversion has no observed data, so an
+        # absent bound is filled with the matching infinity rather than
+        # dropping the column to typeless -- honest ("unbounded"), not invented.
         lo = slot.minimum_value
         hi = slot.maximum_value
         if lo is not None and hi is not None:
             col["range"] = [lo, hi]
-        else:
+        elif lo is not None or hi is not None:
+            if lo is None:
+                lo = float("-inf")
+                filled = "-inf"
+            else:
+                hi = float("inf")
+                filled = "+inf"
             note_loss(
-                f"INCOMPLETE SCHEMA: column '{cls_name}.{slot.name}' ({dd_type}) needs "
-                f"range [min,max]; LinkML declares "
-                f"{'no' if lo is None and hi is None else 'only one'} bound. Add "
-                f"minimum_value/maximum_value to the slot."
+                f"PARTIAL RANGE: column '{cls_name}.{slot.name}' ({dd_type}) declares "
+                f"only one bound; missing side filled with {filled}."
             )
-            col["range"] = [lo, hi]  # partial -> fails validation, surfaces the gap
+            col["range"] = [lo, hi]
+        else:
+            col["range"] = [float("-inf"), float("inf")]
+            note_loss(
+                f"UNBOUNDED RANGE: column '{cls_name}.{slot.name}' ({dd_type}) has no "
+                f"declared bounds; emitted [-.inf, +.inf] (data-dict range describes "
+                f"observed data, absent in a schema-only conversion)."
+            )
 
     else:  # EXAMPLE_TYPES: string, number, number(id)
-        if not examples:
+        if examples:
+            col["examples"] = examples
+        elif dd_type in ("number", "number(id)"):
+            # No honest "unknown" numeric value exists (a string placeholder
+            # fails S12; any number would look real), so keep it numeric by
+            # re-typing to number(quantity) with an unbounded observed range.
+            col["type"] = "number(quantity)"
+            col["range"] = [float("-inf"), float("inf")]
             note_loss(
-                f"INCOMPLETE SCHEMA: column '{cls_name}.{slot.name}' ({dd_type}) needs "
-                f"non-empty examples; none declared. Add `examples:` to the LinkML slot "
-                f"(use slot_usage for per-table values)."
+                f"NUMERIC NO EXAMPLES: column '{cls_name}.{slot.name}' ({dd_type}) has no "
+                f"example values in the source; re-typed to number(quantity) with unbounded "
+                f"range (data-dict examples describe observed data, absent here)."
             )
-        col["examples"] = examples
+        else:  # string
+            col["examples"] = [PLACEHOLDER_EXAMPLE]
+            note_loss(
+                f"PLACEHOLDER EXAMPLES: column '{cls_name}.{slot.name}' (string) has no "
+                f"example values in the source; emitted a placeholder marker (data-dict "
+                f"examples describe observed data, absent here)."
+            )
 
     # Foreign key -> relationships[] ---------------------------------------
     # Only valid single-valued FKs to an identified target reach here (see the

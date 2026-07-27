@@ -439,3 +439,277 @@ def test_spaced_name_is_cleaned_and_logged_as_loss_once(data_dict_bin):
 
     ok, output = run_validate_spec(out, data_dict_bin)
     assert ok, output
+
+
+# ---------------------------------------------------------------------------
+# Honest fills: under-annotated schemas convert without going typeless and
+# without fabricating real-looking data.
+# ---------------------------------------------------------------------------
+
+FK_STRING_ID_SCHEMA = """
+    id: https://example.org/fkstr
+    name: fkstr_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Gene:
+        description: A referenced class whose identifier is a string CURIE.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: "HGNC:1"
+              - value: "HGNC:2"
+      Association:
+        description: A class with a single-valued FK to Gene (a string id).
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: a1
+              - value: a2
+          subject:
+            range: Gene
+"""
+
+
+def test_fk_to_string_identifier_is_string_column(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(FK_STRING_ID_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    assoc = next(t for t in doc["tables"] if t["name"] == "Association")
+    subject = next(c for c in assoc["columns"] if c["name"] == "subject")
+    # Change 1: FK column takes the referenced identifier's type (string here),
+    # NOT the old blanket number(id).
+    assert subject["type"] == "string", subject
+    assert "foreign_key" in subject.get("constraints", []), subject
+    # A valid relationship still joins the string FK to the string id.
+    rels = doc.get("relationships", [])
+    assert any(r["join"] == "Association.subject = Gene.id" for r in rels), rels
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+FK_INT_ID_SCHEMA = """
+    id: https://example.org/fkint
+    name: fkint_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Territory:
+        description: A referenced class whose identifier is an integer.
+        attributes:
+          id:
+            identifier: true
+            range: integer
+            examples:
+              - value: "1"
+              - value: "2"
+      Otter:
+        description: A class with a single-valued FK to Territory (an integer id).
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: o1
+              - value: o2
+          territory:
+            range: Territory
+            examples:
+              - value: "1"
+              - value: "2"
+"""
+
+
+def test_fk_to_integer_identifier_is_number_id(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(FK_INT_ID_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    otter = next(t for t in doc["tables"] if t["name"] == "Otter")
+    territory = next(c for c in otter["columns"] if c["name"] == "territory")
+    # FK to an integer identifier stays number(id).
+    assert territory["type"] == "number(id)", territory
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+DATE_NO_BOUNDS_SCHEMA = """
+    id: https://example.org/dateunbounded
+    name: dateunbounded_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Event:
+        description: A class with a date slot that declares no bounds.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: e1
+              - value: e2
+          happened_on:
+            range: date
+"""
+
+
+def test_date_without_bounds_gets_unbounded_range(data_dict_bin):
+    import math
+    import yaml as _yaml
+
+    out = _generate_from_text(DATE_NO_BOUNDS_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    event = next(t for t in doc["tables"] if t["name"] == "Event")
+    col = next(c for c in event["columns"] if c["name"] == "happened_on")
+    assert col["type"] == "date", col
+    lo, hi = col["range"]
+    assert math.isinf(lo) and lo < 0, col
+    assert math.isinf(hi) and hi > 0, col
+    assert any("UNBOUNDED RANGE" in m for m in gen_data_dict.LOSS), gen_data_dict.LOSS
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+PARTIAL_RANGE_SCHEMA = """
+    id: https://example.org/partialrange
+    name: partialrange_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Measurement:
+        description: A quantity slot with only a lower bound declared.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: m1
+              - value: m2
+          score:
+            range: float
+            unit:
+              ucum_code: kg
+            minimum_value: 0
+"""
+
+
+def test_range_with_only_minimum_fills_upper_infinity(data_dict_bin):
+    import math
+    import yaml as _yaml
+
+    out = _generate_from_text(PARTIAL_RANGE_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    meas = next(t for t in doc["tables"] if t["name"] == "Measurement")
+    col = next(c for c in meas["columns"] if c["name"] == "score")
+    lo, hi = col["range"]
+    assert lo == 0, col
+    assert math.isinf(hi) and hi > 0, col
+    assert any("PARTIAL RANGE" in m for m in gen_data_dict.LOSS), gen_data_dict.LOSS
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+PLAIN_NUMBER_SCHEMA = """
+    id: https://example.org/plainnumber
+    name: plainnumber_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Sample:
+        description: A plain numeric slot with no unit and no examples.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: s1
+              - value: s2
+          count:
+            range: integer
+"""
+
+
+def test_number_without_examples_retyped_to_quantity(data_dict_bin):
+    import math
+    import yaml as _yaml
+
+    out = _generate_from_text(PLAIN_NUMBER_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    sample = next(t for t in doc["tables"] if t["name"] == "Sample")
+    col = next(c for c in sample["columns"] if c["name"] == "count")
+    assert col["type"] == "number(quantity)", col
+    lo, hi = col["range"]
+    assert math.isinf(lo) and lo < 0, col
+    assert math.isinf(hi) and hi > 0, col
+    assert "examples" not in col, col
+    assert any("NUMERIC NO EXAMPLES" in m for m in gen_data_dict.LOSS), gen_data_dict.LOSS
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+STRING_NO_EXAMPLES_SCHEMA = """
+    id: https://example.org/stringnoex
+    name: stringnoex_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Note:
+        description: A string slot with no example values.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: n1
+              - value: n2
+          body:
+            range: string
+"""
+
+
+def test_string_without_examples_gets_placeholder(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(STRING_NO_EXAMPLES_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    note = next(t for t in doc["tables"] if t["name"] == "Note")
+    col = next(c for c in note["columns"] if c["name"] == "body")
+    assert col["examples"] == [gen_data_dict.PLACEHOLDER_EXAMPLE], col
+    assert any("PLACEHOLDER EXAMPLES" in m for m in gen_data_dict.LOSS), gen_data_dict.LOSS
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
