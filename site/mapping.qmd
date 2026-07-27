@@ -10,7 +10,7 @@ of it. Here's what maps to what:
 | LinkML | data-dict.yaml | Notes |
 |--------|----------------|-------|
 | `schema.name` / `title` / `description` | top-level `name` / `label` / `description` | straight across |
-| `schema.version` | `version.number` | |
+| `schema.version` | `version.number` | only if it's a valid `x.y.z` (see below); dropped with a loss note otherwise |
 | a concrete `class` | a `tables[]` entry | one class ⇔ one table |
 | an `abstract` / `mixin` class | nothing | its slots get flattened into descendants |
 | a `tree_root` class | nothing | it's a document wrapper, not a table |
@@ -20,21 +20,30 @@ of it. Here's what maps to what:
 | `slot.required: true` | `required` constraint | |
 | `slot.unit.ucum_code` | column `units` (and `number(quantity)`) | |
 | enum `permissible_values` | column `values` | as a `{code: label}` map when there are labels |
-| `minimum_value` / `maximum_value` | `range: [min, max]` | range types only |
-| slot `examples:` | column `examples: [...]` | coerced to the column type; `slot_usage` gives per-table values |
-| a slot whose range is a class | `foreign_key` column + a `relationships[]` entry | the relational/object seam |
+| `minimum_value` / `maximum_value` | `range: [min, max]` | range types only; see the fill rules below when one or both are missing |
+| slot `examples:` | column `examples: [...]` | coerced to the column type; `slot_usage` gives per-table values; see the fill rules below when there are none |
+| a slot whose range is a class | `foreign_key` column + a `relationships[]` entry | only when the target is a concrete, identified, single-valued class — see below |
 
 ### Types
 
 | LinkML range | data-dict `type` |
 |--------------|------------------|
-| `integer` / `float` / `double` / `decimal` | `number`, or `number(quantity)` with a unit, or `number(id)` for an identifier or FK |
+| `integer` / `float` / `double` / `decimal` | `number`, or `number(quantity)` with a unit, or `number(id)` for an identifier |
 | `string` | `string` |
 | `boolean` | `boolean` |
 | `date` | `date` |
 | `datetime` | `datetime` |
 | an enum | `enum` |
-| a class reference | `number(id)` + `foreign_key` |
+| a class reference (valid FK) | the type of the *target's identifier slot*, not always `number(id)` |
+
+A foreign-key column no longer defaults to `number(id)`. It now carries
+whatever data-dict type the target class's own identifier slot maps to, so
+the FK and the primary key it joins to always agree. This matters for schemas
+like biolink-model and kgx, which key most classes by a string CURIE
+(`id: string`, `identifier: true`) rather than a number: those FK columns are
+now emitted as `string`, matching the target, instead of the old hardcoded
+`number(id)` — which would never have matched a string primary key in the
+first place.
 
 ## The data-dict type rules
 
@@ -48,8 +57,67 @@ out of the validator source,
 |-------------|--------------------|-------------------------------------|
 | `enum` | `values` | Yes, from `permissible_values` |
 | `boolean` | none of values/range/examples | Yes, trivially |
-| `number(ordinal)`, `number(quantity)`, `date`, `datetime` | `range: [min, max]` | Yes, if both bounds are declared |
-| `string`, `number`, `number(id)` | a non-empty `examples` list | Yes, from slot `examples:` (otherwise you get a flagged hole) |
+| `number(ordinal)`, `number(quantity)`, `date`, `datetime` | `range: [min, max]` | Only if the source declares both bounds — see fill rules below when it doesn't |
+| `string`, `number`, `number(id)` | a non-empty `examples` list | Only if the source declares `examples:` — see fill rules below when it doesn't |
+
+data-dict's `range` and `examples` describe **observed data** (per the
+[spec](https://data-dict.tidyverse.org/spec.html#representative-values), a
+value outside them is a warning, not an error), while LinkML's equivalents are
+optional schema annotations a modeler may never have added. Most real
+schemas leave most slots unannotated this way — bounding a date or listing
+example id values isn't something schema authors tend to do. A schema-only
+conversion (no data file) has no observed values to fall back on for those
+columns, so the generator has to decide what to emit instead of just leaving
+the column incomplete.
+
+### Fill rules for under-annotated columns
+
+| Source situation | What gets emitted | Loss logged as |
+|---|---|---|
+| Range-type column (`number(ordinal)`, `number(quantity)`, `date`, `datetime`), no bounds declared | `range: [-.inf, +.inf]` | `UNBOUNDED RANGE` |
+| Range-type column, only one bound declared | The missing side filled with the matching infinity | `PARTIAL RANGE` |
+| Plain `number`, no examples | Re-typed to `number(quantity)` with `range: [-.inf, +.inf]` | `NUMERIC NO EXAMPLES` |
+| `string`, no examples | `examples: ["<unknown: schema-only conversion, no example data>"]` | `PLACEHOLDER EXAMPLES` |
+| `number(id)` (identifier or FK column), no examples | Left typeless — `name` only, no `type:` | `NO ID EXAMPLES` |
+| Enum with no materialized `permissible_values` (a dynamic/`reachable_from` enum) | Re-typed to `string` with the same placeholder example | `PLACEHOLDER EXAMPLES` |
+
+None of these invent a value that could pass for real data — an infinite
+bound is an honest "unknown, not zero," and the string placeholder is
+unmissably a marker, not a sample. The `number(id)` case is deliberately the
+odd one out: it doesn't get re-typed like a plain `number` would, because a
+foreign key's type has to keep matching the identifier it targets (see
+above), and `validate-spec` doesn't check that the two sides of a join agree
+in type — so silently re-typing an id column could break that agreement
+without `validate-spec` ever catching it. Falling back to a typeless column
+(data-dict's own spec-sanctioned "acknowledged but not described" column)
+avoids that trap instead. Every fill is logged to `loss.log` and shows up in
+the [Examples](examples.qmd) matrix as `filled`, distinct from `clean`
+(fully annotated in the source).
+
+## Foreign keys the flattened model can't express
+
+A class-valued slot only becomes a `foreign_key` column plus a
+`relationships[]` entry when the reference can actually be expressed in a
+flat, single-table-per-class model: the target has to be a concrete class (not
+abstract/mixin/`tree_root`), it has to declare an `identifier` slot, and the
+source slot has to be single-valued. When any of those don't hold, the
+generator drops the relationship — emitting a plain string column instead of
+a `foreign_key`/`join` pair that `validate-spec` would reject — and logs it:
+
+- **Target is abstract or mixin.** A polymorphic reference like biolink's
+  `attribute.has_attribute_type -> ontology_class` doesn't resolve to any
+  single table, since abstract/mixin classes are flattened away rather than
+  emitted (see the inheritance row above). There's nowhere for the `join` to
+  point. This is the single biggest relationship loss in the whole corpus —
+  231 dropped in each of biolink-model and kgx.
+- **Target has no `identifier` slot.** Nothing to join to.
+- **Slot is multivalued.** LinkML's flattened take on one-to-many
+  containment puts the reference on the parent side, as a list column. A
+  valid data-dict one-to-many needs the foreign key on the *child* row
+  instead, which flattened LinkML containment doesn't provide.
+
+See [Findings](findings.qmd#two-shapes-of-reference-the-flattened-model-cant-express)
+for the worked examples and counts.
 
 ## Name normalization
 
@@ -76,5 +144,10 @@ because data-dict has no concept to hold them:
   table; its slots are copied down into each concrete class that used them
   (`class_induced_slots()`), and the fact that they shared a parent is lost.
 
-Everything else, types, constraints, enums, units, bounds, examples, and the
-relationships, comes through intact.
+A regex `slot.pattern` and any `any_of`/`all_of` logical constraint are also
+dropped outright — neither has a data-dict equivalent.
+
+Everything else — types, constraints, enums, units, and single-valued FKs to
+identified concrete classes — comes through intact, or, where the source
+didn't annotate it, filled honestly per the rules above rather than left
+incomplete.

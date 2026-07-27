@@ -108,10 +108,23 @@ data-dict representation without losing a ton of information. For example:
 data-dict allows each column to carry `values`, `range`, or `examples`, and
 all three map directly from ordinary LinkML slot annotations: 
 `permissible_values`, `minimum_value`/`maximum_value`, and
-`examples:`. A fully annotated schema is enough on its own. One potential snag is that
-`examples:` is optional in LinkML and easy to leave off; when a column is missing it, the
-generator flags that column, and you either add the examples to the schema or
-fill them from data.
+`examples:`. A fully annotated schema is enough on its own.
+
+The bigger snag, and the main finding of this experiment: data-dict's
+`range`/`examples` are *descriptive* — the min/max and sample values actually
+**observed in the data** — while LinkML's equivalents are optional schema
+annotations that most real schemas leave off most of the time (nobody bounds
+a date slot or lists example id values in a schema). A schema-only
+conversion has no data to observe, so it structurally can't produce a *true*
+range or example list for an unannotated column. The generator fills the gap
+honestly instead of leaving the column incomplete or inventing believable
+values: an unbounded numeric/date range becomes `[-.inf, +.inf]`, an
+example-less string gets an unmissable placeholder marker, and an
+example-less identifier column is left typeless rather than faked (since
+data-dict doesn't type-check a foreign key against the identifier it
+targets, and re-typing an id column risks silently breaking that agreement).
+Every fill is logged, and shown in the [Examples](https://jat255.github.io/data-dict-linkml/examples.html)
+matrix as `filled` — a distinct, honest outcome from `clean`.
 
 Semantic information is not handled quite as cleanly. data-dict has no
 place for URIs or ontology mappings, so those get dropped. It's also flat
@@ -120,23 +133,36 @@ LinkML abstract parent like `NamedThing` disappears and its fields get copied
 down into each table that inherited them. This isn't really a problem, but more
 of a consequence of the data-dict design. There are plenty of LinkML generators
 (such as the JSON Schema generator) that have to generate concrete representations
-of inheritence, so this is fine for data-dict as well.
+of inheritence, so this is fine for data-dict as well. The same flattening
+means a foreign key to an *abstract* class (a polymorphic reference) can't
+point at any single table either, so it gets dropped too — the biggest such
+case in the registry sweep below is 231 relationships lost in each of
+biolink-model and kgx.
 
 One interesting thing to note is how foreign keys are handled. LinkML says 
 "this slot's value is a `Territory`" (a reference to another object). 
 data-dict says "this is an FK column, and here's the join." The generator 
-translates between the two. That split is also why there are two copies of the 
+translates between the two, and the FK column's type now matches whatever
+the target's own identifier is typed as (a string CURIE id gets a `string`
+FK, not a hardcoded `number(id)`). That split is also why there are two copies of the 
 data: `survey.data.yaml` is the nested shape
 LinkML validates, and the Parquet files are the flat shape data-dict validates.
 Same rows either way.
 
-The [Findings](site/findings.qmd) page has some additional details.
+The [Findings](site/findings.qmd) page goes into all of this in more detail.
 
 The generator has also been run across 11 real registry schemas (UK
 government metadata, cancer data harmonization, biomedical ontologies, and
-more) to see how it holds up beyond the otters toy example. See the rendered
-[Examples](https://jat255.github.io/data-dict-linkml/examples.html) page, or
-the `examples/` directory (`examples/SWEEP_NOTES.md` has the full triage).
+more) to see how it holds up beyond the otters toy example. **10 of the 11
+loadable schemas now produce a `validate-spec`-clean `data-dict.yaml`**; the
+one holdout, `biotic-interactions`, fails on an upstream YAML syntax bug in
+the source schema itself, not on anything this generator does. "Clean" here
+often means "clean with a lot of `filled` columns and some dropped
+relationships" rather than "converted with nothing lost" — see the
+[Findings](site/findings.qmd) page and the [Examples](https://jat255.github.io/data-dict-linkml/examples.html)
+page for the honest per-schema numbers, or the `examples/` directory
+(`examples/SWEEP_NOTES.md` has the full triage across all three rounds of
+fixes).
 
 ## Docs site
 

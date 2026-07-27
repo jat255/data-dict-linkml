@@ -11,10 +11,13 @@ title: "Findings"
 valid dictionary without touching any data, which is why the generator never
 reads a data file.
 
-The catch is that `examples:` is optional in LinkML and often left off. When it
-is, those columns come out incomplete and the generator flags them. Filling them
-from real data is one option; writing the `examples:` into the schema is the
-other. Neither the schema nor the data has to come first.
+The catch is that `range`/`examples` in data-dict and in LinkML aren't the same
+kind of thing, even though they share a name. That turned out to be the biggest
+finding in this whole experiment, big enough to get its own section below. The
+short version: LinkML's bounds and examples are optional, and a schema rarely
+bothers to declare them for every slot. The generator used to just flag those
+columns as incomplete and stop there. It now fills them, honestly, so a
+sparsely-annotated schema still produces something `validate-spec` accepts.
 
 ## What gets lost
 
@@ -39,107 +42,198 @@ The one spot where the two formats genuinely think differently is the foreign
 key. LinkML treats a link as a reference between objects: the `territory` slot's
 range is the `Territory` class. data-dict treats it as an FK column plus a
 relationship with a join expression. The generator does the translation, turning
-one class-valued slot into a `number(id)` column and a `relationships[]` entry.
+one class-valued slot into a foreign-key column and a `relationships[]` entry.
+
+The FK column's type isn't fixed at `number(id)` any more, either. It now
+matches whatever type the target's identifier actually is, so a class keyed by
+a string CURIE (biolink/kgx both do this) gets a `string` FK column pointing at
+a `string` primary key, not a `number(id)` column that would never match. That
+was a real bug in the original version of the generator: it hardcoded FK
+columns to `number(id)` regardless of what the target's own key looked like.
 
 This is also why the repo carries the data twice. `survey.data.yaml` is the
 nested, object-shaped version that LinkML validates. The Parquet files are the
 flat, columnar version that data-dict validates. Same rows, two shapes.
 
+### Two shapes of reference the flattened model can't express
+
+Even with the type-matching fix, two shapes of LinkML reference still can't
+become a data-dict foreign key at all, and the generator drops them rather
+than emit something `validate-spec` would reject:
+
+- **A reference to an abstract or mixin class.** A polymorphic slot like
+  biolink's `attribute.has_attribute_type -> ontology_class` doesn't point at
+  any single concrete table — `ontology_class` is never emitted as a table of
+  its own, its slots are flattened into whichever concrete classes use it (see
+  [What gets lost](#what-gets-lost) above). There's no single table a
+  `foreign_key`/`join` pair could point at, so the generator emits a plain
+  string column instead and logs the relationship as lost. This is the largest
+  single loss category in the whole sweep: **231 relationships dropped** in
+  each of biolink-model and kgx (the same 4 abstract target classes,
+  `biological_entity`, `information_content_entity`, `ontology_class`,
+  `organismal_entity`, in both — kgx imports biolink-model), and 4 more in
+  nmdc-schema (`DataEmitterProcess`, `WorkflowExecution`,
+  `AnnotatingWorkflow`).
+- **A multivalued class-valued slot** — LinkML's flattened take on one-to-many
+  containment, e.g. `Database.schemas -> Schema`. A valid data-dict
+  one-to-many needs a foreign key column on the *child* side (`Schema`
+  pointing back at `Database`), which flattened LinkML containment simply
+  doesn't provide; the parent-side multivalued column can't be the "one" side
+  of the join. Dropped the same way, with a loss note. infdb-metadata is the
+  cleanest example: its entire `Database` → `Schema` → `Table` →
+  `Column`/`primary_key` containment chain is exactly this shape, so all 4 of
+  its relationships are lost and its 4 tables end up sitting side by side with
+  no FK linking them at all.
+
+Neither of these is a bug to fix — there's no way to point a data-dict foreign
+key at something that isn't a single concrete table, or to make a parent-side
+list column the "one" side of a join. They're recorded as losses because
+that's what they are.
+
+## `range` and `examples` describe data, not a schema
+
+This is the big incompatibility this experiment turned up, worth stating
+plainly: **data-dict's `range` and `examples` are descriptive, not
+constraints.** Per the [data-dict spec](https://data-dict.tidyverse.org/spec.html#representative-values),
+`range` is the minimum and maximum *observed* in the column, and `examples` is
+a handful of representative values *from the column* — a value outside them
+gets a warning, not a validation error. They document what the data looks
+like, not what it's allowed to look like.
+
+LinkML's `minimum_value`/`maximum_value` and `examples:` are the opposite:
+optional schema annotations that a modeler adds if and when they feel like it,
+and usually don't. It's rare for a schema to bound a date slot, and rarer
+still for it to list example values on an id or string slot — why would you,
+when the whole point of the slot is that any value goes.
+
+So a schema-only conversion — no data file, just the LinkML source — runs
+straight into a wall: it structurally cannot produce a *true* `range` or
+`examples` for a column the source schema never annotated, because there's no
+data to observe. data-dict still requires every typed column to carry one, so
+the generator has to fill the gap somehow. It does, but honestly, never
+manufacturing a value that looks like real data. The rule differs by type:
+
+| Column type, no source annotation | What the generator emits | Why |
+|---|---|---|
+| A range type (`number(ordinal)`, `number(quantity)`, `date`, `datetime`) with no bounds at all | `range: [-.inf, +.inf]` | data-dict range is descriptive, so "unknown" is a legitimate open bound, not an error |
+| Same, but only one bound declared | The missing side filled with the matching infinity | Same reasoning, applied to the side that's actually missing |
+| A plain `number` with no examples | Re-typed to `number(quantity)` with `range: [-.inf, +.inf]` | No honest "unknown" example exists for a number; switching to the range representation keeps the column numeric without inventing a value |
+| A `string` with no examples | `examples: ["<unknown: schema-only conversion, no example data>"]` | A clearly-fake marker — obviously not a real value someone could mistake for data |
+| A `number(id)` (identifier or FK column) with no examples | Left **typeless** (name only, no `type:`) | Can't invent identifiers, and re-typing would break FK/PK type agreement (see below) — data-dict's own spec sanctions a typeless column as "acknowledged but not described" |
+
+Every one of these is logged to `loss.log` as a fill, not silently absorbed.
+The [Examples](examples.qmd) matrix shows the affected columns as
+**`filled`**, a distinct, honest outcome from `clean` (fully annotated in the
+source) or `dropped` (no data-dict equivalent at all).
+
+The `number(id)` case deserves the extra sentence: re-typing an
+example-less identifier column the same way as a plain number would silently
+break the FK-to-target type match described above — `validate-spec` doesn't
+type-check join sides, so a `number(id)` FK pointing at a `number(quantity)`
+primary key would pass validation while being wrong. Falling back to typeless
+avoids that trap.
+
 ## The registry sweep
 
-The otters schema above is hand-built to exercise every construct once. To
-find out whether that story holds up on schemas nobody wrote for this repo,
-`gen_data_dict.py` was run against 11 real, vendored LinkML schemas: UK
-government open-data metadata, a database's own relational metadata (energy
-sector), microbiome sample metadata, a genome sequencing standard, a
-biomedical upper ontology, an ontology-mapping standard, cancer data
-harmonization, a genome-phenome archive, water/environmental monitoring, and
-two knowledge-graph schemas. A twelfth candidate, a mass-spec schema
-(CoreMS), was dropped before the sweep started — there's no LinkML schema
-for it upstream. One of the eleven, `biotic-interactions`, doesn't even
-load: its upstream `interaction.yaml` has a YAML syntax bug in the prefix
-block (a doubled `ro: :`), not something this generator or LinkML can route
-around.
+The otters schema used throughout the rest of this site is hand-built to
+exercise every construct once. To find out whether that story holds up on
+schemas nobody wrote for this repo, `gen_data_dict.py` was run against 11
+real, vendored LinkML schemas: UK government open-data metadata, a database's
+own relational metadata (energy sector), microbiome sample metadata, a genome
+sequencing standard, a biomedical upper ontology, an ontology-mapping
+standard, cancer data harmonization, a genome-phenome archive, water/
+environmental monitoring, and two knowledge-graph schemas. A twelfth
+candidate, a mass-spec schema (CoreMS), was dropped before the sweep started
+— there's no LinkML schema for it upstream.
 
-The first pass over the other 10 was rough: 0 produced a `validate-spec`-clean
-`data-dict.yaml`. That's not "the format doesn't work" — every single failure
-traced back to one of five generator bugs, or to an actual gap in the source
-schema. Full per-example triage is in `examples/SWEEP_NOTES.md`.
+**Current result: 10 of the 11 loadable schemas produce a `validate-spec`-clean
+`data-dict.yaml`.** The one that doesn't, `biotic-interactions`, fails before
+generation even starts: its upstream `interaction.yaml` has a genuine YAML
+syntax error (a doubled `ro: :` in the prefix block), which is a bug in the
+source schema, not something this generator or LinkML can route around.
 
-Five bugs got fixed:
+That 10-of-11 result took three rounds of fixes to reach. The full,
+blow-by-blow triage — including the first pass, where literally none of the
+11 came back clean — is in `examples/SWEEP_NOTES.md`. The short version:
 
-1. A class-valued slot whose target class has no `identifier` slot was still
-   turned into a `foreign_key` column plus a `relationships[]` entry pointing
-   at a hardcoded `id` column — one that was never actually created. Fixed:
-   when the target has no identifier, the generator now emits a plain column
-   instead of fabricating a broken join, and logs the loss.
-2. A multivalued class-valued slot (LinkML's flattened take on one-to-many
-   containment) got the same many-to-one join treatment as an ordinary FK,
-   which is structurally invalid — the "one" side of a one-to-many join has
-   to be a primary key, and the multivalued column carrying the reference
-   isn't one. A valid data-dict one-to-many needs an FK column on the child
-   side, which flattened LinkML containment just doesn't provide. Fixed the
-   same way as #1: dropped with a loss note rather than emitted broken.
-3. Empty-string example placeholders (`value: ''`) on numeric columns weren't
-   filtered out, so a column would end up declaring `examples: ['']`, which
-   fails data-dict's "examples must be numbers" check. Fixed: non-numeric and
-   empty-string examples are dropped before they're written.
-4. A handful of slot/class names carry embedded whitespace or literal
-   newlines — upstream spreadsheet-to-LinkML export artifacts, e.g.
-   ccdhmodel's `period_start\n\n  start`. Left raw, those break the `join`
-   expression parser. Fixed: every emitted table/column name is now
-   whitespace-normalized (see [Mapping & Rules](mapping.qmd) for the details).
-5. `schema.version` was forwarded verbatim to `version.number`, but data-dict
-   requires an `x.y.z` numeric version. A `git describe`-style string
-   (`v1.1-77-gfb63fbee`, from ccdhmodel) failed validation. Fixed: an invalid
-   version string is now dropped, with a loss note, instead of forwarded.
+1. **Five structural generator bugs**, found on the first sweep and fixed
+   first: foreign keys fabricated against classes with no identifier slot,
+   one-to-many joins pointed the wrong direction, empty-string examples
+   leaking into numeric columns, unsanitized whitespace in join-string names,
+   and an unvalidated `version:` string forwarded verbatim. None of these were
+   inherent to data-dict — a foreign key to an identified table, a
+   correctly-directed join, a filtered example list, a sanitized name, and a
+   validated version number are all things data-dict can express. Fixing them
+   took the result from 0 of 11 clean to 4 of 11.
+2. **The honest-fills work described above** — once range/examples holes
+   started getting filled instead of just flagged, two more schemas
+   (sssom, ukgov-metadata-exchange-model) passed outright, because an
+   unbounded range was their only defect. But filling those holes also let
+   `validate-spec` run past a point it used to stop at, on three schemas
+   (biolink-model, kgx, nmdc-schema), which surfaced a **new** bug class:
+   foreign keys ranging over abstract/mixin classes that are never emitted as
+   a table (see [above](#two-shapes-of-reference-the-flattened-model-cant-express)).
+   That took the result to 6 of 11.
+3. **The abstract-FK drop, plus one more small fix**: dropping those
+   polymorphic FKs (rather than emitting a dangling join) closed out
+   biolink-model, kgx, and nmdc-schema. A related small bug in the glossary
+   code — a schema `subset` with no description was emitted as
+   `combination_classes: ''`, an empty string where data-dict expects either
+   real text or the key to be absent — got fixed at the same time, which
+   closed out mixs. That's the current 10 of 11.
 
-After those fixes, re-running the same 10 schemas: 4 now pass `validate-spec`
-clean — ccdhmodel (41 tables, 335 columns, 0 relationships),
-environmental-data (22 tables, 0 relationships), ghga-metadata-schema (18
-tables, 18 relationships), and infdb-metadata (4 tables, 0 relationships).
-Each of those four was hitting exactly the bugs above and nothing else, so
-fixing the bugs was enough to take them all the way to zero `validate-spec`
-errors.
+### "Converts cleanly" now usually means "with fills and dropped relationships"
 
-"Clean" here is only ever a claim about `validate-spec`, not about how much
-of the source schema's structure made it across. Three of the four —
-ccdhmodel, environmental-data, and infdb-metadata — emit *zero*
-relationships: every class-valued slot in those schemas either targets a
-class with no identifier slot, or is multivalued (LinkML's flattened take on
-one-to-many containment), so the generator can't express it as a valid
-foreign key and drops it to a plain string column instead (bug #1 and #2
-above, working as intended, not as a bug now). Each drop gets a
-`relationship lost` note in `loss.log` — 263 of them for ccdhmodel, 20 for
-environmental-data, 4 for infdb-metadata. infdb-metadata is the clearest
-case: those 4 notes are its *entire* `Database` → `Schema` → `Table` →
-`Column`/`primary_key` containment chain. It looks like the smallest,
-simplest schema in the set, but that's because none of its structure
-survived as a data-dict relationship — the four tables sit side by side with
-no FK linking them at all. ghga-metadata-schema is the one exception: its 18
-relationships are real (single-valued class references to classes that do
-have identifiers convert cleanly), but it still drops 9 other class-valued
-slots the same way as the other three. So of the four passing examples,
-only one keeps any cross-table relationships, and even that one loses most
-of its class references.
+`validate-spec` passing is a narrower claim than it sounds. It says nothing
+about how much of the source schema's structure or annotation survived. Real
+numbers, from the generated reports:
 
-The other 6 (biolink-model, kgx, mixs, nmdc-schema, sssom,
-ukgov-metadata-exchange-model) still fail, but on one single code every time:
-`Q-1-11`, a `date`/`datetime` column whose LinkML slot declares no
-`minimum_value`/`maximum_value` at all. That's not a generator defect, it's
-the generator doing exactly what it's supposed to do when a schema doesn't
-say what a column's bounds are. biolink-model, for instance, is missing
-bounds and examples on 7357 of its 9222 columns — the schema itself never
-pinned those down, and there's nothing on the generator's end to forge a
-range out of. Filling in real range/examples annotations in the source
-schema (or running the generator with `--emit-source` against real data) is
-the only way to close that gap.
+| Schema | Tables | Columns | Relationships kept | Columns filled |
+|---|--:|--:|--:|--:|
+| biolink-model | 270 | 9222 | 290 (231 dropped — abstract FK) | 7053 |
+| kgx | 270 | 9240 | 292 (231 dropped — abstract FK) | 7071 |
+| mixs | 333 | 39915 | 0 | 4195 |
+| nmdc-schema | 65 | 1486 | 24 (4 dropped — abstract FK) | 785 |
+| ghga-metadata-schema | 18 | 170 | 18 (9 dropped — no-identifier target) | 136 |
+| environmental-data | 22 | 110 | 0 (20 dropped) | 86 |
+| ukgov-metadata-exchange-model | 5 | 63 | 0 | 50 |
+| sssom | 9 | 110 | 0 | 27 |
+| infdb-metadata | 4 | 21 | 0 (4 dropped — multivalued containment) | 20 |
+| ccdhmodel | 41 | 335 | 0 (263 dropped — no-identifier target) | 0 |
 
-So: 11 real schemas, 5 real bugs found and fixed, 4 clean conversions, and 6
-remaining failures that are the source schema's fault rather than the
-generator's. The full corpus, per-example construct breakdown, and exact
-`validate-spec` output for each schema are on the [Examples](examples.qmd)
-page.
+A few of these are worth calling out specifically:
+
+- **biolink-model** converts, but 7053 of its 9222 columns (about 76%) are
+  `filled` rather than `clean` — most of the schema's bounds and examples
+  simply aren't there in the source, so most of what `validate-spec` is
+  checking on this file is the generator's own honest infinities and
+  placeholders, not annotations biolink-model actually declared. It also
+  drops 231 of what would otherwise be 521 relationships, all to the same 4
+  abstract biolink classes.
+- **infdb-metadata** stays `validate-spec`-clean, but its apparent simplicity
+  is mostly an artifact: it's the smallest schema in the corpus, and none of
+  its structure survives as a data-dict relationship. Its `Database` →
+  `Schema` → `Table` → `Column` containment chain — the entire point of the
+  schema — is 4 dropped relationships, so what's left is 4 tables sitting
+  side by side with no FK linking them at all.
+- **ghga-metadata-schema** is the one schema in the sweep that keeps any
+  cross-table relationships at all after all the dropping: 18 kept, out of
+  what would otherwise be 27, with the other 9 (targets with no identifier
+  slot) still lost.
+- **mixs**, the largest schema here by far (333 tables, 39915 columns), has
+  zero foreign keys anywhere — not because of any drop, but because the
+  schema declares essentially no `identifier` slots for class-valued slots to
+  target in the first place.
+
+So: 11 real schemas, 10 loadable, 10 of those 10 now `validate-spec`-clean.
+Getting there took fixing five structural bugs, filling range/examples holes
+honestly instead of leaving them incomplete, and — once that let validation
+run further — dropping foreign keys to abstract classes and fixing an empty
+glossary string. What's left after all of that is documented, not hidden: a
+`filled` column is not a `clean` one, and a dropped relationship is not a kept
+one. The full per-example construct breakdown and exact `validate-spec`
+output are on the [Examples](examples.qmd) page; `examples/SWEEP_NOTES.md` has
+the complete history.
 
 ## A data-dict inconsistency: unreferenceable names
 
@@ -169,12 +263,25 @@ can't reference, or the join/assert grammar should grow a quoting mechanism.
 Yes, with a few strings attached:
 
 - Keep it to the relational part of the schema: flat classes, scalar and enum
-  slots, FK references. A deeply nested object graph is not possible to express without making every table concrete and loses a lot of inheritance information. That said, the data-dict output as a downstream artifact gives you the best of both modeling languages.
+  slots, FK references between classes that have identifiers. A deeply nested
+  object graph, or a reference to an abstract/mixin class, isn't expressible
+  without either making every abstract class concrete (losing the inheritance
+  the schema was written to express) or dropping the relationship. That said,
+  the data-dict output as a downstream artifact gives you the best of both
+  modeling languages for the part it can express.
 - Treat it as one-way. The semantic and inheritance losses mean you can't
   reconstruct the LinkML from the data-dict, so don't try to round-trip.
-- Expect the modeler to write `examples:` and full bounds, or to accept a data
-  pass later, so every column satisfies data-dict's representation rule.
+- Don't expect `range`/`examples` fidelity from a schema-only conversion.
+  data-dict's bounds and examples are descriptive claims about observed data;
+  LinkML's are optional schema annotations that most real schemas leave off
+  for most slots. A schema-only run will fill the gap honestly (unbounded
+  ranges, placeholder markers, typeless id columns) rather than invent
+  believable-looking values, but "honestly filled" and "documents the actual
+  data" are different claims. Real fidelity needs either the modeler writing
+  real bounds/examples into the schema, or a run against actual data.
 
-Within those limits, a single LinkML schema gives you a dictionary that both
-documents and validates the delivered dataset. That's a useful last-mile
-companion to the code and schemas LinkML already generates.
+Within those limits, a single LinkML schema gives you a dictionary that
+documents and validates the structural part of a delivered dataset. Getting
+`range`/`examples` to describe the data itself, rather than an honest
+placeholder, is the last-mile step this generator can't do from a schema
+alone.
