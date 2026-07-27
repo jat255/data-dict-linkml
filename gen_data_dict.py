@@ -200,7 +200,7 @@ def _coerce_example(dd_type, val):
     return val
 
 
-def build_column(sv, cls_name, slot, enums, classes, relationships):
+def build_column(sv, cls_name, slot, enums, classes, relationships, concrete_tables):
     col = OrderedDict()
     col["name"] = _clean_name(slot.name)
     if slot.title:
@@ -214,18 +214,33 @@ def build_column(sv, cls_name, slot, enums, classes, relationships):
 
     # A class-valued slot becomes a foreign_key column + relationships[] entry
     # ONLY when a VALID data-dict relationship can be formed: the target class
-    # HAS an identifier slot AND the slot is single-valued (a clean many-to-one,
-    # e.g. Otter.territory -> Territory.id). Otherwise we cannot express the
+    # IS a concrete table (not abstract/mixin/tree_root), HAS an identifier
+    # slot, AND the slot is single-valued (a clean many-to-one, e.g.
+    # Otter.territory -> Territory.id). Otherwise we cannot express the
     # reference in the flattened relational model without emitting a spec that
-    # fails validate-spec (dangling foreign_key -> S01/S03; parent-side
-    # multivalued one-to-many -> S06), so we drop the FK/relationship and emit
-    # a plain string column, recording the loss.
+    # fails validate-spec (dangling foreign_key -> S01/S03; join to a
+    # nonexistent table -> S02; parent-side multivalued one-to-many -> S06),
+    # so we drop the FK/relationship and emit a plain string column, recording
+    # the loss.
     valid_fk = False
     tid = None
     if is_fk:
         tid = sv.get_identifier_slot(rng)
         no_identifier = tid is None
-        if no_identifier and slot.multivalued:
+        not_a_table = rng not in concrete_tables
+        if not_a_table:
+            # A polymorphic reference to an abstract/mixin class (e.g. biolink
+            # attribute.has_attribute_type -> ontology_class): the target is
+            # never emitted as a table, so a foreign_key/join would dangle
+            # (S01/S02) no matter what the identifier/multivaluedness look
+            # like. Report this precisely instead of falling through to the
+            # less specific checks below.
+            note_loss(
+                f"class-valued slot '{cls_name}.{slot.name}' -> target '{rng}' is abstract "
+                f"/ not emitted as a table (polymorphic reference); data-dict cannot "
+                f"express it in the flattened model, emitted as string (relationship lost)"
+            )
+        elif no_identifier and slot.multivalued:
             note_loss(
                 f"class-valued slot '{cls_name}.{slot.name}' -> target '{rng}' has no "
                 f"identifier and is multivalued (one-to-many containment); data-dict "
@@ -430,6 +445,7 @@ def generate(schema_path, emit_source=False):
         n for n, c in all_classes.items()
         if not c.abstract and not c.mixin and not c.tree_root
     ]
+    concrete_tables = set(concrete)
 
     doc = OrderedDict()
     doc["$version"] = "0.1.0"
@@ -460,7 +476,7 @@ def generate(schema_path, emit_source=False):
             # newline into the parquet path.
             table["source"] = OrderedDict(parquet=f"{table_name.lower()}.parquet")
         table["columns"] = [
-            build_column(sv, cls_name, s, enums, class_names, relationships)
+            build_column(sv, cls_name, s, enums, class_names, relationships, concrete_tables)
             for s in _ordered_slots(sv, cls_name)
         ]
         tables.append(table)
@@ -469,9 +485,14 @@ def generate(schema_path, emit_source=False):
     if relationships:
         doc["relationships"] = relationships
 
+    # A subset with no description would emit `name: ''`, which data-dict
+    # rejects (Q-1-11: "Expected string, got null" on the empty value). Only
+    # include subsets that actually have a (non-empty) description; if none
+    # remain, omit the `glossary` key entirely rather than emit `{}`.
     subsets = sv.all_subsets()
-    if subsets:
-        doc["glossary"] = OrderedDict((n, s.description or "") for n, s in subsets.items())
+    glossary = OrderedDict((n, s.description) for n, s in subsets.items() if s.description)
+    if glossary:
+        doc["glossary"] = glossary
 
     if schema.version:
         if _is_valid_dd_version(schema.version):

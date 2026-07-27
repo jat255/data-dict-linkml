@@ -817,3 +817,180 @@ def test_string_without_examples_gets_placeholder(data_dict_bin):
 
     ok, output = run_validate_spec(out, data_dict_bin)
     assert ok, output
+
+
+# ---------------------------------------------------------------------------
+# Bug A: a class-valued slot whose target is abstract/mixin (never emitted as
+# a table) must NOT become a dangling foreign_key/relationship.
+# ---------------------------------------------------------------------------
+
+ABSTRACT_TARGET_SCHEMA = """
+    id: https://example.org/abstracttarget
+    name: abstracttarget_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Base:
+        abstract: true
+        description: An abstract class with an identifier; never emitted as a table.
+        attributes:
+          id:
+            identifier: true
+            range: string
+      Child:
+        description: A concrete class whose single-valued slot ranges over the abstract Base.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: c1
+              - value: c2
+          base_ref:
+            range: Base
+            examples:
+              - value: b1
+              - value: b2
+"""
+
+
+def test_fk_to_abstract_class_target_is_plain_string(data_dict_bin):
+    """A polymorphic reference to an abstract/mixin class (never emitted as a
+    table, e.g. biolink attribute.has_attribute_type -> ontology_class) cannot
+    be expressed as a foreign key in the flattened relational model: the
+    target table simply doesn't exist. Must drop to a plain string column
+    with no foreign_key constraint and no relationships[] entry."""
+    import yaml as _yaml
+
+    out = _generate_from_text(ABSTRACT_TARGET_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    # Base is abstract -> not emitted as a table at all.
+    assert not any(t["name"] == "Base" for t in doc["tables"]), doc["tables"]
+
+    child = next(t for t in doc["tables"] if t["name"] == "Child")
+    col = next(c for c in child["columns"] if c["name"] == "base_ref")
+    assert col["type"] == "string", col
+    assert "foreign_key" not in col.get("constraints", []), col
+
+    assert doc.get("relationships", []) == [], doc.get("relationships")
+
+    assert any(
+        "base_ref" in m and "abstract" in m and "relationship lost" in m
+        for m in gen_data_dict.LOSS
+    ), gen_data_dict.LOSS
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+def test_fk_to_concrete_class_target_is_still_valid_fk(data_dict_bin):
+    """Regression: a class-valued slot whose target IS a concrete table (has
+    an identifier, is single-valued, and is emitted as a table) must still
+    become a valid foreign_key + relationships[] entry."""
+    import yaml as _yaml
+
+    out = _generate_from_text(FK_INT_ID_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    otter = next(t for t in doc["tables"] if t["name"] == "Otter")
+    territory = next(c for c in otter["columns"] if c["name"] == "territory")
+    assert territory["type"] == "number(id)", territory
+    assert "foreign_key" in territory.get("constraints", []), territory
+
+    rels = doc.get("relationships", [])
+    assert any(r["join"] == "Otter.territory = Territory.id" for r in rels), rels
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+# ---------------------------------------------------------------------------
+# Bug B: a subset with no description must not yield an empty-string
+# glossary entry (Q-1-11 rejects `name: ''`).
+# ---------------------------------------------------------------------------
+
+GLOSSARY_MIXED_SCHEMA = """
+    id: https://example.org/glossarymixed
+    name: glossarymixed_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    subsets:
+      no_description_subset: {}
+      described_subset:
+        description: "A subset with a description."
+    classes:
+      Thing:
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: t1
+              - value: t2
+"""
+
+GLOSSARY_ALL_EMPTY_SCHEMA = """
+    id: https://example.org/glossaryallempty
+    name: glossaryallempty_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    subsets:
+      no_description_subset: {}
+    classes:
+      Thing:
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: t1
+              - value: t2
+"""
+
+
+def test_subset_with_description_appears_in_glossary(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(GLOSSARY_MIXED_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    assert doc["glossary"]["described_subset"] == "A subset with a description.", doc.get(
+        "glossary"
+    )
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+def test_subset_without_description_is_omitted_from_glossary(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(GLOSSARY_MIXED_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    assert "no_description_subset" not in doc.get("glossary", {}), doc.get("glossary")
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
+
+
+def test_glossary_key_omitted_when_all_subsets_lack_descriptions(data_dict_bin):
+    import yaml as _yaml
+
+    out = _generate_from_text(GLOSSARY_ALL_EMPTY_SCHEMA)
+    doc = _yaml.safe_load(out)
+
+    assert "glossary" not in doc, doc.get("glossary")
+
+    ok, output = run_validate_spec(out, data_dict_bin)
+    assert ok, output
