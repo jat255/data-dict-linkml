@@ -82,6 +82,57 @@ def test_classify_constructs_labels_dropped_class_reference(tmp_path):
     assert c["nested_objects"] == "dropped"
 
 
+FILLED_SCHEMA = """
+    id: https://example.org/filled
+    name: filled_test
+    default_range: string
+    prefixes:
+      linkml: https://w3id.org/linkml/
+    imports:
+      - linkml:types
+    classes:
+      Thing:
+        description: A schema exercising both an unbounded range and a placeholder example.
+        attributes:
+          id:
+            identifier: true
+            range: string
+            examples:
+              - value: t1
+              - value: t2
+          when:
+            range: date
+          note:
+            range: string
+"""
+
+
+def test_classify_constructs_marks_filled(tmp_path):
+    gen_data_dict.LOSS.clear()
+    schema_path = tmp_path / "filled.yaml"
+    schema_path.write_text(textwrap.dedent(FILLED_SCHEMA))
+    out = gen_data_dict.generate(str(schema_path))
+    dd_doc = _yaml.safe_load(out)
+    sv = SchemaView(str(schema_path))
+    c = run_examples.classify_constructs(sv, dd_doc, list(gen_data_dict.LOSS))
+    # The date column got an unbounded range fill; the string column got a
+    # placeholder example fill -- both must read "filled", not "clean".
+    assert c["bounds"] == "filled", c
+    assert c["examples"] == "filled", c
+
+
+def test_classify_constructs_otters_not_filled():
+    # otters is fully annotated: its bounds/examples are real, so it must NOT
+    # be reported as "filled".
+    gen_data_dict.LOSS.clear()
+    out = gen_data_dict.generate(str(REPO_ROOT / "otters.linkml.yaml"))
+    dd_doc = _yaml.safe_load(out)
+    sv = SchemaView(str(REPO_ROOT / "otters.linkml.yaml"))
+    c = run_examples.classify_constructs(sv, dd_doc, list(gen_data_dict.LOSS))
+    assert c["bounds"] == "clean", c
+    assert c["examples"] == "clean", c
+
+
 def test_local_imports_drops_linkml_builtins():
     schema = {"imports": ["linkml:types", "linkml:extensions", "./core", "types/units"]}
     assert run_examples.local_imports(schema) == ["./core", "types/units"]

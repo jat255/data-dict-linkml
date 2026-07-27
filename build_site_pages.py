@@ -29,6 +29,9 @@ LEGEND = {
                "omitted (URIs/mappings, or a class reference/relationship "
                "that can't be expressed as a foreign key)",
     "hole": "needs a representation the schema didn't supply",
+    "filled": "no real value in the source — an unbounded range or a "
+              "placeholder/re-typed column was emitted to stay valid without "
+              "inventing data (see the loss log)",
     "failed": "caused a load/generate/validate error",
     "n/a": "not present in this schema",
 }

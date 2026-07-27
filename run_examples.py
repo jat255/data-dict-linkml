@@ -34,7 +34,11 @@ EXAMPLES_DIR = REPO_ROOT / "examples"
 
 CONSTRUCT_KEYS = ["inheritance", "enums", "units", "foreign_keys",
                   "bounds", "examples", "uris", "nested_objects"]
-COUNT_KEYS = ["classes", "tables", "enums", "columns", "relationships", "scaffold_holes"]
+COUNT_KEYS = ["classes", "tables", "enums", "columns", "relationships", "filled"]
+
+# Loss-marker prefixes for honest fills (see gen_data_dict). Counted as `filled`
+# and keyed on by classify_constructs.
+FILL_MARKERS = ("UNBOUNDED RANGE", "PARTIAL RANGE", "NUMERIC NO EXAMPLES", "PLACEHOLDER EXAMPLES")
 
 
 def load_manifest(path: str) -> list[dict]:
@@ -137,16 +141,16 @@ def classify_constructs(sv, dd_doc: dict, loss_lines: list[str]) -> dict:
     out["nested_objects"] = "dropped" if dropped_ref else "n/a"
 
     range_cols = [c for c in cols if "range" in c]
-    if "range [min,max]" in loss:
-        out["bounds"] = "hole"
+    if "UNBOUNDED RANGE" in loss or "PARTIAL RANGE" in loss:
+        out["bounds"] = "filled"
     elif range_cols:
         out["bounds"] = "clean"
     else:
         out["bounds"] = "n/a"
 
     ex_cols = [c for c in cols if "examples" in c]
-    if "non-empty examples" in loss:
-        out["examples"] = "hole"
+    if "PLACEHOLDER EXAMPLES" in loss or "NUMERIC NO EXAMPLES" in loss:
+        out["examples"] = "filled"
     elif any(c.get("examples") for c in ex_cols):
         out["examples"] = "clean"
     else:
@@ -200,7 +204,9 @@ def build_report(entry: dict, src_path: Path, data_dict_bin: str) -> dict:
             "enums": len(sv.all_enums()),
             "columns": len(_columns(dd_doc)),
             "relationships": len(dd_doc.get("relationships", [])),
-            "scaffold_holes": sum("INCOMPLETE SCHEMA" in ln for ln in loss_lines),
+            "filled": sum(
+                any(m in ln for m in FILL_MARKERS) for ln in loss_lines
+            ),
         }
         report["constructs"] = classify_constructs(sv, dd_doc, loss_lines)
         proc = subprocess.run(
