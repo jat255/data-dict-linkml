@@ -346474,11 +346474,5 @@ tables:
     type: string
     examples:
     - 10 cubic meter per second
-glossary:
-  combination_classes: ''
-  sequencing: ''
-  environment: ''
-  nucleic acid sequence source: ''
-  investigation: ''
 version:
   number: 6.3.1

@@ -755,7 +755,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -924,7 +923,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -1094,7 +1092,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -1263,7 +1260,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -1432,7 +1428,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -1600,7 +1595,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -14774,7 +14768,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -14943,7 +14936,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -21596,7 +21588,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -22615,7 +22606,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -22785,7 +22775,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -22955,7 +22944,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -23124,7 +23112,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -23292,7 +23279,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -24332,7 +24318,6 @@ tables:
     description: connects an attribute to a class that describes it
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -28333,8 +28318,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -28342,8 +28325,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -28744,8 +28725,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -28753,8 +28732,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -29136,8 +29113,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -29145,8 +29120,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -29332,7 +29305,6 @@ tables:
     description: information content entity which an agent has helped realise
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -29527,8 +29499,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -29536,8 +29506,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -29919,8 +29887,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -29928,8 +29894,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -30308,8 +30272,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -30317,8 +30279,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -30696,8 +30656,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -30705,8 +30663,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -31538,8 +31494,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -31547,8 +31501,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -32378,8 +32330,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -32387,8 +32337,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -32771,8 +32719,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -32780,8 +32726,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -33162,8 +33106,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -33171,8 +33113,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -33556,8 +33496,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -33565,8 +33503,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -33948,8 +33884,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -33957,8 +33891,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -34340,8 +34272,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -34349,8 +34279,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -34535,8 +34463,6 @@ tables:
   - name: quantifier_qualifier
     description: Optional quantitative value indicating degree of expression.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - '<unknown: schema-only conversion, no example data>'
   - name: expression_site
@@ -35213,8 +35139,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -35222,8 +35146,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -36053,8 +35975,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -36062,8 +35982,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -36246,8 +36164,6 @@ tables:
     - WB:WBInteraction000538741
   - name: interacting_molecules_category
     type: string
-    constraints:
-    - foreign_key
     examples:
     - MI:1048
   - name: subject_aspect_qualifier
@@ -36899,8 +36815,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -36908,8 +36822,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -37329,8 +37241,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -37338,8 +37248,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -37732,8 +37640,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -37741,8 +37647,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -38157,8 +38061,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -38166,8 +38068,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -38580,8 +38480,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -38589,8 +38487,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -38990,8 +38886,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -38999,8 +38893,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -39485,8 +39377,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -39494,8 +39384,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -40085,8 +39973,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -40094,8 +39980,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -40738,8 +40622,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -40747,8 +40629,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -41344,8 +41224,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -41353,8 +41231,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -41742,8 +41618,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -41751,8 +41625,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -42136,8 +42008,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -42145,8 +42015,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -42528,8 +42396,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -42537,8 +42403,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -42961,8 +42825,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -42970,8 +42832,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -43236,8 +43096,6 @@ tables:
     description: A qualifier describing the context in which the subject of an association
       holds.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - '<unknown: schema-only conversion, no example data>'
   - name: predicate
@@ -43331,8 +43189,6 @@ tables:
     description: A qualifier describing the context in which the object of an association
       holds.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - '<unknown: schema-only conversion, no example data>'
   - name: population_context_qualifier
@@ -43517,8 +43373,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -43526,8 +43380,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -44364,8 +44216,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -44373,8 +44223,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -45239,8 +45087,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -45248,8 +45094,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -45962,8 +45806,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -45971,8 +45813,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -46355,8 +46195,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -46364,8 +46202,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -47078,7 +46914,6 @@ tables:
       in a gene-to-phenotype association, the gene is subject and phenotype is object.
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -47256,8 +47091,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -47265,8 +47098,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -48008,7 +47839,6 @@ tables:
       in a gene-to-phenotype association, the gene is subject and phenotype is object.
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -48186,8 +48016,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -48195,8 +48023,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -48856,8 +48682,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -48865,8 +48689,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -49759,8 +49581,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -49768,8 +49588,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -50149,8 +49967,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -50158,8 +49974,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -50540,8 +50354,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -50549,8 +50361,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -50968,8 +50778,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -50977,8 +50785,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -51360,8 +51166,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -51369,8 +51173,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -51766,8 +51568,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -51775,8 +51575,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -52173,8 +51971,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -52182,8 +51978,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -52780,8 +52574,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -52789,8 +52581,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -53173,8 +52963,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -53182,8 +52970,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -53567,8 +53353,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -53576,8 +53360,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -53970,8 +53752,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -53979,8 +53759,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -54581,8 +54359,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -54590,8 +54366,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -55222,8 +54996,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -55231,8 +55003,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -55803,8 +55573,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -55812,8 +55580,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -56398,8 +56164,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -56407,8 +56171,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -57005,8 +56767,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -57014,8 +56774,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -57405,8 +57163,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -57414,8 +57170,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -57797,8 +57551,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -57806,8 +57558,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -58199,8 +57949,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -58208,8 +57956,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -58914,8 +58660,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -58923,8 +58667,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -59570,8 +59312,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -59579,8 +59319,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -60073,8 +59811,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -60082,8 +59818,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -60596,8 +60330,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -60605,8 +60337,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -61237,8 +60967,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -61246,8 +60974,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -61734,8 +61460,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -61743,8 +61467,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -62336,8 +62058,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -62345,8 +62065,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -62530,8 +62248,6 @@ tables:
   - name: quantifier_qualifier
     description: Optional quantitative value indicating degree of expression.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - '<unknown: schema-only conversion, no example data>'
   - name: expression_site
@@ -62761,8 +62477,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -62770,8 +62484,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -63183,8 +62895,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -63192,8 +62902,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -63573,8 +63281,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -63582,8 +63288,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -63979,8 +63683,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -63988,8 +63690,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -64576,8 +64276,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -64585,8 +64283,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -65150,8 +64846,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -65159,8 +64853,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -65860,8 +65552,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -65869,8 +65559,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -66343,8 +66031,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -66352,8 +66038,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -66917,8 +66601,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -66926,8 +66608,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -67528,8 +67208,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -67537,8 +67215,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -67901,7 +67577,6 @@ tables:
       or bred/created specifically to model a disease.
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -68094,8 +67769,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -68103,8 +67776,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -68671,8 +68342,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -68680,8 +68349,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -69064,8 +68731,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -69073,8 +68738,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -69594,8 +69257,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -69603,8 +69264,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -69796,8 +69455,6 @@ tables:
   - name: quantifier_qualifier
     description: can be used to indicate magnitude, or also ranking
     type: string
-    constraints:
-    - foreign_key
     examples:
     - '<unknown: schema-only conversion, no example data>'
   - name: object_specialization_qualifier
@@ -70006,8 +69663,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -70015,8 +69670,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -70222,7 +69875,6 @@ tables:
       product
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - GO:0016301
@@ -70401,8 +70053,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -70410,8 +70060,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -70806,8 +70454,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -70815,8 +70461,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -71211,8 +70855,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -71220,8 +70862,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -71615,8 +71255,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -71624,8 +71262,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -72010,8 +71646,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -72019,8 +71653,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -72405,8 +72037,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -72414,8 +72044,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -72622,7 +72250,6 @@ tables:
       product
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - GO:0016301
@@ -72800,8 +72427,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -72809,8 +72434,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -73274,8 +72897,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -73283,8 +72904,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -73748,8 +73367,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -73757,8 +73374,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -74142,8 +73757,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -74151,8 +73764,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -74578,8 +74189,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -74587,8 +74196,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -74972,8 +74579,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -74981,8 +74586,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -75365,8 +74968,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -75374,8 +74975,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -75757,8 +75356,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -75766,8 +75363,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -76150,8 +75745,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -76159,8 +75752,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -76548,8 +76139,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -76557,8 +76146,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -76944,8 +76531,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -76953,8 +76538,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -77340,8 +76923,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -77349,8 +76930,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -77733,8 +77312,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -77742,8 +77319,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -78126,8 +77701,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -78135,8 +77708,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -78520,8 +78091,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -78529,8 +78098,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -78912,8 +78479,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -78921,8 +78486,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -79311,8 +78874,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Gene
   - name: object_category
@@ -79320,8 +78881,6 @@ tables:
       a denormalized field used primarily in the SQL serialization of a knowledge
       graph via KGX.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - biolink:Disease
   - name: subject_closure
@@ -79500,39 +79059,21 @@ relationships:
 - join: predicate_mapping.species_context_qualifier = organism_taxon.id
   cardinality: many-to-one
   description: Each predicate_mapping references a organism_taxon.
-- join: attribute.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each attribute references a ontology_class.
 - join: attribute.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each attribute references a named_thing.
-- join: chemical_role.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_role references a ontology_class.
 - join: chemical_role.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each chemical_role references a named_thing.
-- join: biological_sex.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each biological_sex references a ontology_class.
 - join: biological_sex.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each biological_sex references a named_thing.
-- join: phenotypic_sex.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each phenotypic_sex references a ontology_class.
 - join: phenotypic_sex.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each phenotypic_sex references a named_thing.
-- join: genotypic_sex.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotypic_sex references a ontology_class.
 - join: genotypic_sex.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each genotypic_sex references a named_thing.
-- join: severity_value.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each severity_value references a ontology_class.
 - join: severity_value.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each severity_value references a named_thing.
@@ -79545,15 +79086,9 @@ relationships:
 - join: dataset_version.has_distribution = dataset_distribution.id
   cardinality: many-to-one
   description: Each dataset_version references a dataset_distribution.
-- join: organism_attribute.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each organism_attribute references a ontology_class.
 - join: organism_attribute.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each organism_attribute references a named_thing.
-- join: phenotypic_quality.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each phenotypic_quality references a ontology_class.
 - join: phenotypic_quality.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each phenotypic_quality references a named_thing.
@@ -79569,51 +79104,30 @@ relationships:
 - join: behavioral_feature.inheritance = genetic_inheritance.id
   cardinality: many-to-one
   description: Each behavioral_feature references a genetic_inheritance.
-- join: zygosity.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each zygosity references a ontology_class.
 - join: zygosity.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each zygosity references a named_thing.
 - join: genotype.has_zygosity = zygosity.id
   cardinality: many-to-one
   description: Each genotype references a zygosity.
-- join: clinical_attribute.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each clinical_attribute references a ontology_class.
 - join: clinical_attribute.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each clinical_attribute references a named_thing.
-- join: clinical_measurement.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each clinical_measurement references a ontology_class.
 - join: clinical_measurement.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each clinical_measurement references a named_thing.
-- join: clinical_modifier.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each clinical_modifier references a ontology_class.
 - join: clinical_modifier.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each clinical_modifier references a named_thing.
-- join: clinical_course.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each clinical_course references a ontology_class.
 - join: clinical_course.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each clinical_course references a named_thing.
-- join: onset.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each onset references a ontology_class.
 - join: onset.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each onset references a named_thing.
 - join: clinical_finding.inheritance = genetic_inheritance.id
   cardinality: many-to-one
   description: Each clinical_finding references a genetic_inheritance.
-- join: socioeconomic_attribute.has_attribute_type = ontology_class.id
-  cardinality: many-to-one
-  description: Each socioeconomic_attribute references a ontology_class.
 - join: socioeconomic_attribute.has_qualitative_value = named_thing.id
   cardinality: many-to-one
   description: Each socioeconomic_attribute references a named_thing.
@@ -79626,12 +79140,6 @@ relationships:
 - join: association.object = named_thing.id
   cardinality: many-to-one
   description: Each association references a named_thing.
-- join: association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each association references a ontology_class.
-- join: association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each association references a ontology_class.
 - join: disease_associated_with_response_to_chemical_entity_association.subject =
     disease.id
   cardinality: many-to-one
@@ -79641,16 +79149,6 @@ relationships:
   cardinality: many-to-one
   description: Each disease_associated_with_response_to_chemical_entity_association
     references a chemical_entity.
-- join: disease_associated_with_response_to_chemical_entity_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_associated_with_response_to_chemical_entity_association
-    references a ontology_class.
-- join: disease_associated_with_response_to_chemical_entity_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_associated_with_response_to_chemical_entity_association
-    references a ontology_class.
 - join: chemical_entity_assesses_named_thing_association.subject = chemical_entity.id
   cardinality: many-to-one
   description: Each chemical_entity_assesses_named_thing_association references a
@@ -79659,62 +79157,27 @@ relationships:
   cardinality: many-to-one
   description: Each chemical_entity_assesses_named_thing_association references a
     named_thing.
-- join: chemical_entity_assesses_named_thing_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_assesses_named_thing_association references a
-    ontology_class.
-- join: chemical_entity_assesses_named_thing_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_assesses_named_thing_association references a
-    ontology_class.
-- join: contributor_association.subject = information_content_entity.id
-  cardinality: many-to-one
-  description: Each contributor_association references a information_content_entity.
 - join: contributor_association.object = agent.id
   cardinality: many-to-one
   description: Each contributor_association references a agent.
-- join: contributor_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each contributor_association references a ontology_class.
-- join: contributor_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each contributor_association references a ontology_class.
 - join: genotype_to_genotype_part_association.subject = genotype.id
   cardinality: many-to-one
   description: Each genotype_to_genotype_part_association references a genotype.
 - join: genotype_to_genotype_part_association.object = genotype.id
   cardinality: many-to-one
   description: Each genotype_to_genotype_part_association references a genotype.
-- join: genotype_to_genotype_part_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_genotype_part_association references a ontology_class.
-- join: genotype_to_genotype_part_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_genotype_part_association references a ontology_class.
 - join: genotype_to_gene_association.subject = genotype.id
   cardinality: many-to-one
   description: Each genotype_to_gene_association references a genotype.
 - join: genotype_to_gene_association.object = gene.id
   cardinality: many-to-one
   description: Each genotype_to_gene_association references a gene.
-- join: genotype_to_gene_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_gene_association references a ontology_class.
-- join: genotype_to_gene_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_gene_association references a ontology_class.
 - join: genotype_to_variant_association.subject = genotype.id
   cardinality: many-to-one
   description: Each genotype_to_variant_association references a genotype.
 - join: genotype_to_variant_association.object = sequence_variant.id
   cardinality: many-to-one
   description: Each genotype_to_variant_association references a sequence_variant.
-- join: genotype_to_variant_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_variant_association references a ontology_class.
-- join: genotype_to_variant_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_variant_association references a ontology_class.
 - join: gene_to_gene_association.species_context_qualifier = organism_taxon.id
   cardinality: many-to-one
   description: Each gene_to_gene_association references a organism_taxon.
@@ -79736,12 +79199,6 @@ relationships:
 - join: gene_to_gene_association.object_context_qualifier = anatomical_entity.id
   cardinality: many-to-one
   description: Each gene_to_gene_association references a anatomical_entity.
-- join: gene_to_gene_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_association references a ontology_class.
-- join: gene_to_gene_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_association references a ontology_class.
 - join: gene_to_gene_homology_association.species_context_qualifier = organism_taxon.id
   cardinality: many-to-one
   description: Each gene_to_gene_homology_association references a organism_taxon.
@@ -79763,68 +79220,26 @@ relationships:
 - join: gene_to_gene_homology_association.object_context_qualifier = anatomical_entity.id
   cardinality: many-to-one
   description: Each gene_to_gene_homology_association references a anatomical_entity.
-- join: gene_to_gene_homology_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_homology_association references a ontology_class.
-- join: gene_to_gene_homology_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_homology_association references a ontology_class.
 - join: gene_to_gene_family_association.subject = gene.id
   cardinality: many-to-one
   description: Each gene_to_gene_family_association references a gene.
 - join: gene_to_gene_family_association.object = gene_family.id
   cardinality: many-to-one
   description: Each gene_to_gene_family_association references a gene_family.
-- join: gene_to_gene_family_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_family_association references a ontology_class.
-- join: gene_to_gene_family_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_family_association references a ontology_class.
 - join: gene_family_to_gene_or_gene_product_or_gene_family_association.subject = gene_family.id
   cardinality: many-to-one
   description: Each gene_family_to_gene_or_gene_product_or_gene_family_association
     references a gene_family.
-- join: gene_family_to_gene_or_gene_product_or_gene_family_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_family_to_gene_or_gene_product_or_gene_family_association
-    references a ontology_class.
-- join: gene_family_to_gene_or_gene_product_or_gene_family_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_family_to_gene_or_gene_product_or_gene_family_association
-    references a ontology_class.
 - join: gene_or_gene_product_or_gene_family_to_biological_process_or_activity_association.object
     = biological_process_or_activity.id
   cardinality: many-to-one
   description: Each gene_or_gene_product_or_gene_family_to_biological_process_or_activity_association
     references a biological_process_or_activity.
-- join: gene_or_gene_product_or_gene_family_to_biological_process_or_activity_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_or_gene_product_or_gene_family_to_biological_process_or_activity_association
-    references a ontology_class.
-- join: gene_or_gene_product_or_gene_family_to_biological_process_or_activity_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_or_gene_product_or_gene_family_to_biological_process_or_activity_association
-    references a ontology_class.
 - join: biological_process_or_activity_to_gene_or_gene_product_or_gene_family_association.subject
     = biological_process_or_activity.id
   cardinality: many-to-one
   description: Each biological_process_or_activity_to_gene_or_gene_product_or_gene_family_association
     references a biological_process_or_activity.
-- join: biological_process_or_activity_to_gene_or_gene_product_or_gene_family_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each biological_process_or_activity_to_gene_or_gene_product_or_gene_family_association
-    references a ontology_class.
-- join: biological_process_or_activity_to_gene_or_gene_product_or_gene_family_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each biological_process_or_activity_to_gene_or_gene_product_or_gene_family_association
-    references a ontology_class.
 - join: biological_process_or_activity_to_biological_process_or_activity_association.subject
     = biological_process_or_activity.id
   cardinality: many-to-one
@@ -79835,19 +79250,6 @@ relationships:
   cardinality: many-to-one
   description: Each biological_process_or_activity_to_biological_process_or_activity_association
     references a biological_process_or_activity.
-- join: biological_process_or_activity_to_biological_process_or_activity_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each biological_process_or_activity_to_biological_process_or_activity_association
-    references a ontology_class.
-- join: biological_process_or_activity_to_biological_process_or_activity_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each biological_process_or_activity_to_biological_process_or_activity_association
-    references a ontology_class.
-- join: gene_to_gene_coexpression_association.quantifier_qualifier = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_coexpression_association references a ontology_class.
 - join: gene_to_gene_coexpression_association.expression_site = anatomical_entity.id
   cardinality: many-to-one
   description: Each gene_to_gene_coexpression_association references a anatomical_entity.
@@ -79878,12 +79280,6 @@ relationships:
 - join: gene_to_gene_coexpression_association.object_context_qualifier = anatomical_entity.id
   cardinality: many-to-one
   description: Each gene_to_gene_coexpression_association references a anatomical_entity.
-- join: gene_to_gene_coexpression_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_coexpression_association references a ontology_class.
-- join: gene_to_gene_coexpression_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_coexpression_association references a ontology_class.
 - join: pairwise_gene_to_gene_interaction.species_context_qualifier = organism_taxon.id
   cardinality: many-to-one
   description: Each pairwise_gene_to_gene_interaction references a organism_taxon.
@@ -79905,15 +79301,6 @@ relationships:
 - join: pairwise_gene_to_gene_interaction.object_context_qualifier = anatomical_entity.id
   cardinality: many-to-one
   description: Each pairwise_gene_to_gene_interaction references a anatomical_entity.
-- join: pairwise_gene_to_gene_interaction.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each pairwise_gene_to_gene_interaction references a ontology_class.
-- join: pairwise_gene_to_gene_interaction.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each pairwise_gene_to_gene_interaction references a ontology_class.
-- join: pairwise_molecular_interaction.interacting_molecules_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each pairwise_molecular_interaction references a ontology_class.
 - join: pairwise_molecular_interaction.species_context_qualifier = organism_taxon.id
   cardinality: many-to-one
   description: Each pairwise_molecular_interaction references a organism_taxon.
@@ -79941,12 +79328,6 @@ relationships:
 - join: pairwise_molecular_interaction.object_context_qualifier = anatomical_entity.id
   cardinality: many-to-one
   description: Each pairwise_molecular_interaction references a anatomical_entity.
-- join: pairwise_molecular_interaction.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each pairwise_molecular_interaction references a ontology_class.
-- join: pairwise_molecular_interaction.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each pairwise_molecular_interaction references a ontology_class.
 - join: cell_line_to_disease_or_phenotypic_feature_association.subject = disease_or_phenotypic_feature.id
   cardinality: many-to-one
   description: Each cell_line_to_disease_or_phenotypic_feature_association references
@@ -79960,15 +79341,6 @@ relationships:
   cardinality: many-to-one
   description: Each cell_line_to_disease_or_phenotypic_feature_association references
     a disease.
-- join: cell_line_to_disease_or_phenotypic_feature_association.subject_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each cell_line_to_disease_or_phenotypic_feature_association references
-    a ontology_class.
-- join: cell_line_to_disease_or_phenotypic_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each cell_line_to_disease_or_phenotypic_feature_association references
-    a ontology_class.
 - join: chemical_entity_to_chemical_entity_association.subject = named_thing.id
   cardinality: many-to-one
   description: Each chemical_entity_to_chemical_entity_association references a named_thing.
@@ -79979,12 +79351,6 @@ relationships:
     organism_taxon.id
   cardinality: many-to-one
   description: Each chemical_entity_to_chemical_entity_association references a organism_taxon.
-- join: chemical_entity_to_chemical_entity_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_chemical_entity_association references a ontology_class.
-- join: chemical_entity_to_chemical_entity_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_chemical_entity_association references a ontology_class.
 - join: reaction_to_participant_association.subject = molecular_entity.id
   cardinality: many-to-one
   description: Each reaction_to_participant_association references a molecular_entity.
@@ -79994,24 +79360,12 @@ relationships:
 - join: reaction_to_participant_association.species_context_qualifier = organism_taxon.id
   cardinality: many-to-one
   description: Each reaction_to_participant_association references a organism_taxon.
-- join: reaction_to_participant_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each reaction_to_participant_association references a ontology_class.
-- join: reaction_to_participant_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each reaction_to_participant_association references a ontology_class.
 - join: reaction_to_catalyst_association.subject = molecular_entity.id
   cardinality: many-to-one
   description: Each reaction_to_catalyst_association references a molecular_entity.
 - join: reaction_to_catalyst_association.species_context_qualifier = organism_taxon.id
   cardinality: many-to-one
   description: Each reaction_to_catalyst_association references a organism_taxon.
-- join: reaction_to_catalyst_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each reaction_to_catalyst_association references a ontology_class.
-- join: reaction_to_catalyst_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each reaction_to_catalyst_association references a ontology_class.
 - join: chemical_entity_to_chemical_derivation_association.subject = chemical_entity.id
   cardinality: many-to-one
   description: Each chemical_entity_to_chemical_derivation_association references
@@ -80025,14 +79379,6 @@ relationships:
   cardinality: many-to-one
   description: Each chemical_entity_to_chemical_derivation_association references
     a organism_taxon.
-- join: chemical_entity_to_chemical_derivation_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_chemical_derivation_association references
-    a ontology_class.
-- join: chemical_entity_to_chemical_derivation_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_chemical_derivation_association references
-    a ontology_class.
 - join: chemical_entity_to_disease_or_phenotypic_feature_association.subject = named_thing.id
   cardinality: many-to-one
   description: Each chemical_entity_to_disease_or_phenotypic_feature_association references
@@ -80046,16 +79392,6 @@ relationships:
   cardinality: many-to-one
   description: Each chemical_entity_to_disease_or_phenotypic_feature_association references
     a disease.
-- join: chemical_entity_to_disease_or_phenotypic_feature_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_disease_or_phenotypic_feature_association references
-    a ontology_class.
-- join: chemical_entity_to_disease_or_phenotypic_feature_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_disease_or_phenotypic_feature_association references
-    a ontology_class.
 - join: chemical_or_drug_or_treatment_to_disease_or_phenotypic_feature_association.subject
     = named_thing.id
   cardinality: many-to-one
@@ -80071,16 +79407,6 @@ relationships:
   cardinality: many-to-one
   description: Each chemical_or_drug_or_treatment_to_disease_or_phenotypic_feature_association
     references a disease.
-- join: chemical_or_drug_or_treatment_to_disease_or_phenotypic_feature_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_or_drug_or_treatment_to_disease_or_phenotypic_feature_association
-    references a ontology_class.
-- join: chemical_or_drug_or_treatment_to_disease_or_phenotypic_feature_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_or_drug_or_treatment_to_disease_or_phenotypic_feature_association
-    references a ontology_class.
 - join: chemical_or_drug_or_treatment_adverse_event_association.subject = named_thing.id
   cardinality: many-to-one
   description: Each chemical_or_drug_or_treatment_adverse_event_association references
@@ -80094,16 +79420,6 @@ relationships:
   cardinality: many-to-one
   description: Each chemical_or_drug_or_treatment_adverse_event_association references
     a disease.
-- join: chemical_or_drug_or_treatment_adverse_event_association.subject_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_or_drug_or_treatment_adverse_event_association references
-    a ontology_class.
-- join: chemical_or_drug_or_treatment_adverse_event_association.object_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_or_drug_or_treatment_adverse_event_association references
-    a ontology_class.
 - join: chemical_or_drug_or_treatment_side_effect_association.subject = named_thing.id
   cardinality: many-to-one
   description: Each chemical_or_drug_or_treatment_side_effect_association references
@@ -80117,47 +79433,21 @@ relationships:
   cardinality: many-to-one
   description: Each chemical_or_drug_or_treatment_side_effect_association references
     a disease.
-- join: chemical_or_drug_or_treatment_side_effect_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_or_drug_or_treatment_side_effect_association references
-    a ontology_class.
-- join: chemical_or_drug_or_treatment_side_effect_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_or_drug_or_treatment_side_effect_association references
-    a ontology_class.
 - join: gene_to_pathway_association.object = pathway.id
   cardinality: many-to-one
   description: Each gene_to_pathway_association references a pathway.
-- join: gene_to_pathway_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_pathway_association references a ontology_class.
-- join: gene_to_pathway_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_pathway_association references a ontology_class.
 - join: molecular_activity_to_pathway_association.subject = molecular_activity.id
   cardinality: many-to-one
   description: Each molecular_activity_to_pathway_association references a molecular_activity.
 - join: molecular_activity_to_pathway_association.object = pathway.id
   cardinality: many-to-one
   description: Each molecular_activity_to_pathway_association references a pathway.
-- join: molecular_activity_to_pathway_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each molecular_activity_to_pathway_association references a ontology_class.
-- join: molecular_activity_to_pathway_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each molecular_activity_to_pathway_association references a ontology_class.
 - join: chemical_entity_to_pathway_association.subject = chemical_entity.id
   cardinality: many-to-one
   description: Each chemical_entity_to_pathway_association references a chemical_entity.
 - join: chemical_entity_to_pathway_association.object = pathway.id
   cardinality: many-to-one
   description: Each chemical_entity_to_pathway_association references a pathway.
-- join: chemical_entity_to_pathway_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_pathway_association references a ontology_class.
-- join: chemical_entity_to_pathway_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_pathway_association references a ontology_class.
 - join: chemical_entity_to_biological_process_association.species_context_qualifier
     = organism_taxon.id
   cardinality: many-to-one
@@ -80171,49 +79461,21 @@ relationships:
   cardinality: many-to-one
   description: Each chemical_entity_to_biological_process_association references a
     biological_process.
-- join: chemical_entity_to_biological_process_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_biological_process_association references a
-    ontology_class.
-- join: chemical_entity_to_biological_process_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_to_biological_process_association references a
-    ontology_class.
 - join: named_thing_associated_with_likelihood_of_named_thing_association.subject
     = named_thing.id
   cardinality: many-to-one
   description: Each named_thing_associated_with_likelihood_of_named_thing_association
     references a named_thing.
-- join: named_thing_associated_with_likelihood_of_named_thing_association.subject_context_qualifier
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each named_thing_associated_with_likelihood_of_named_thing_association
-    references a ontology_class.
 - join: named_thing_associated_with_likelihood_of_named_thing_association.object =
     named_thing.id
   cardinality: many-to-one
   description: Each named_thing_associated_with_likelihood_of_named_thing_association
     references a named_thing.
-- join: named_thing_associated_with_likelihood_of_named_thing_association.object_context_qualifier
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each named_thing_associated_with_likelihood_of_named_thing_association
-    references a ontology_class.
 - join: named_thing_associated_with_likelihood_of_named_thing_association.population_context_qualifier
     = population_of_individual_organisms.id
   cardinality: many-to-one
   description: Each named_thing_associated_with_likelihood_of_named_thing_association
     references a population_of_individual_organisms.
-- join: named_thing_associated_with_likelihood_of_named_thing_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each named_thing_associated_with_likelihood_of_named_thing_association
-    references a ontology_class.
-- join: named_thing_associated_with_likelihood_of_named_thing_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each named_thing_associated_with_likelihood_of_named_thing_association
-    references a ontology_class.
 - join: chemical_gene_interaction_association.subject_context_qualifier = anatomical_entity.id
   cardinality: many-to-one
   description: Each chemical_gene_interaction_association references a anatomical_entity.
@@ -80226,46 +79488,20 @@ relationships:
 - join: chemical_gene_interaction_association.subject = chemical_entity.id
   cardinality: many-to-one
   description: Each chemical_gene_interaction_association references a chemical_entity.
-- join: chemical_gene_interaction_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_gene_interaction_association references a ontology_class.
-- join: chemical_gene_interaction_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_gene_interaction_association references a ontology_class.
 - join: macromolecular_machine_has_substrate_association.species_context_qualifier
     = organism_taxon.id
   cardinality: many-to-one
   description: Each macromolecular_machine_has_substrate_association references a
     organism_taxon.
-- join: macromolecular_machine_has_substrate_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each macromolecular_machine_has_substrate_association references a
-    ontology_class.
-- join: macromolecular_machine_has_substrate_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each macromolecular_machine_has_substrate_association references a
-    ontology_class.
 - join: gene_regulates_gene_association.species_context_qualifier = organism_taxon.id
   cardinality: many-to-one
   description: Each gene_regulates_gene_association references a organism_taxon.
-- join: gene_regulates_gene_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_regulates_gene_association references a ontology_class.
-- join: gene_regulates_gene_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_regulates_gene_association references a ontology_class.
 - join: process_regulates_process_association.subject = biological_process.id
   cardinality: many-to-one
   description: Each process_regulates_process_association references a biological_process.
 - join: process_regulates_process_association.object = biological_process.id
   cardinality: many-to-one
   description: Each process_regulates_process_association references a biological_process.
-- join: process_regulates_process_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each process_regulates_process_association references a ontology_class.
-- join: process_regulates_process_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each process_regulates_process_association references a ontology_class.
 - join: chemical_affects_biological_entity_association.subject_context_qualifier =
     anatomical_entity.id
   cardinality: many-to-one
@@ -80281,15 +79517,6 @@ relationships:
 - join: chemical_affects_biological_entity_association.subject = chemical_entity.id
   cardinality: many-to-one
   description: Each chemical_affects_biological_entity_association references a chemical_entity.
-- join: chemical_affects_biological_entity_association.object = biological_entity.id
-  cardinality: many-to-one
-  description: Each chemical_affects_biological_entity_association references a biological_entity.
-- join: chemical_affects_biological_entity_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_affects_biological_entity_association references a ontology_class.
-- join: chemical_affects_biological_entity_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_affects_biological_entity_association references a ontology_class.
 - join: chemical_affects_gene_association.subject_context_qualifier = anatomical_entity.id
   cardinality: many-to-one
   description: Each chemical_affects_gene_association references a anatomical_entity.
@@ -80302,27 +79529,12 @@ relationships:
 - join: chemical_affects_gene_association.subject = chemical_entity.id
   cardinality: many-to-one
   description: Each chemical_affects_gene_association references a chemical_entity.
-- join: chemical_affects_gene_association.object = biological_entity.id
-  cardinality: many-to-one
-  description: Each chemical_affects_gene_association references a biological_entity.
-- join: chemical_affects_gene_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_affects_gene_association references a ontology_class.
-- join: chemical_affects_gene_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_affects_gene_association references a ontology_class.
 - join: chemical_gene_sensitivity_association.species_context_qualifier = organism_taxon.id
   cardinality: many-to-one
   description: Each chemical_gene_sensitivity_association references a organism_taxon.
 - join: chemical_gene_sensitivity_association.subject = chemical_entity.id
   cardinality: many-to-one
   description: Each chemical_gene_sensitivity_association references a chemical_entity.
-- join: chemical_gene_sensitivity_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_gene_sensitivity_association references a ontology_class.
-- join: chemical_gene_sensitivity_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_gene_sensitivity_association references a ontology_class.
 - join: gene_affects_chemical_association.subject_context_qualifier = anatomical_entity.id
   cardinality: many-to-one
   description: Each gene_affects_chemical_association references a anatomical_entity.
@@ -80335,33 +79547,15 @@ relationships:
 - join: gene_affects_chemical_association.object = chemical_entity.id
   cardinality: many-to-one
   description: Each gene_affects_chemical_association references a chemical_entity.
-- join: gene_affects_chemical_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_affects_chemical_association references a ontology_class.
-- join: gene_affects_chemical_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_affects_chemical_association references a ontology_class.
 - join: drug_to_gene_association.subject = drug.id
   cardinality: many-to-one
   description: Each drug_to_gene_association references a drug.
-- join: drug_to_gene_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each drug_to_gene_association references a ontology_class.
-- join: drug_to_gene_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each drug_to_gene_association references a ontology_class.
 - join: material_sample_derivation_association.subject = material_sample.id
   cardinality: many-to-one
   description: Each material_sample_derivation_association references a material_sample.
 - join: material_sample_derivation_association.object = named_thing.id
   cardinality: many-to-one
   description: Each material_sample_derivation_association references a named_thing.
-- join: material_sample_derivation_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each material_sample_derivation_association references a ontology_class.
-- join: material_sample_derivation_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each material_sample_derivation_association references a ontology_class.
 - join: material_sample_to_disease_or_phenotypic_feature_association.subject = material_sample.id
   cardinality: many-to-one
   description: Each material_sample_to_disease_or_phenotypic_feature_association references
@@ -80375,40 +79569,18 @@ relationships:
   cardinality: many-to-one
   description: Each material_sample_to_disease_or_phenotypic_feature_association references
     a disease.
-- join: material_sample_to_disease_or_phenotypic_feature_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each material_sample_to_disease_or_phenotypic_feature_association references
-    a ontology_class.
-- join: material_sample_to_disease_or_phenotypic_feature_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each material_sample_to_disease_or_phenotypic_feature_association references
-    a ontology_class.
 - join: disease_to_exposure_event_association.subject = disease.id
   cardinality: many-to-one
   description: Each disease_to_exposure_event_association references a disease.
 - join: disease_to_exposure_event_association.object = exposure_event.id
   cardinality: many-to-one
   description: Each disease_to_exposure_event_association references a exposure_event.
-- join: disease_to_exposure_event_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_to_exposure_event_association references a ontology_class.
-- join: disease_to_exposure_event_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_to_exposure_event_association references a ontology_class.
 - join: exposure_event_to_outcome_association.population_context_qualifier = population_of_individual_organisms.id
   cardinality: many-to-one
   description: Each exposure_event_to_outcome_association references a population_of_individual_organisms.
 - join: exposure_event_to_outcome_association.subject = named_thing.id
   cardinality: many-to-one
   description: Each exposure_event_to_outcome_association references a named_thing.
-- join: exposure_event_to_outcome_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each exposure_event_to_outcome_association references a ontology_class.
-- join: exposure_event_to_outcome_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each exposure_event_to_outcome_association references a ontology_class.
 - join: phenotypic_feature_to_phenotypic_feature_association.sex_qualifier = biological_sex.id
   cardinality: many-to-one
   description: Each phenotypic_feature_to_phenotypic_feature_association references
@@ -80421,14 +79593,6 @@ relationships:
   cardinality: many-to-one
   description: Each phenotypic_feature_to_phenotypic_feature_association references
     a phenotypic_feature.
-- join: phenotypic_feature_to_phenotypic_feature_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each phenotypic_feature_to_phenotypic_feature_association references
-    a ontology_class.
-- join: phenotypic_feature_to_phenotypic_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each phenotypic_feature_to_phenotypic_feature_association references
-    a ontology_class.
 - join: phenotypic_feature_to_phenotypic_feature_association.disease_context_qualifier
     = disease.id
   cardinality: many-to-one
@@ -80442,14 +79606,6 @@ relationships:
   cardinality: many-to-one
   description: Each information_content_entity_to_named_thing_association references
     a named_thing.
-- join: information_content_entity_to_named_thing_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each information_content_entity_to_named_thing_association references
-    a ontology_class.
-- join: information_content_entity_to_named_thing_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each information_content_entity_to_named_thing_association references
-    a ontology_class.
 - join: disease_or_phenotypic_feature_to_location_association.subject = disease_or_phenotypic_feature.id
   cardinality: many-to-one
   description: Each disease_or_phenotypic_feature_to_location_association references
@@ -80458,14 +79614,6 @@ relationships:
   cardinality: many-to-one
   description: Each disease_or_phenotypic_feature_to_location_association references
     a anatomical_entity.
-- join: disease_or_phenotypic_feature_to_location_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_or_phenotypic_feature_to_location_association references
-    a ontology_class.
-- join: disease_or_phenotypic_feature_to_location_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_or_phenotypic_feature_to_location_association references
-    a ontology_class.
 - join: disease_or_phenotypic_feature_to_genetic_inheritance_association.subject =
     disease_or_phenotypic_feature.id
   cardinality: many-to-one
@@ -80476,16 +79624,6 @@ relationships:
   cardinality: many-to-one
   description: Each disease_or_phenotypic_feature_to_genetic_inheritance_association
     references a genetic_inheritance.
-- join: disease_or_phenotypic_feature_to_genetic_inheritance_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_or_phenotypic_feature_to_genetic_inheritance_association
-    references a ontology_class.
-- join: disease_or_phenotypic_feature_to_genetic_inheritance_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_or_phenotypic_feature_to_genetic_inheritance_association
-    references a ontology_class.
 - join: genotype_to_phenotypic_feature_association.subject = genotype.id
   cardinality: many-to-one
   description: Each genotype_to_phenotypic_feature_association references a genotype.
@@ -80495,12 +79633,6 @@ relationships:
 - join: genotype_to_phenotypic_feature_association.sex_qualifier = biological_sex.id
   cardinality: many-to-one
   description: Each genotype_to_phenotypic_feature_association references a biological_sex.
-- join: genotype_to_phenotypic_feature_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_phenotypic_feature_association references a ontology_class.
-- join: genotype_to_phenotypic_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_phenotypic_feature_association references a ontology_class.
 - join: genotype_to_phenotypic_feature_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each genotype_to_phenotypic_feature_association references a disease.
@@ -80516,14 +79648,6 @@ relationships:
   cardinality: many-to-one
   description: Each exposure_event_to_phenotypic_feature_association references a
     biological_sex.
-- join: exposure_event_to_phenotypic_feature_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each exposure_event_to_phenotypic_feature_association references a
-    ontology_class.
-- join: exposure_event_to_phenotypic_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each exposure_event_to_phenotypic_feature_association references a
-    ontology_class.
 - join: exposure_event_to_phenotypic_feature_association.disease_context_qualifier
     = disease.id
   cardinality: many-to-one
@@ -80541,12 +79665,6 @@ relationships:
 - join: disease_to_phenotypic_feature_association.sex_qualifier = biological_sex.id
   cardinality: many-to-one
   description: Each disease_to_phenotypic_feature_association references a biological_sex.
-- join: disease_to_phenotypic_feature_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_to_phenotypic_feature_association references a ontology_class.
-- join: disease_to_phenotypic_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_to_phenotypic_feature_association references a ontology_class.
 - join: disease_to_phenotypic_feature_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each disease_to_phenotypic_feature_association references a disease.
@@ -80556,12 +79674,6 @@ relationships:
 - join: disease_to_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each disease_to_disease_association references a disease.
-- join: disease_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_to_disease_association references a ontology_class.
-- join: disease_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each disease_to_disease_association references a ontology_class.
 - join: disease_to_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each disease_to_disease_association references a disease.
@@ -80577,12 +79689,6 @@ relationships:
 - join: case_to_phenotypic_feature_association.sex_qualifier = biological_sex.id
   cardinality: many-to-one
   description: Each case_to_phenotypic_feature_association references a biological_sex.
-- join: case_to_phenotypic_feature_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each case_to_phenotypic_feature_association references a ontology_class.
-- join: case_to_phenotypic_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each case_to_phenotypic_feature_association references a ontology_class.
 - join: case_to_phenotypic_feature_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each case_to_phenotypic_feature_association references a disease.
@@ -80595,12 +79701,6 @@ relationships:
 - join: case_to_disease_association.onset_qualifier = onset.id
   cardinality: many-to-one
   description: Each case_to_disease_association references a onset.
-- join: case_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each case_to_disease_association references a ontology_class.
-- join: case_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each case_to_disease_association references a ontology_class.
 - join: case_to_variant_association.subject = case.id
   cardinality: many-to-one
   description: Each case_to_variant_association references a case.
@@ -80610,21 +79710,9 @@ relationships:
 - join: case_to_variant_association.has_zygosity = zygosity.id
   cardinality: many-to-one
   description: Each case_to_variant_association references a zygosity.
-- join: case_to_variant_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each case_to_variant_association references a ontology_class.
-- join: case_to_variant_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each case_to_variant_association references a ontology_class.
 - join: case_to_gene_association.subject = case.id
   cardinality: many-to-one
   description: Each case_to_gene_association references a case.
-- join: case_to_gene_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each case_to_gene_association references a ontology_class.
-- join: case_to_gene_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each case_to_gene_association references a ontology_class.
 - join: behavior_to_behavioral_feature_association.subject = behavior.id
   cardinality: many-to-one
   description: Each behavior_to_behavioral_feature_association references a behavior.
@@ -80634,12 +79722,6 @@ relationships:
 - join: behavior_to_behavioral_feature_association.sex_qualifier = biological_sex.id
   cardinality: many-to-one
   description: Each behavior_to_behavioral_feature_association references a biological_sex.
-- join: behavior_to_behavioral_feature_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each behavior_to_behavioral_feature_association references a ontology_class.
-- join: behavior_to_behavioral_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each behavior_to_behavioral_feature_association references a ontology_class.
 - join: behavior_to_behavioral_feature_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each behavior_to_behavioral_feature_association references a disease.
@@ -80649,54 +79731,24 @@ relationships:
 - join: gene_to_phenotypic_feature_association.sex_qualifier = biological_sex.id
   cardinality: many-to-one
   description: Each gene_to_phenotypic_feature_association references a biological_sex.
-- join: gene_to_phenotypic_feature_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_phenotypic_feature_association references a ontology_class.
-- join: gene_to_phenotypic_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_phenotypic_feature_association references a ontology_class.
 - join: gene_to_phenotypic_feature_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each gene_to_phenotypic_feature_association references a disease.
 - join: gene_to_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each gene_to_disease_association references a disease.
-- join: gene_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_disease_association references a ontology_class.
-- join: gene_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_disease_association references a ontology_class.
 - join: causal_gene_to_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each causal_gene_to_disease_association references a disease.
-- join: causal_gene_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each causal_gene_to_disease_association references a ontology_class.
-- join: causal_gene_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each causal_gene_to_disease_association references a ontology_class.
 - join: correlated_gene_to_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each correlated_gene_to_disease_association references a disease.
-- join: correlated_gene_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each correlated_gene_to_disease_association references a ontology_class.
-- join: correlated_gene_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each correlated_gene_to_disease_association references a ontology_class.
 - join: correlated_gene_to_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each correlated_gene_to_disease_association references a disease.
 - join: druggable_gene_to_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each druggable_gene_to_disease_association references a disease.
-- join: druggable_gene_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each druggable_gene_to_disease_association references a ontology_class.
-- join: druggable_gene_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each druggable_gene_to_disease_association references a ontology_class.
 - join: druggable_gene_to_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each druggable_gene_to_disease_association references a disease.
@@ -80709,12 +79761,6 @@ relationships:
 - join: phenotypic_feature_to_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each phenotypic_feature_to_disease_association references a disease.
-- join: phenotypic_feature_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each phenotypic_feature_to_disease_association references a ontology_class.
-- join: phenotypic_feature_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each phenotypic_feature_to_disease_association references a ontology_class.
 - join: phenotypic_feature_to_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each phenotypic_feature_to_disease_association references a disease.
@@ -80724,15 +79770,6 @@ relationships:
 - join: variant_to_gene_association.object = gene.id
   cardinality: many-to-one
   description: Each variant_to_gene_association references a gene.
-- join: variant_to_gene_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_gene_association references a ontology_class.
-- join: variant_to_gene_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_gene_association references a ontology_class.
-- join: variant_to_gene_expression_association.quantifier_qualifier = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_gene_expression_association references a ontology_class.
 - join: variant_to_gene_expression_association.expression_site = anatomical_entity.id
   cardinality: many-to-one
   description: Each variant_to_gene_expression_association references a anatomical_entity.
@@ -80748,36 +79785,18 @@ relationships:
 - join: variant_to_gene_expression_association.object = gene.id
   cardinality: many-to-one
   description: Each variant_to_gene_expression_association references a gene.
-- join: variant_to_gene_expression_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_gene_expression_association references a ontology_class.
-- join: variant_to_gene_expression_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_gene_expression_association references a ontology_class.
 - join: variant_to_population_association.subject = sequence_variant.id
   cardinality: many-to-one
   description: Each variant_to_population_association references a sequence_variant.
 - join: variant_to_population_association.object = population_of_individual_organisms.id
   cardinality: many-to-one
   description: Each variant_to_population_association references a population_of_individual_organisms.
-- join: variant_to_population_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_population_association references a ontology_class.
-- join: variant_to_population_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_population_association references a ontology_class.
 - join: population_to_population_association.subject = population_of_individual_organisms.id
   cardinality: many-to-one
   description: Each population_to_population_association references a population_of_individual_organisms.
 - join: population_to_population_association.object = population_of_individual_organisms.id
   cardinality: many-to-one
   description: Each population_to_population_association references a population_of_individual_organisms.
-- join: population_to_population_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each population_to_population_association references a ontology_class.
-- join: population_to_population_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each population_to_population_association references a ontology_class.
 - join: variant_to_phenotypic_feature_association.subject = sequence_variant.id
   cardinality: many-to-one
   description: Each variant_to_phenotypic_feature_association references a sequence_variant.
@@ -80787,12 +79806,6 @@ relationships:
 - join: variant_to_phenotypic_feature_association.sex_qualifier = biological_sex.id
   cardinality: many-to-one
   description: Each variant_to_phenotypic_feature_association references a biological_sex.
-- join: variant_to_phenotypic_feature_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_phenotypic_feature_association references a ontology_class.
-- join: variant_to_phenotypic_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_phenotypic_feature_association references a ontology_class.
 - join: variant_to_phenotypic_feature_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each variant_to_phenotypic_feature_association references a disease.
@@ -80802,12 +79815,6 @@ relationships:
 - join: variant_to_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each variant_to_disease_association references a disease.
-- join: variant_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_disease_association references a ontology_class.
-- join: variant_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_to_disease_association references a ontology_class.
 - join: variant_to_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each variant_to_disease_association references a disease.
@@ -80817,24 +79824,12 @@ relationships:
 - join: genotype_to_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each genotype_to_disease_association references a disease.
-- join: genotype_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_disease_association references a ontology_class.
-- join: genotype_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_to_disease_association references a ontology_class.
 - join: genotype_to_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each genotype_to_disease_association references a disease.
 - join: gene_as_a_model_of_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each gene_as_a_model_of_disease_association references a disease.
-- join: gene_as_a_model_of_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_as_a_model_of_disease_association references a ontology_class.
-- join: gene_as_a_model_of_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_as_a_model_of_disease_association references a ontology_class.
 - join: gene_as_a_model_of_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each gene_as_a_model_of_disease_association references a disease.
@@ -80844,12 +79839,6 @@ relationships:
 - join: variant_as_a_model_of_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each variant_as_a_model_of_disease_association references a disease.
-- join: variant_as_a_model_of_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_as_a_model_of_disease_association references a ontology_class.
-- join: variant_as_a_model_of_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each variant_as_a_model_of_disease_association references a ontology_class.
 - join: variant_as_a_model_of_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each variant_as_a_model_of_disease_association references a disease.
@@ -80859,12 +79848,6 @@ relationships:
 - join: genotype_as_a_model_of_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each genotype_as_a_model_of_disease_association references a disease.
-- join: genotype_as_a_model_of_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_as_a_model_of_disease_association references a ontology_class.
-- join: genotype_as_a_model_of_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genotype_as_a_model_of_disease_association references a ontology_class.
 - join: genotype_as_a_model_of_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each genotype_as_a_model_of_disease_association references a disease.
@@ -80877,28 +79860,10 @@ relationships:
 - join: cell_line_as_a_model_of_disease_association.disease_context_qualifier = disease.id
   cardinality: many-to-one
   description: Each cell_line_as_a_model_of_disease_association references a disease.
-- join: cell_line_as_a_model_of_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each cell_line_as_a_model_of_disease_association references a ontology_class.
-- join: cell_line_as_a_model_of_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each cell_line_as_a_model_of_disease_association references a ontology_class.
-- join: organismal_entity_as_a_model_of_disease_association.subject = organismal_entity.id
-  cardinality: many-to-one
-  description: Each organismal_entity_as_a_model_of_disease_association references
-    a organismal_entity.
 - join: organismal_entity_as_a_model_of_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each organismal_entity_as_a_model_of_disease_association references
     a disease.
-- join: organismal_entity_as_a_model_of_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each organismal_entity_as_a_model_of_disease_association references
-    a ontology_class.
-- join: organismal_entity_as_a_model_of_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each organismal_entity_as_a_model_of_disease_association references
-    a ontology_class.
 - join: organismal_entity_as_a_model_of_disease_association.disease_context_qualifier
     = disease.id
   cardinality: many-to-one
@@ -80910,62 +79875,22 @@ relationships:
 - join: organism_to_organism_association.object = individual_organism.id
   cardinality: many-to-one
   description: Each organism_to_organism_association references a individual_organism.
-- join: organism_to_organism_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each organism_to_organism_association references a ontology_class.
-- join: organism_to_organism_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each organism_to_organism_association references a ontology_class.
 - join: taxon_to_taxon_association.subject = organism_taxon.id
   cardinality: many-to-one
   description: Each taxon_to_taxon_association references a organism_taxon.
 - join: taxon_to_taxon_association.object = organism_taxon.id
   cardinality: many-to-one
   description: Each taxon_to_taxon_association references a organism_taxon.
-- join: taxon_to_taxon_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each taxon_to_taxon_association references a ontology_class.
-- join: taxon_to_taxon_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each taxon_to_taxon_association references a ontology_class.
 - join: gene_has_variant_that_contributes_to_disease_association.object = disease.id
   cardinality: many-to-one
   description: Each gene_has_variant_that_contributes_to_disease_association references
     a disease.
-- join: gene_has_variant_that_contributes_to_disease_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_has_variant_that_contributes_to_disease_association references
-    a ontology_class.
-- join: gene_has_variant_that_contributes_to_disease_association.object_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_has_variant_that_contributes_to_disease_association references
-    a ontology_class.
 - join: gene_to_expression_site_association.stage_qualifier = life_stage.id
   cardinality: many-to-one
   description: Each gene_to_expression_site_association references a life_stage.
-- join: gene_to_expression_site_association.quantifier_qualifier = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_expression_site_association references a ontology_class.
 - join: gene_to_expression_site_association.object = anatomical_entity.id
   cardinality: many-to-one
   description: Each gene_to_expression_site_association references a anatomical_entity.
-- join: gene_to_expression_site_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_expression_site_association references a ontology_class.
-- join: gene_to_expression_site_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_expression_site_association references a ontology_class.
-- join: functional_association.object = ontology_class.id
-  cardinality: many-to-one
-  description: Each functional_association references a ontology_class.
-- join: functional_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each functional_association references a ontology_class.
-- join: functional_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each functional_association references a ontology_class.
 - join: macromolecular_machine_to_molecular_activity_association.object = molecular_activity.id
   cardinality: many-to-one
   description: Each macromolecular_machine_to_molecular_activity_association references
@@ -80975,16 +79900,6 @@ relationships:
   cardinality: many-to-one
   description: Each macromolecular_machine_to_molecular_activity_association references
     a organism_taxon.
-- join: macromolecular_machine_to_molecular_activity_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each macromolecular_machine_to_molecular_activity_association references
-    a ontology_class.
-- join: macromolecular_machine_to_molecular_activity_association.object_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each macromolecular_machine_to_molecular_activity_association references
-    a ontology_class.
 - join: macromolecular_machine_to_biological_process_association.object = biological_process.id
   cardinality: many-to-one
   description: Each macromolecular_machine_to_biological_process_association references
@@ -80994,16 +79909,6 @@ relationships:
   cardinality: many-to-one
   description: Each macromolecular_machine_to_biological_process_association references
     a organism_taxon.
-- join: macromolecular_machine_to_biological_process_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each macromolecular_machine_to_biological_process_association references
-    a ontology_class.
-- join: macromolecular_machine_to_biological_process_association.object_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each macromolecular_machine_to_biological_process_association references
-    a ontology_class.
 - join: macromolecular_machine_to_cellular_component_association.object = cellular_component.id
   cardinality: many-to-one
   description: Each macromolecular_machine_to_cellular_component_association references
@@ -81013,16 +79918,6 @@ relationships:
   cardinality: many-to-one
   description: Each macromolecular_machine_to_cellular_component_association references
     a organism_taxon.
-- join: macromolecular_machine_to_cellular_component_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each macromolecular_machine_to_cellular_component_association references
-    a ontology_class.
-- join: macromolecular_machine_to_cellular_component_association.object_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each macromolecular_machine_to_cellular_component_association references
-    a ontology_class.
 - join: molecular_activity_to_chemical_entity_association.subject = molecular_activity.id
   cardinality: many-to-one
   description: Each molecular_activity_to_chemical_entity_association references a
@@ -81031,14 +79926,6 @@ relationships:
   cardinality: many-to-one
   description: Each molecular_activity_to_chemical_entity_association references a
     chemical_entity.
-- join: molecular_activity_to_chemical_entity_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each molecular_activity_to_chemical_entity_association references a
-    ontology_class.
-- join: molecular_activity_to_chemical_entity_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each molecular_activity_to_chemical_entity_association references a
-    ontology_class.
 - join: molecular_activity_to_molecular_activity_association.subject = molecular_activity.id
   cardinality: many-to-one
   description: Each molecular_activity_to_molecular_activity_association references
@@ -81047,129 +79934,54 @@ relationships:
   cardinality: many-to-one
   description: Each molecular_activity_to_molecular_activity_association references
     a molecular_activity.
-- join: molecular_activity_to_molecular_activity_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each molecular_activity_to_molecular_activity_association references
-    a ontology_class.
-- join: molecular_activity_to_molecular_activity_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each molecular_activity_to_molecular_activity_association references
-    a ontology_class.
 - join: gene_to_go_term_association.subject = gene.id
   cardinality: many-to-one
   description: Each gene_to_go_term_association references a gene.
-- join: gene_to_go_term_association.object = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_go_term_association references a ontology_class.
-- join: gene_to_go_term_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_go_term_association references a ontology_class.
-- join: gene_to_go_term_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_go_term_association references a ontology_class.
 - join: entity_to_disease_association.subject = named_thing.id
   cardinality: many-to-one
   description: Each entity_to_disease_association references a named_thing.
 - join: entity_to_disease_association.object = named_thing.id
   cardinality: many-to-one
   description: Each entity_to_disease_association references a named_thing.
-- join: entity_to_disease_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each entity_to_disease_association references a ontology_class.
-- join: entity_to_disease_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each entity_to_disease_association references a ontology_class.
 - join: entity_to_phenotypic_feature_association.subject = named_thing.id
   cardinality: many-to-one
   description: Each entity_to_phenotypic_feature_association references a named_thing.
 - join: entity_to_phenotypic_feature_association.object = named_thing.id
   cardinality: many-to-one
   description: Each entity_to_phenotypic_feature_association references a named_thing.
-- join: entity_to_phenotypic_feature_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each entity_to_phenotypic_feature_association references a ontology_class.
-- join: entity_to_phenotypic_feature_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each entity_to_phenotypic_feature_association references a ontology_class.
 - join: sequence_association.subject = named_thing.id
   cardinality: many-to-one
   description: Each sequence_association references a named_thing.
 - join: sequence_association.object = named_thing.id
   cardinality: many-to-one
   description: Each sequence_association references a named_thing.
-- join: sequence_association.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each sequence_association references a ontology_class.
-- join: sequence_association.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each sequence_association references a ontology_class.
 - join: genomic_sequence_localization.subject = nucleic_acid_entity.id
   cardinality: many-to-one
   description: Each genomic_sequence_localization references a nucleic_acid_entity.
 - join: genomic_sequence_localization.object = nucleic_acid_entity.id
   cardinality: many-to-one
   description: Each genomic_sequence_localization references a nucleic_acid_entity.
-- join: genomic_sequence_localization.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genomic_sequence_localization references a ontology_class.
-- join: genomic_sequence_localization.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each genomic_sequence_localization references a ontology_class.
 - join: sequence_feature_relationship.subject = nucleic_acid_entity.id
   cardinality: many-to-one
   description: Each sequence_feature_relationship references a nucleic_acid_entity.
 - join: sequence_feature_relationship.object = nucleic_acid_entity.id
   cardinality: many-to-one
   description: Each sequence_feature_relationship references a nucleic_acid_entity.
-- join: sequence_feature_relationship.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each sequence_feature_relationship references a ontology_class.
-- join: sequence_feature_relationship.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each sequence_feature_relationship references a ontology_class.
 - join: transcript_to_gene_relationship.subject = transcript.id
   cardinality: many-to-one
   description: Each transcript_to_gene_relationship references a transcript.
 - join: transcript_to_gene_relationship.object = gene.id
   cardinality: many-to-one
   description: Each transcript_to_gene_relationship references a gene.
-- join: transcript_to_gene_relationship.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each transcript_to_gene_relationship references a ontology_class.
-- join: transcript_to_gene_relationship.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each transcript_to_gene_relationship references a ontology_class.
 - join: gene_to_gene_product_relationship.subject = gene.id
   cardinality: many-to-one
   description: Each gene_to_gene_product_relationship references a gene.
-- join: gene_to_gene_product_relationship.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_product_relationship references a ontology_class.
-- join: gene_to_gene_product_relationship.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_to_gene_product_relationship references a ontology_class.
 - join: exon_to_transcript_relationship.subject = exon.id
   cardinality: many-to-one
   description: Each exon_to_transcript_relationship references a exon.
 - join: exon_to_transcript_relationship.object = transcript.id
   cardinality: many-to-one
   description: Each exon_to_transcript_relationship references a transcript.
-- join: exon_to_transcript_relationship.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each exon_to_transcript_relationship references a ontology_class.
-- join: exon_to_transcript_relationship.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each exon_to_transcript_relationship references a ontology_class.
-- join: chemical_entity_or_gene_or_gene_product_regulates_gene_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_or_gene_or_gene_product_regulates_gene_association
-    references a ontology_class.
-- join: chemical_entity_or_gene_or_gene_product_regulates_gene_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each chemical_entity_or_gene_or_gene_product_regulates_gene_association
-    references a ontology_class.
 - join: anatomical_entity_has_part_anatomical_entity_association.subject = anatomical_entity.id
   cardinality: many-to-one
   description: Each anatomical_entity_has_part_anatomical_entity_association references
@@ -81178,16 +79990,6 @@ relationships:
   cardinality: many-to-one
   description: Each anatomical_entity_has_part_anatomical_entity_association references
     a anatomical_entity.
-- join: anatomical_entity_has_part_anatomical_entity_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each anatomical_entity_has_part_anatomical_entity_association references
-    a ontology_class.
-- join: anatomical_entity_has_part_anatomical_entity_association.object_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each anatomical_entity_has_part_anatomical_entity_association references
-    a ontology_class.
 - join: anatomical_entity_part_of_anatomical_entity_association.subject = anatomical_entity.id
   cardinality: many-to-one
   description: Each anatomical_entity_part_of_anatomical_entity_association references
@@ -81196,16 +79998,6 @@ relationships:
   cardinality: many-to-one
   description: Each anatomical_entity_part_of_anatomical_entity_association references
     a anatomical_entity.
-- join: anatomical_entity_part_of_anatomical_entity_association.subject_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each anatomical_entity_part_of_anatomical_entity_association references
-    a ontology_class.
-- join: anatomical_entity_part_of_anatomical_entity_association.object_category =
-    ontology_class.id
-  cardinality: many-to-one
-  description: Each anatomical_entity_part_of_anatomical_entity_association references
-    a ontology_class.
 - join: anatomical_entity_to_anatomical_entity_ontogenic_association.subject = anatomical_entity.id
   cardinality: many-to-one
   description: Each anatomical_entity_to_anatomical_entity_ontogenic_association references
@@ -81214,31 +80006,11 @@ relationships:
   cardinality: many-to-one
   description: Each anatomical_entity_to_anatomical_entity_ontogenic_association references
     a anatomical_entity.
-- join: anatomical_entity_to_anatomical_entity_ontogenic_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each anatomical_entity_to_anatomical_entity_ontogenic_association references
-    a ontology_class.
-- join: anatomical_entity_to_anatomical_entity_ontogenic_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each anatomical_entity_to_anatomical_entity_ontogenic_association references
-    a ontology_class.
 - join: gene_or_gene_product_or_gene_family_to_anatomical_entity_association.object
     = anatomical_entity.id
   cardinality: many-to-one
   description: Each gene_or_gene_product_or_gene_family_to_anatomical_entity_association
     references a anatomical_entity.
-- join: gene_or_gene_product_or_gene_family_to_anatomical_entity_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_or_gene_product_or_gene_family_to_anatomical_entity_association
-    references a ontology_class.
-- join: gene_or_gene_product_or_gene_family_to_anatomical_entity_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each gene_or_gene_product_or_gene_family_to_anatomical_entity_association
-    references a ontology_class.
 - join: biological_process_or_activity_to_anatomical_entity_association.subject =
     biological_process_or_activity.id
   cardinality: many-to-one
@@ -81248,40 +80020,18 @@ relationships:
   cardinality: many-to-one
   description: Each biological_process_or_activity_to_anatomical_entity_association
     references a anatomical_entity.
-- join: biological_process_or_activity_to_anatomical_entity_association.subject_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each biological_process_or_activity_to_anatomical_entity_association
-    references a ontology_class.
-- join: biological_process_or_activity_to_anatomical_entity_association.object_category
-    = ontology_class.id
-  cardinality: many-to-one
-  description: Each biological_process_or_activity_to_anatomical_entity_association
-    references a ontology_class.
 - join: organism_taxon_to_organism_taxon_specialization.subject = organism_taxon.id
   cardinality: many-to-one
   description: Each organism_taxon_to_organism_taxon_specialization references a organism_taxon.
 - join: organism_taxon_to_organism_taxon_specialization.object = organism_taxon.id
   cardinality: many-to-one
   description: Each organism_taxon_to_organism_taxon_specialization references a organism_taxon.
-- join: organism_taxon_to_organism_taxon_specialization.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each organism_taxon_to_organism_taxon_specialization references a ontology_class.
-- join: organism_taxon_to_organism_taxon_specialization.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each organism_taxon_to_organism_taxon_specialization references a ontology_class.
 - join: organism_taxon_to_organism_taxon_interaction.subject = organism_taxon.id
   cardinality: many-to-one
   description: Each organism_taxon_to_organism_taxon_interaction references a organism_taxon.
 - join: organism_taxon_to_organism_taxon_interaction.object = organism_taxon.id
   cardinality: many-to-one
   description: Each organism_taxon_to_organism_taxon_interaction references a organism_taxon.
-- join: organism_taxon_to_organism_taxon_interaction.subject_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each organism_taxon_to_organism_taxon_interaction references a ontology_class.
-- join: organism_taxon_to_organism_taxon_interaction.object_category = ontology_class.id
-  cardinality: many-to-one
-  description: Each organism_taxon_to_organism_taxon_interaction references a ontology_class.
 glossary:
   model_organism_database: Subset that is relevant for a typical Model Organism Database
     (MOD)

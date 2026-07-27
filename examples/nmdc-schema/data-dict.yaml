@@ -1702,8 +1702,6 @@ tables:
     - '<unknown: schema-only conversion, no example data>'
   - name: was_generated_by
     type: string
-    constraints:
-    - foreign_key
     examples:
     - '<unknown: schema-only conversion, no example data>'
   - name: in_manifest
@@ -1717,8 +1715,6 @@ tables:
       that  supersedes it, marking this record as outdated. The linked WorkflowExecution
       or resultant DataObjects should be used in favor of this record.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - '<unknown: schema-only conversion, no example data>'
   - name: name
@@ -2014,8 +2010,6 @@ tables:
       that  supersedes it, marking this record as outdated. The linked WorkflowExecution
       or resultant DataObjects should be used in favor of this record.
     type: string
-    constraints:
-    - foreign_key
     examples:
     - '<unknown: schema-only conversion, no example data>'
   - name: has_input
@@ -9940,7 +9934,6 @@ tables:
   - name: was_generated_by
     type: string
     constraints:
-    - foreign_key
     - required
     examples:
     - '<unknown: schema-only conversion, no example data>'
@@ -11498,15 +11491,6 @@ relationships:
 - join: OntologyRelation.object = OntologyClass.id
   cardinality: many-to-one
   description: Each OntologyRelation references a OntologyClass.
-- join: DataObject.was_generated_by = DataEmitterProcess.id
-  cardinality: many-to-one
-  description: Each DataObject references a DataEmitterProcess.
-- join: DataObject.superseded_by = WorkflowExecution.id
-  cardinality: many-to-one
-  description: Each DataObject references a WorkflowExecution.
-- join: MetagenomeAnnotation.superseded_by = WorkflowExecution.id
-  cardinality: many-to-one
-  description: Each MetagenomeAnnotation references a WorkflowExecution.
 - join: Biosample.collected_from = FieldResearchSite.id
   cardinality: many-to-one
   description: Each Biosample references a FieldResearchSite.
@@ -11555,9 +11539,6 @@ relationships:
 - join: CalibrationInformation.calibration_object = DataObject.id
   cardinality: many-to-one
   description: Each CalibrationInformation references a DataObject.
-- join: FunctionalAnnotationAggMember.was_generated_by = AnnotatingWorkflow.id
-  cardinality: many-to-one
-  description: Each FunctionalAnnotationAggMember references a AnnotatingWorkflow.
 glossary:
   jgi_isolate: 'Slots that map to a field on the JGI Isolate (NA) v19 submission form,
     identified by a structured_alias whose literal_form is the exact form field name.

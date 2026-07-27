@@ -306,3 +306,56 @@ allowed in this context ... line 11, column 6` — the same upstream
 on biolink-model/kgx/nmdc-schema is a genuinely new bug class (FK slots
 ranging over abstract/never-tabled classes), not something previously
 documented. It is **not** fixed here per instructions; reported only.
+
+## After abstract-FK + glossary fixes (regenerated)
+
+Generator was fixed for two more bugs: (1) `foreign_key` columns whose
+range is an abstract/mixin class that is never emitted as its own table
+are now dropped (the `foreign_key` constraint tag and the corresponding
+`join` relationship are stripped, since there is no real target table to
+point at) instead of emitting a broken FK/join pair; (2) `glossary:`
+entries whose source `description` is empty/absent are now skipped
+instead of being emitted as `combination_classes: ''` (an empty string
+where the schema expects either a real string or the key to be absent).
+
+**New Summary: `10 ok, 0 spec-invalid, 1 failed`** (previous baseline:
+`6 ok, 4 spec-invalid, 1 failed`).
+
+### Before -> after verdict table
+
+| Example | Before | After | Notes |
+|---|---|---|---|
+| biolink-model | spec-invalid (S01: 231, S02: 231) | **ok** | abstract-FK fix; `relationships` 521 -> 290 (231 dropped, exactly matching the error count) |
+| biotic-interactions | failed | failed (unchanged) | pre-existing upstream `interaction.yaml` `ScannerError: mapping values are not allowed in this context, line 11, column 6` — unrelated to either fix, not touched |
+| ccdhmodel | ok | ok | unchanged |
+| environmental-data | ok | ok | unchanged |
+| ghga-metadata-schema | ok | ok | unchanged |
+| infdb-metadata | ok | ok | unchanged |
+| kgx | spec-invalid (S01: 231, S02: 231) | **ok** | abstract-FK fix; `relationships` 523 -> 292 (231 dropped) |
+| mixs | spec-invalid (Q-1-11: 1) | **ok** | glossary fix; the 5 empty-description glossary entries (`combination_classes`, `sequencing`, `environment`, `nucleic acid sequence source`, `investigation`) are no longer emitted at all |
+| nmdc-schema | spec-invalid (S01: 4, S02: 4) | **ok** | abstract-FK fix; `relationships` 28 -> 24 (4 dropped) |
+| sssom | ok | ok | unchanged |
+| ukgov-metadata-exchange-model | ok | ok | unchanged |
+
+### Now PASS `validate-spec`
+
+**biolink-model, kgx, mixs, nmdc-schema** — all four examples that were
+`spec-invalid` in the previous baseline now pass. This closes out the
+FK-to-abstract-class bug (biolink-model, kgx, nmdc-schema) and the
+empty-glossary-entry bug (mixs) documented in the previous section.
+
+### Remaining failures
+
+Only **biotic-interactions** remains, and it is unchanged: it still fails
+at the `load` step (never reaches `generate` or `validate-spec`) with the
+same upstream YAML syntax error in the source schema's `interaction.yaml`
+(`ScannerError: mapping values are not allowed in this context, line 11,
+column 6`). This is a pre-existing bug in the upstream schema itself, not
+in the generator, and is out of scope for this fix.
+
+### New error classes
+
+None. No new error codes or failure modes were revealed by fixing the
+prior FK/glossary bugs — all four previously-blocked examples now sail
+straight through to a clean `validate-spec` pass with no further latent
+errors surfacing behind the fixed short-circuit points.

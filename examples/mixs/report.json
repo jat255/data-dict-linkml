@@ -30,7 +30,7 @@
     "uris": "dropped"
   },
   "validate_spec": {
-    "ok": false,
-    "output": "error[Q-1-11]: A value must have the type its schema requires.\n      --> /Users/josh/Documents/experiments/data-dict_linkml/examples/mixs/data-dict.yaml:346478:24\n       |\n346478 |   combination_classes: ''\n       |                        ^ Expected string, got null\n       |\n       = help: Ensure the value is a string (quoted if it contains special characters)?\n"
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/mixs/data-dict.yaml: ok\n"
   }
 }

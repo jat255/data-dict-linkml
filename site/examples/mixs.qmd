@@ -4,7 +4,7 @@ title: "mixs"
 
 **Domain:** Sequence / sample metadata standard  
 **Source:** <https://raw.githubusercontent.com/GenomicsStandardsConsortium/mixs/f7a65c4cb979caf8c477b0a165fbe730c22a6ea1/src/mixs/schema/mixs.yaml> (pinned `f7a65c4cb979caf8c477b0a165fbe730c22a6ea1`)  
-**validate-spec:** ❌ spec-invalid
+**validate-spec:** ✅ ok
 
 **Counts:** classes: 347, tables: 333, enums: 144, columns: 39915, relationships: 0, filled: 4195
 
@@ -137,7 +137,7 @@ tables:
     description: Packaged kits (containing adapters, indexes, enzymes, buffers etc.),
       tailored for specific sequencing workflows, which allow the simplified preparation
       of sequencing-ready libraries for small genomes, amplicons, and plasmids
-# ... (346424 more lines; see the vendored file)
+# ... (346418 more lines; see the vendored file)
 ```
 
 ## Lossiness log
@@ -4740,12 +4740,6 @@ class 'Miuvig': abstract/mixin flattened away (inheritance lost)
 ## validate-spec output
 
 ```
-error[Q-1-11]: A value must have the type its schema requires.
-      --> /Users/josh/Documents/experiments/data-dict_linkml/examples/mixs/data-dict.yaml:346478:24
-       |
-346478 |   combination_classes: ''
-       |                        ^ Expected string, got null
-       |
-       = help: Ensure the value is a string (quoted if it contains special characters)?
+/Users/josh/Documents/experiments/data-dict_linkml/examples/mixs/data-dict.yaml: ok
 ```
 
