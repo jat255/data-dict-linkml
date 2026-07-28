@@ -152,12 +152,14 @@ Same rows either way.
 The [Findings](site/findings.qmd) page goes into all of this in more detail.
 
 The generator has also been run across 11 real registry schemas (UK
-government metadata, cancer data harmonization, biomedical ontologies, and
-more) to see how it holds up beyond the otters toy example. **10 of the 11
-loadable schemas now produce a `validate-spec`-clean `data-dict.yaml`**; the
-one holdout, `biotic-interactions`, fails on an upstream YAML syntax bug in
-the source schema itself, not on anything this generator does. "Clean" here
-often means "clean with a lot of `filled` columns and some dropped
+government metadata, cancer data harmonization, biomedical ontologies,
+chemistry, and more) to see how it holds up beyond the otters toy example.
+**All 11 schemas now produce a `validate-spec`-clean `data-dict.yaml`**
+(`11 ok, 0 spec-invalid, 0 failed`). One schema in the original set,
+`biotic-interactions` (ecology), had to be dropped along the way — its
+upstream YAML has a genuine syntax bug and never parses — and was replaced
+with chemrof, a chemistry schema, so the published 11 is 11 for 11. "Clean"
+here often means "clean with a lot of `filled` columns and some dropped
 relationships" rather than "converted with nothing lost" — see the
 [Findings](site/findings.qmd) page and the [Examples](https://jat255.github.io/data-dict-linkml/examples.html)
 page for the honest per-schema numbers, or the `examples/` directory

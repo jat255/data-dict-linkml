@@ -140,21 +140,28 @@ exercise every construct once. To find out whether that story holds up on
 schemas nobody wrote for this repo, `gen_data_dict.py` was run against 11
 real, vendored LinkML schemas: UK government open-data metadata, a database's
 own relational metadata (energy sector), microbiome sample metadata, a genome
-sequencing standard, a biomedical upper ontology, an ontology-mapping
-standard, cancer data harmonization, a genome-phenome archive, water/
-environmental monitoring, and two knowledge-graph schemas. A twelfth
-candidate, a mass-spec schema (CoreMS), was dropped before the sweep started
-— there's no LinkML schema for it upstream.
+sequencing standard (MIxS), a biomedical upper ontology (Biolink), an
+ontology-mapping standard (SSSOM), cancer data harmonization, a
+genome-phenome archive, water/environmental monitoring (BASIN-3D), a
+knowledge-graph exchange format (KGX), and a chemistry schema (CHEMROF).
 
-**Current result: 10 of the 11 loadable schemas produce a `validate-spec`-clean
-`data-dict.yaml`.** The one that doesn't, `biotic-interactions`, fails before
-generation even starts: its upstream `interaction.yaml` has a genuine YAML
-syntax error (a doubled `ro: :` in the prefix block), which is a bug in the
-source schema, not something this generator or LinkML can route around.
+Two other candidates were set aside along the way, for different reasons. A
+mass-spec schema (CoreMS) never made it into the sweep at all — there's no
+LinkML schema for it upstream. An ecology schema, `biotic-interactions`, did
+make it in, but its upstream `interaction.yaml` has a genuine YAML syntax
+error (a doubled `ro: :` in the prefix block) that fails to parse before
+LinkML or this generator ever get a look at it — a bug in the source schema,
+not something to route around. It was dropped and replaced with chemrof, the
+chemistry schema above, so the published set is the 11 real schemas listed,
+all of which load.
 
-That 10-of-11 result took three rounds of fixes to reach. The full,
-blow-by-blow triage — including the first pass, where literally none of the
-11 came back clean — is in `examples/SWEEP_NOTES.md`. The short version:
+**Current result: all 11 schemas in the set produce a `validate-spec`-clean
+`data-dict.yaml`** (`11 ok, 0 spec-invalid, 0 failed`).
+
+Getting there took three rounds of generator fixes, plus the ecology-for-
+chemistry swap above. The full, blow-by-blow triage of the fixes — from when
+`biotic-interactions` was still the eleventh schema and none of the set came
+back clean — is in `examples/SWEEP_NOTES.md`. The short version:
 
 1. **Five structural generator bugs**, found on the first sweep and fixed
    first: foreign keys fabricated against classes with no identifier slot,
@@ -180,7 +187,16 @@ blow-by-blow triage — including the first pass, where literally none of the
    code — a schema `subset` with no description was emitted as
    `combination_classes: ''`, an empty string where data-dict expects either
    real text or the key to be absent — got fixed at the same time, which
-   closed out mixs. That's the current 10 of 11.
+   closed out mixs. That took generator hardening as far as it could go:
+   10 of 11, every schema in the set clean except `biotic-interactions`,
+   which never got past `load` in the first place.
+
+At that point `biotic-interactions` was the only holdout, and it wasn't a
+generator bug to fix — its upstream YAML genuinely doesn't parse. Fixing
+someone else's schema is out of scope for this repo, so it was dropped and
+replaced with chemrof, a single-file chemistry schema (137 classes) that
+loads and converts clean on the first try. That swap, not a sixth bug fix, is
+why the final count is 11 of 11 rather than 10 of 11.
 
 ### "Converts cleanly" now usually means "with fills and dropped relationships"
 
@@ -200,6 +216,7 @@ numbers, from the generated reports:
 | sssom | 9 | 110 | 0 | 27 |
 | infdb-metadata | 4 | 21 | 0 (4 dropped — multivalued containment) | 20 |
 | ccdhmodel | 41 | 335 | 0 (263 dropped — no-identifier target) | 0 |
+| chemrof | 97 | 1979 | 35 (389 dropped — abstract FK, no-identifier target, multivalued containment) | 1786 |
 
 A few of these are worth calling out specifically:
 
@@ -224,12 +241,20 @@ A few of these are worth calling out specifically:
   zero foreign keys anywhere — not because of any drop, but because the
   schema declares essentially no `identifier` slots for class-valued slots to
   target in the first place.
+- **chemrof** converts clean, but like biolink-model it's heavily `filled`:
+  1786 of its 1979 columns (about 90%) carry no source bounds or examples at
+  all. It's a single-file, 137-class schema built around chemical-entity
+  classification hierarchies, and most of those hierarchy-defining
+  class-valued slots (`owl_subclass_of`, `subtype_of`, and the like) point at
+  abstract grouping classes, which is why only 35 of its 424 relationships
+  survive as data-dict foreign keys.
 
-So: 11 real schemas, 10 loadable, 10 of those 10 now `validate-spec`-clean.
-Getting there took fixing five structural bugs, filling range/examples holes
-honestly instead of leaving them incomplete, and — once that let validation
-run further — dropping foreign keys to abstract classes and fixing an empty
-glossary string. What's left after all of that is documented, not hidden: a
+So: 11 real schemas, all loadable, all 11 now `validate-spec`-clean. Getting
+there took fixing five structural bugs, filling range/examples holes honestly
+instead of leaving them incomplete, dropping foreign keys to abstract classes
+and fixing an empty glossary string, and — for the one schema no fix could
+reach — swapping an unparseable ecology schema for a chemistry one. What's
+left after all of that is documented, not hidden: a
 `filled` column is not a `clean` one, and a dropped relationship is not a kept
 one. The full per-example construct breakdown and exact `validate-spec`
 output are on the [Examples](examples.qmd) page; `examples/SWEEP_NOTES.md` has

@@ -359,3 +359,12 @@ None. No new error codes or failure modes were revealed by fixing the
 prior FK/glossary bugs — all four previously-blocked examples now sail
 straight through to a clean `validate-spec` pass with no further latent
 errors surfacing behind the fixed short-circuit points.
+
+## biotic-interactions replaced with chemrof
+
+`biotic-interactions` was dropped from the example set: its upstream
+`interaction.yaml` has a genuine YAML syntax error (a doubled `ro: :` in the
+prefix block) that fails to parse, and that's a bug in the source schema, not
+something fixable on this end. It was replaced with chemrof (chemistry). The
+final set is 11 schemas, all `validate-spec`-clean (`11 ok, 0 spec-invalid, 0
+failed`).
