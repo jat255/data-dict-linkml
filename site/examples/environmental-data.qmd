@@ -1,0 +1,226 @@
+---
+title: "environmental-data"
+---
+
+**Domain:** Water / environmental monitoring (BASIN3D)  
+**Source:** <https://raw.githubusercontent.com/cmungall/basin3d_schema/996d460de7dd2ab6ddd1d0f18952732afb79ec52/src/basin3d_schema/schema/basin3d_schema.yaml> (pinned `996d460de7dd2ab6ddd1d0f18952732afb79ec52`)  
+**validate-spec:** ✅ ok
+
+**Counts:** classes: 26, tables: 22, enums: 16, columns: 110, relationships: 0, filled: 86
+
+## LinkML source (excerpt)
+
+```yaml
+id: https://w3id.org/cmungall/basin3d_schema
+name: basin3d_schema
+title: basin3d_schema
+description: |-
+  EXPERIMENTAL rendering of basin3d as linkml
+license: BSD-3
+see_also:
+  - https://cmungall.github.io/basin3d_schema
+
+prefixes:
+  basin3d_schema: https://w3id.org/cmungall/basin3d_schema/
+  linkml: https://w3id.org/linkml/
+  biolink: https://w3id.org/biolink/
+  schema: http://schema.org/
+  PATO: http://purl.obolibrary.org/obo/PATO_
+  example: https://example.org/
+default_prefix: basin3d_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+  - vocabulary
+```
+
+## Generated data-dict (excerpt)
+
+```yaml
+$version: 0.1.0
+$learn_more: https://cmungall.github.io/basin3d_schema
+name: basin3d_schema
+label: basin3d_schema
+description: EXPERIMENTAL rendering of basin3d as linkml
+tables:
+- name: MonitoringFeature
+  description: A feature upon which monitoring is made. OGC Timeseries Profile OM_MonitoringFeature.
+  columns:
+  - name: related_party
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: description_reference
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: utc_offset
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+  - name: shape
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: coordinates
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: related_sampling_feature_complex
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: feature_type
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: description
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: id
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: observed_property_variables
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: SamplingFeature
+  description: A feature where sampling is conducted. OGC Observation & Measurements
+    SF_SamplingFeature.
+  columns:
+  - name: related_sampling_feature_complex
+    type: string
+# ... (579 more lines; see the vendored file)
+```
+
+## Lossiness log
+
+```
+class-valued slot 'MonitoringFeature.related_party' -> target 'Person' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.related_party' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.description_reference' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'MonitoringFeature.utc_offset' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.shape' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'MonitoringFeature.coordinates' -> target 'Coordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.coordinates' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'MonitoringFeature.related_sampling_feature_complex' -> target 'SamplingFeature' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.related_sampling_feature_complex' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MonitoringFeature.observed_property_variables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'SamplingFeature.related_sampling_feature_complex' -> target 'SamplingFeature' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.related_sampling_feature_complex' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SamplingFeature.observed_property_variables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'RelatedSamplingFeature.role' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'RelatedSamplingFeature.related_sampling_feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'RelatedSamplingFeature.related_sampling_feature' -> target 'SamplingFeature' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'RelatedSamplingFeature.related_sampling_feature' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'TimeValuePair.timestamp' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'TimeValuePair.value' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedPropertyVariable.basin3d_id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedPropertyVariable.units' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedPropertyVariable.categories' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedPropertyVariable.full_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'GeographicCoordinate.units' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'GeographicCoordinate.x' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'GeographicCoordinate.y' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.email' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.last_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.institution' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.first_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Person.role' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.shape' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'SpatialSamplingFeature.coordinates' -> target 'Coordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.coordinates' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'SpatialSamplingFeature.related_sampling_feature_complex' -> target 'SamplingFeature' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.related_sampling_feature_complex' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'SpatialSamplingFeature.observed_property_variables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'Observation.utc_offset' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+class-valued slot 'Observation.feature_of_interest' -> target 'MonitoringFeature' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Observation.feature_of_interest' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Observation.observed_property' -> target 'ObservedProperty' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Observation.observed_property' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Observation.phenomenon_time' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Observation.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.datasource_variable' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'ObservedProperty.observed_property_variable' -> target 'ObservedPropertyVariable' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.observed_property_variable' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.sampling_medium' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.datasource_description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'ObservedProperty.datasource' -> target 'DataSource' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'ObservedProperty.datasource' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.statistic' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.observed_property_variable' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.unit_of_measurement' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'MeasurementTimeseriesTVPObservation.result_points' -> target 'TimeValuePair' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.result_points' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'MeasurementTimeseriesTVPObservation.utc_offset' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+class-valued slot 'MeasurementTimeseriesTVPObservation.feature_of_interest' -> target 'MonitoringFeature' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.feature_of_interest' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'MeasurementTimeseriesTVPObservation.observed_property' -> target 'ObservedProperty' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.observed_property' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.phenomenon_time' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'MeasurementTimeseriesTVPObservation.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'AbsoluteCoordinate.vertical_extent' -> target 'AltitudeCoordinate' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'AbsoluteCoordinate.vertical_extent' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'AbsoluteCoordinate.horizontal_position' -> target 'GeographicCoordinate' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'AbsoluteCoordinate.horizontal_position' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'RepresentativeCoordinate.representative_point' -> target 'AbsoluteCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'RepresentativeCoordinate.representative_point' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'RepresentativeCoordinate.vertical_position' -> target 'DepthCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'RepresentativeCoordinate.vertical_position' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'DepthCoordinate.value' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'DepthCoordinate.resolution' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+class-valued slot 'Coordinate.representative' -> target 'RepresentativeCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Coordinate.representative' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Coordinate.absolute' -> target 'AbsoluteCoordinate' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Coordinate.absolute' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'VerticalCoordinate.value' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'VerticalCoordinate.datum' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'VerticalCoordinate.resolution' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'AltitudeCoordinate.value' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'AltitudeCoordinate.resolution' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.feature_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Feature.observed_property_variables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.id_prefix' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.credentials' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataSource.location' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'HorizontalCoordinate.x' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'HorizontalCoordinate.y' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+schema prefixes/URIs dropped (data-dict has no URI concept)
+class 'MeasurementResultMixin': abstract/mixin flattened away (inheritance lost)
+class 'TimeMetadataMixin': abstract/mixin flattened away (inheritance lost)
+class 'MeasurementTimeseriesTVPResultMixin': abstract/mixin flattened away (inheritance lost)
+class 'MeasurementMetadataMixin': abstract/mixin flattened away (inheritance lost)
+```
+
+## validate-spec output
+
+```
+/Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml: ok
+```
+

@@ -1,0 +1,36 @@
+{
+  "name": "ccdhmodel",
+  "domain": "Cancer data harmonization",
+  "source_url": "https://raw.githubusercontent.com/CBIIT/ccdhmodel/c49fd0c27586407361aaa4568bc8620d8801f180/model/schema/crdch_model.yaml",
+  "ref": "c49fd0c27586407361aaa4568bc8620d8801f180",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 41,
+    "tables": 41,
+    "enums": 106,
+    "columns": 335,
+    "relationships": 0,
+    "filled": 0
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "n/a",
+    "units": "n/a",
+    "foreign_keys": "dropped",
+    "nested_objects": "dropped",
+    "bounds": "n/a",
+    "examples": "clean",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/ccdhmodel/data-dict.yaml: ok\n"
+  }
+}

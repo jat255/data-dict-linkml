@@ -1,0 +1,36 @@
+{
+  "name": "environmental-data",
+  "domain": "Water / environmental monitoring (BASIN3D)",
+  "source_url": "https://raw.githubusercontent.com/cmungall/basin3d_schema/996d460de7dd2ab6ddd1d0f18952732afb79ec52/src/basin3d_schema/schema/basin3d_schema.yaml",
+  "ref": "996d460de7dd2ab6ddd1d0f18952732afb79ec52",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 26,
+    "tables": 22,
+    "enums": 16,
+    "columns": 110,
+    "relationships": 0,
+    "filled": 86
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "dropped",
+    "nested_objects": "dropped",
+    "bounds": "clean",
+    "examples": "filled",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/environmental-data/data-dict.yaml: ok\n"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "kgx",
+  "domain": "Knowledge graph exchange",
+  "source_url": "https://raw.githubusercontent.com/biolink/kgx/0dee1bf2f0f964f8be3bc529fcb67eb20974f2bb/kgx/schema/kgx.yaml",
+  "ref": "0dee1bf2f0f964f8be3bc529fcb67eb20974f2bb",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 334,
+    "tables": 270,
+    "enums": 30,
+    "columns": 9240,
+    "relationships": 292,
+    "filled": 7071
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "clean",
+    "nested_objects": "dropped",
+    "bounds": "filled",
+    "examples": "filled",
+    "uris": "n/a"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/kgx/data-dict.yaml: ok\n"
+  }
+}

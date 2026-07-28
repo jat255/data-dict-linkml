@@ -1,0 +1,496 @@
+---
+title: "ccdhmodel"
+---
+
+**Domain:** Cancer data harmonization  
+**Source:** <https://raw.githubusercontent.com/CBIIT/ccdhmodel/c49fd0c27586407361aaa4568bc8620d8801f180/model/schema/crdch_model.yaml> (pinned `c49fd0c27586407361aaa4568bc8620d8801f180`)  
+**validate-spec:** ✅ ok
+
+**Counts:** classes: 41, tables: 41, enums: 106, columns: 335, relationships: 0, filled: 0
+
+## LinkML source (excerpt)
+
+```yaml
+name: CRDC-H
+notes:
+- Derived from [CDM_Dictionary_v1 (Active)](https://docs.google.com/spreadsheets/d/1oWS7cao-fgz2MKWtyr8h2dEL9unX__0bJrWKv6mQmM4)
+id: https://example.org/crdch
+version: v1.1-77-gfb63fbee
+imports:
+- linkml:types
+license: https://creativecommons.org/publicdomain/zero/1.0/
+prefixes:
+  linkml: https://w3id.org/linkml/
+  crdch: https://example.org/crdch/
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  GDC: http://example.org/gdc/
+  PDC: http://example.org/pdc/
+  ICDC: http://example.org/icdc/
+  HTAN: http://example.org/htan/
+default_prefix: crdch
+types:
+  crdch_string:
+    name: crdch_string
+    description: A sequence of Unicode characters.  There are no limits on the number
+      of characters in the string.
+    notes:
+    - Derived from [crdch_string in sheet Primitives](https://docs.google.com/spreadsheets/d/1oWS7cao-fgz2MKWtyr8h2dEL9unX__0bJrWKv6mQmM4/edit#gid=497370447)
+    typeof: string
+  crdch_integer:
+    name: crdch_integer
+    description: An integer number.  This data type is based on the decimal type,
+      but the fractional component is not allowed.  There are no restrictions on the
+      size of the integer.
+    notes:
+    - Derived from [crdch_integer in sheet Primitives](https://docs.google.com/spreadsheets/d/1oWS7cao-fgz2MKWtyr8h2dEL9unX__0bJrWKv6mQmM4/edit#gid=497370447)
+    typeof: integer
+  crdch_decimal:
+    name: crdch_decimal
+    description: A rational number that has a decimal representation.  This data type
+      does not restrict the size or precision of the number.
+    notes:
+    - Derived from [crdch_decimal in sheet Primitives](https://docs.google.com/spreadsheets/d/1oWS7cao-fgz2MKWtyr8h2dEL9unX__0bJrWKv6mQmM4/edit#gid=497370447)
+    typeof: decimal
+  crdch_boolean:
+    name: crdch_boolean
+    description: "Value representing either \u201Ctrue\u201D or \u201Cfalse\u201D\
+      .  Permissible values (case-sensitive) = \u201Ctrue\u201D, \u201Cfalse\u201D\
+      , \u201C1\u201D, \u201C0\u201D."
+    notes:
+    - Derived from [crdch_boolean in sheet Primitives](https://docs.google.com/spreadsheets/d/1oWS7cao-fgz2MKWtyr8h2dEL9unX__0bJrWKv6mQmM4/edit#gid=497370447)
+    typeof: boolean
+  crdch_dateTime:
+    name: crdch_dateTime
+    description: A date and time string specified using a specialized concatenation
+      of the date and time data types, in the general format YYYY-MM-DDThh:mm:ss+zz:zz.
+    notes:
+    - Derived from [crdch_dateTime in sheet Primitives](https://docs.google.com/spreadsheets/d/1oWS7cao-fgz2MKWtyr8h2dEL9unX__0bJrWKv6mQmM4/edit#gid=497370447)
+    typeof: datetime
+  crdch_curie:
+    name: crdch_curie
+    description: "A compact URI (CURIE), which is a bipartite identifier of the form\
+      \ prefix:reference, in which the prefix is a convenient abbreviation of a URI.\
+      \  It is expressed in the format \u201Cprefix:reference\u201D. When a mapping\
+# ... (28958 more lines; see the vendored file)
+```
+
+## Generated data-dict (excerpt)
+
+```yaml
+$version: 0.1.0
+$learn_more: http://data-dict.tidyverse.org/
+name: CRDC-H
+tables:
+- name: AlcoholExposureObservation
+  description: A structured object that describes a single data item about an individual's
+    exposure to alcohol, as generated through a point-in-time observation, measurement,
+    or interpretation.
+  columns:
+  - name: id
+    description: The 'logical' identifier of the entity within the system of record.  The
+      simple value of this attribute stands for an identifier of this data object
+      within the system, it can be used as a reference from other objects within the
+      same system (i.e. primary and foreign keys), and it should be unique per type
+      of object. The same data object copied to a different system will likely have
+      a different "id" in the new system since "id" values are system specific and
+      do not represent persistent business identifiers. Business identifiers are assigned
+      outside the information system and are captured in the "identifier" field. The
+      "id" field is more likely to be a serially or randomly generated value that
+      is assigned to the data object as it is created in a system.
+    type: string
+    examples:
+    - ''
+  - name: category
+    description: The general category of observation described
+    type: string
+    examples:
+    - ''
+  - name: observation_type
+    description: The specific type of alcohol exposure observation made - i.e. the
+      feature or characteristic that was observed, measured, estimated, etc..
+    type: string
+    constraints:
+    - required
+    examples:
+    - alcohol_days_per_week
+    - alcohol_drinks_per_day
+    - alcohol_history
+    - alcohol_intensity
+  - name: method_type
+    description: A type of method used in generating the Observation result.
+    type: string
+    examples:
+    - ''
+  - name: focus
+    description: The entity or entities directly observed/measured in generating an
+      observation result.
+    type: string
+    examples:
+    - ''
+  - name: subject
+    description: The patient that the observation is about (if not the direct focus).  e.g.
+      observations are often made on specimens derived from a patient, or other entities
+      related to a patient, that ultimately tell us something about the patient of
+      interest.
+    type: string
+    examples:
+    - ''
+  - name: performed_by
+    description: The organization or group that performed the observation activity.
+# ... (2713 more lines; see the vendored file)
+```
+
+## Lossiness log
+
+```
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'AlcoholExposureObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'AlcoholExposureObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'AlcoholExposureObservation.method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'AlcoholExposureObservation.focus' -> target 'Entity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'AlcoholExposureObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'AlcoholExposureObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'value_integer': range 'crdch_integer' has no data-dict type; mapped to string
+class-valued slot 'AlcoholExposureObservation.value_codeable_concept' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'BodySite.site' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'BodySite.qualifier' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'BiologicProduct.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'description': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'BiologicProduct.product_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'passage_number': range 'crdch_integer' has no data-dict type; mapped to string
+slot 'growth_rate': range 'crdch_string' has no data-dict type; mapped to string
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'CancerGradeObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservation.method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservation.focus' -> target 'Entity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservation.value_codeable_concept' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'CancerGradeObservationSet.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservationSet.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservationSet.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservationSet.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservationSet.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerGradeObservationSet.observations' -> target 'CancerGradeObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'CancerStageObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservation.method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservation.focus' -> target 'Entity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservation.value_codeable_concept' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'CancerStageObservationSet.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservationSet.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservationSet.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservationSet.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservationSet.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'CancerStageObservationSet.observations' -> target 'CancerStageObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'CodeableConcept.coding' -> target 'Coding' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'text': range 'crdch_string' has no data-dict type; mapped to string
+slot 'code': range 'crdch_string' has no data-dict type; mapped to string
+slot 'label': range 'crdch_string' has no data-dict type; mapped to string
+slot 'system': range 'crdch_string' has no data-dict type; mapped to string
+slot 'system_version': range 'crdch_string' has no data-dict type; mapped to string
+slot 'value_set': range 'crdch_string' has no data-dict type; mapped to string
+slot 'value_set_version': range 'crdch_string' has no data-dict type; mapped to string
+slot 'tag': range 'crdch_string' has no data-dict type; mapped to string
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Diagnosis.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.age_at_diagnosis' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.diagnosis_date' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.condition' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.primary_site' -> target 'BodySite' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.metastatic_site' -> target 'BodySite' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.stage' -> target 'CancerStageObservationSet' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.grade' -> target 'CancerGradeObservationSet' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.morphology' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.disease_status' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.prior_diagnosis' -> target 'Diagnosis' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.method_of_diagnosis' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.related_specimen' -> target 'Specimen' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.primary_tumor_dimensional_measures' -> target 'DimensionalObservationSet' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Diagnosis.supporting_observation' -> target 'Observation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'DimensionalObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservation.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservation.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservation.value_quantity' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'DimensionalObservationSet.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservationSet.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservationSet.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservationSet.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservationSet.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'DimensionalObservationSet.observations' -> target 'DimensionalObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Document.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Document.document_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'description': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Document.focus' -> target 'Entity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'url': range 'crdch_string' has no data-dict type; mapped to string
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'EnvironmentalExposureObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'EnvironmentalExposureObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'EnvironmentalExposureObservation.method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'EnvironmentalExposureObservation.focus' -> target 'Entity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'EnvironmentalExposureObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'EnvironmentalExposureObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'EnvironmentalExposureObservation.value_codeable_concept' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'ExecutionConditionObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionConditionObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionConditionObservation.method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionConditionObservation.focus' -> target 'Entity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionConditionObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionConditionObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionConditionObservation.value_codeable_concept' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'ExecutionTimeObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionTimeObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionTimeObservation.method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionTimeObservation.focus' -> target 'Entity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionTimeObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionTimeObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ExecutionTimeObservation.value_quantity' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Exposure.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Exposure.tobacco_exposure' -> target 'TobaccoExposureObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Exposure.alcohol_exposure' -> target 'AlcoholExposureObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Exposure.environmental_exposure' -> target 'EnvironmentalExposureObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Exposure.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'HistologicalCompositionObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservation.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservation.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservation.value_quantity' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'HistologicalCompositionObservationSet.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservationSet.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservationSet.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservationSet.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservationSet.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'HistologicalCompositionObservationSet.observations' -> target 'HistologicalCompositionObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'value': range 'crdch_string' has no data-dict type; mapped to string
+slot 'system': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Identifier.type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Observation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Observation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Observation.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Observation.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Observation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Observation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Observation.value_entity' -> target 'Entity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'value_string': range 'crdch_string' has no data-dict type; mapped to string
+slot 'value_integer': range 'crdch_decimal' has no data-dict type; mapped to string
+slot 'value_decimal': range 'crdch_decimal' has no data-dict type; mapped to string
+slot 'value_boolean': range 'crdch_boolean' has no data-dict type; mapped to string
+slot 'value_date_time': range 'crdch_dateTime' has no data-dict type; mapped to string
+class-valued slot 'Observation.value_quantity' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Observation.value_codeable_concept' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'ObservationSet.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ObservationSet.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'ObservationSet.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ObservationSet.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'ObservationSet.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ObservationSet.observations' -> target 'Observation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Organization.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'name': range 'crdch_string' has no data-dict type; mapped to string
+slot 'alias': range 'crdch_string' has no data-dict type; mapped to string
+slot 'organization_type': range 'crdch_string' has no data-dict type; mapped to string
+slot 'value_decimal': range 'crdch_decimal' has no data-dict type; mapped to string
+class-valued slot 'Quantity.value_codeable_concept' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Quantity.unit' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'ResearchProject.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'name': range 'crdch_string' has no data-dict type; mapped to string
+slot 'name_shortened': range 'crdch_string' has no data-dict type; mapped to string
+slot 'description': range 'crdch_string' has no data-dict type; mapped to string
+slot 'description_shortened': range 'crdch_string' has no data-dict type; mapped to string
+slot 'sponsor': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'ResearchProject.date_started' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ResearchProject.date_ended' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ResearchProject.primary_anatomic_site' -> target 'BodySite' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'url': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'ResearchProject.part_of' -> target 'ResearchProject' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'ResearchProject.research_project_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ResearchProject.associated_timepoint' -> target 'TimePoint' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'ResearchSubject.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'description': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'ResearchSubject.member_of_research_project' -> target 'ResearchProject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ResearchSubject.age_at_enrollment' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ResearchSubject.primary_diagnosis_condition' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ResearchSubject.primary_diagnosis_site' -> target 'BodySite' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ResearchSubject.primary_diagnosis' -> target 'Diagnosis' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'ResearchSubject.comorbid_diagnosis' -> target 'Diagnosis' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'ResearchSubject.index_timepoint' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ResearchSubject.originating_site' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'ResearchSubject.associated_subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Specimen.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'description': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Specimen.specimen_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.analyte_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.associated_project' -> target 'ResearchProject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.data_provider' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.source_material_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.parent_specimen' -> target 'Specimen' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Specimen.source_subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.tumor_status_at_collection' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.creation_activity' -> target 'SpecimenCreationActivity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.processing_activity' -> target 'SpecimenProcessingActivity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Specimen.storage_activity' -> target 'SpecimenStorageActivity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Specimen.transport_activity' -> target 'SpecimenTransportActivity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Specimen.contained_in' -> target 'SpecimenContainer' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.dimensional_measures' -> target 'DimensionalObservationSet' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.quantity_measure' -> target 'SpecimenQuantityObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Specimen.quality_measure' -> target 'SpecimenQualityObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Specimen.cellular_composition_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.histological_composition_measures' -> target 'HistologicalCompositionObservationSet' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Specimen.general_tissue_pathology' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.specific_tissue_pathology' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.preinvasive_tissue_morphology' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'morphology_pathologically_confirmed': range 'crdch_boolean' has no data-dict type; mapped to string
+class-valued slot 'Specimen.morphology_assessor_role' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.morphology_assessment_method' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.degree_of_dysplasia' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'dysplasia_fraction': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Specimen.related_document' -> target 'Document' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Specimen.section_location' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Specimen.derived_product' -> target 'BiologicProduct' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Specimen.distance_from_paired_specimen' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'SpecimenContainer.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenContainer.container_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'container_number': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'SpecimenContainer.additive' -> target 'Substance' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenContainer.parent_container' -> target 'SpecimenContainer' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.activity_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.date_started' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.date_ended' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.collection_method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.derivation_method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.additive' -> target 'Substance' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.collection_site' -> target 'BodySite' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.quantity_collected' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.execution_time_observation' -> target 'ExecutionTimeObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenCreationActivity.execution_condition_observation' -> target 'ExecutionConditionObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'specimen_order': range 'crdch_integer' has no data-dict type; mapped to string
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'SpecimenQualityObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenQualityObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenQualityObservation.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenQualityObservation.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenQualityObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenQualityObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenQualityObservation.value_quantity' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'SpecimenQuantityObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenQuantityObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenQuantityObservation.method_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenQuantityObservation.focus' -> target 'Entity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenQuantityObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenQuantityObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenQuantityObservation.value_quantity' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenProcessingActivity.activity_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenProcessingActivity.date_started' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenProcessingActivity.date_ended' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenProcessingActivity.duration' -> target 'Quantity' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenProcessingActivity.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenProcessingActivity.method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenProcessingActivity.additive' -> target 'Substance' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenProcessingActivity.execution_time_observation' -> target 'ExecutionTimeObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenProcessingActivity.execution_condition_observation' -> target 'ExecutionConditionObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenStorageActivity.date_started' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenStorageActivity.date_ended' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenStorageActivity.duration' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenStorageActivity.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenStorageActivity.method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenStorageActivity.container' -> target 'SpecimenContainer' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'SpecimenTransportActivity.date_started' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenTransportActivity.date_ended' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'duration': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'SpecimenTransportActivity.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenTransportActivity.transport_origin' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenTransportActivity.transport_destination' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'SpecimenTransportActivity.execution_condition_observation' -> target 'ExecutionConditionObservation' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Subject.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Subject.species' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Subject.breed' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Subject.sex' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Subject.ethnicity' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Subject.race' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+slot 'year_of_birth': range 'crdch_integer' has no data-dict type; mapped to string
+class-valued slot 'Subject.vital_status' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Subject.age_at_death' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'year_of_death': range 'crdch_integer' has no data-dict type; mapped to string
+class-valued slot 'Subject.cause_of_death' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Substance.substance_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Substance.role' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Substance.substance_quantity' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+slot 'date_time': range 'crdch_dateTime' has no data-dict type; mapped to string
+class-valued slot 'TimePoint.index_time_point' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'TimePoint.offset_from_index' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'TimePoint.event_type' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+name 'period_start
+start' normalized to 'period_start_start' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
+class-valued slot 'TimePeriod.period_start
+start' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+name 'period_end
+end' normalized to 'period_end_end' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
+class-valued slot 'TimePeriod.period_end
+end' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'TobaccoExposureObservation.category' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'TobaccoExposureObservation.observation_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'TobaccoExposureObservation.method_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'TobaccoExposureObservation.focus' -> target 'Entity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'TobaccoExposureObservation.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'TobaccoExposureObservation.performed_by' -> target 'Organization' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'value_integer': range 'crdch_integer' has no data-dict type; mapped to string
+class-valued slot 'TobaccoExposureObservation.value_codeable_concept' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'id': range 'crdch_string' has no data-dict type; mapped to string
+class-valued slot 'Treatment.identifier' -> target 'Identifier' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Treatment.treatment_for_diagnosis' -> target 'Diagnosis' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Treatment.concurrent_treatment' -> target 'Treatment' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Treatment.treatment_type' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.subject' -> target 'Subject' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.date_started' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.date_ended' -> target 'TimePoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.treatment_end_reason' -> target 'CodeableConcept' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+class-valued slot 'Treatment.regimen' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.therapeutic_agent' -> target 'Substance' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+slot 'number_of_cycles': range 'crdch_integer' has no data-dict type; mapped to string
+class-valued slot 'Treatment.treatment_frequency' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.treatment_anatomic_site' -> target 'BodySite' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.treatment_intent' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.treatment_effect' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.treatment_outcome' -> target 'CodeableConcept' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+class-valued slot 'Treatment.treatment_dose' -> target 'Quantity' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+schema version 'v1.1-77-gfb63fbee' is not a valid data-dict version number (needs three dot-separated numeric components, e.g. '1.2.3', optionally with a -/+ pre-release/build suffix); version block omitted
+schema prefixes/URIs dropped (data-dict has no URI concept)
+```
+
+## validate-spec output
+
+```
+/Users/josh/Documents/experiments/data-dict_linkml/examples/ccdhmodel/data-dict.yaml: ok
+```
+

@@ -1,0 +1,36 @@
+{
+  "name": "infdb-metadata",
+  "domain": "Relational database metadata (energy infrastructure)",
+  "source_url": "https://raw.githubusercontent.com/tum-ens/InfDB/5f6784257cbc0c8a0ecf0454c75abfa3db5d9d4d/tools/infdb-metadata/src/schema.yaml",
+  "ref": "5f6784257cbc0c8a0ecf0454c75abfa3db5d9d4d",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 4,
+    "tables": 4,
+    "enums": 0,
+    "columns": 21,
+    "relationships": 0,
+    "filled": 20
+  },
+  "constructs": {
+    "inheritance": "n/a",
+    "enums": "n/a",
+    "units": "n/a",
+    "foreign_keys": "dropped",
+    "nested_objects": "dropped",
+    "bounds": "clean",
+    "examples": "filled",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml: ok\n"
+  }
+}

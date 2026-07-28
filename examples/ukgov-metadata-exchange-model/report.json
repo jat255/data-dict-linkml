@@ -1,0 +1,36 @@
+{
+  "name": "ukgov-metadata-exchange-model",
+  "domain": "UK government data-asset metadata (public sector)",
+  "source_url": "https://raw.githubusercontent.com/co-cddo/ukgov-metadata-exchange-model/d6d9a24b7b617e7a9e211a58694f8ff9be887515/src/model/uk_cross_government_metadata_exchange_model.yaml",
+  "ref": "d6d9a24b7b617e7a9e211a58694f8ff9be887515",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 6,
+    "tables": 5,
+    "enums": 6,
+    "columns": 63,
+    "relationships": 0,
+    "filled": 50
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "dropped",
+    "nested_objects": "dropped",
+    "bounds": "filled",
+    "examples": "filled",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/ukgov-metadata-exchange-model/data-dict.yaml: ok\n"
+  }
+}

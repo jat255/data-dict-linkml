@@ -1,0 +1,182 @@
+---
+title: "infdb-metadata"
+---
+
+**Domain:** Relational database metadata (energy infrastructure)  
+**Source:** <https://raw.githubusercontent.com/tum-ens/InfDB/5f6784257cbc0c8a0ecf0454c75abfa3db5d9d4d/tools/infdb-metadata/src/schema.yaml> (pinned `5f6784257cbc0c8a0ecf0454c75abfa3db5d9d4d`)  
+**validate-spec:** ✅ ok
+
+**Counts:** classes: 4, tables: 4, enums: 0, columns: 21, relationships: 0, filled: 20
+
+## LinkML source (excerpt)
+
+```yaml
+id: https://id.need.energy/dataschema
+name: dataschema
+description: A LinkML model for relational database metadata (Database → Schema → Table → Column).
+prefixes:
+  schema: http://schema.org/
+  linkml: https://w3id.org/linkml/
+  dataschema: https://id.need.energy/dataschema/
+default_curi_maps: 
+  - semweb_context
+default_prefix: dataschema
+default_range: string
+imports:
+  - linkml:types
+id_prefixes:
+  - dataschema
+
+########################
+#      CLASSES         #
+########################
+
+classes:
+  Database:
+    description: A relational database that contains one or more schemas.
+    attributes:
+      id:
+        identifier: true
+        range: uriorcurie
+        description: IRI of this database instance.
+      name:
+        range: string
+      schemas:
+        range: Schema
+        multivalued: true
+        inlined: true
+        description: Schemas included in the database.
+
+  Schema:
+    description: A schema inside a database that groups related tables.
+    attributes:
+      id:
+        identifier: true
+        range: uriorcurie
+        description: IRI of this schema instance.
+      catalog_name:
+        range: string
+      schema_name:
+        range: string
+      tables:
+        range: Table
+        multivalued: true
+        inlined: true
+        description: Tables defined in this schema.
+
+  Table:
+    description: A table within a schema.
+    attributes:
+      id:
+        identifier: true
+        range: uriorcurie
+        description: IRI of this table instance.
+# ... (45 more lines; see the vendored file)
+```
+
+## Generated data-dict (excerpt)
+
+```yaml
+$version: 0.1.0
+$learn_more: http://data-dict.tidyverse.org/
+name: dataschema
+description: "A LinkML model for relational database metadata (Database \u2192 Schema\
+  \ \u2192 Table \u2192 Column)."
+tables:
+- name: Database
+  description: A relational database that contains one or more schemas.
+  columns:
+  - name: id
+    description: IRI of this database instance.
+    type: string
+    constraints:
+    - primary_key
+    - required
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: schemas
+    description: Schemas included in the database.
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: Schema
+  description: A schema inside a database that groups related tables.
+  columns:
+  - name: id
+    description: IRI of this schema instance.
+    type: string
+    constraints:
+    - primary_key
+    - required
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: catalog_name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: schema_name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: tables
+    description: Tables defined in this schema.
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: Table
+  description: A table within a schema.
+  columns:
+  - name: id
+    description: IRI of this table instance.
+    type: string
+    constraints:
+    - primary_key
+    - required
+    examples:
+# ... (66 more lines; see the vendored file)
+```
+
+## Lossiness log
+
+```
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Database.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Database.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Database.schemas' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Database.schemas' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Schema.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Schema.catalog_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Schema.schema_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Schema.tables' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Schema.tables' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Table.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Table.table_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Table.columns' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Table.columns' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Table.primary_key' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Table.primary_key' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Table.table_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'id': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Column.id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.table_catalog' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.table_schema' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.table_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.column_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.data_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Column.column_default' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'Column.ordinal_position' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+schema prefixes/URIs dropped (data-dict has no URI concept)
+```
+
+## validate-spec output
+
+```
+/Users/josh/Documents/experiments/data-dict_linkml/examples/infdb-metadata/data-dict.yaml: ok
+```
+

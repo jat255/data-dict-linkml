@@ -58,17 +58,12 @@ flowchart TD
     class green done;
 ```
 
-## TODO
-
-- [ ] Generalize this example beyond the otters schema to cover many prototypical
-  LinkML schemas pulled from public sources, exercising the generator against a
-  wider range of real-world constructs.
-
 ## Where to go next
 
 - [Mapping & Rules](mapping.qmd) covers how each LinkML construct lands in
   data-dict, plus the type rules I had to dig out of the data-dict validator.
 - [Validation Walkthrough](walkthrough.qmd) is the actual run, command by
   command.
-- [Findings](findings.qmd) is what I took away from it, including the thing I got
-  wrong on the first pass.
+- [Findings](findings.qmd) contains the primary takeaways from the experiment.
+- [Examples](examples.qmd) runs the generator across 11 real registry
+  schemas pulled from published examples, not just the trivial otter example.

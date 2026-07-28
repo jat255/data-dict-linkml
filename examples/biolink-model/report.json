@@ -1,0 +1,36 @@
+{
+  "name": "biolink-model",
+  "domain": "Biomedical upper ontology (inheritance stress case)",
+  "source_url": "https://raw.githubusercontent.com/biolink/biolink-model/39fe46d151304a7878d66949379dfc2b7206886d/src/biolink_model/schema/biolink_model.yaml",
+  "ref": "39fe46d151304a7878d66949379dfc2b7206886d",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 334,
+    "tables": 270,
+    "enums": 30,
+    "columns": 9222,
+    "relationships": 290,
+    "filled": 7053
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "clean",
+    "nested_objects": "dropped",
+    "bounds": "filled",
+    "examples": "filled",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/biolink-model/data-dict.yaml: ok\n"
+  }
+}

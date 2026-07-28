@@ -1,0 +1,78 @@
+PLACEHOLDER EXAMPLES: column 'ContactPoint.contactName' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'email': regex pattern dropped (no data-dict equivalent)
+PLACEHOLDER EXAMPLES: column 'ContactPoint.email' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ContactPoint.telephone' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ContactPoint.address' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'identifier': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'DataService.identifier' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'endpointDescription': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'DataService.endpointDescription' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'endpointURL': range 'uri' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'DataService.endpointURL' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'servesData': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'DataService.servesData' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataService.alternativeTitle' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'DataService.contactPoint' -> target 'ContactPoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'DataService.contactPoint' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+UNBOUNDED RANGE: column 'DataService.created' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+PLACEHOLDER EXAMPLES: column 'DataService.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+UNBOUNDED RANGE: column 'DataService.issued' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+PLACEHOLDER EXAMPLES: column 'DataService.keyword' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'licence': logical constraint dropped
+PLACEHOLDER EXAMPLES: column 'DataService.licence' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+UNBOUNDED RANGE: column 'DataService.modified' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+slot 'relatedResource': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'DataService.relatedResource' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'summary': regex pattern dropped (no data-dict equivalent)
+PLACEHOLDER EXAMPLES: column 'DataService.summary' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataService.title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'DataService.type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'theme': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'DataService.theme' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataService.version' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'identifier': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Dataset.identifier' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'distribution': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Dataset.distribution' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.alternativeTitle' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Dataset.contactPoint' -> target 'ContactPoint' has no identifier; cannot form a data-dict foreign key, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Dataset.contactPoint' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+UNBOUNDED RANGE: column 'Dataset.created' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+PLACEHOLDER EXAMPLES: column 'Dataset.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+UNBOUNDED RANGE: column 'Dataset.issued' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+PLACEHOLDER EXAMPLES: column 'Dataset.keyword' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'licence': logical constraint dropped
+PLACEHOLDER EXAMPLES: column 'Dataset.licence' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+UNBOUNDED RANGE: column 'Dataset.modified' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+slot 'relatedResource': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Dataset.relatedResource' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'summary': regex pattern dropped (no data-dict equivalent)
+PLACEHOLDER EXAMPLES: column 'Dataset.summary' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Dataset.type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'theme': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Dataset.theme' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.version' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'identifier': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Distribution.identifier' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'accessService': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Distribution.accessService' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Distribution.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'downloadURL': range 'uri' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Distribution.downloadURL' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+UNBOUNDED RANGE: column 'Distribution.issued' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+slot 'licence': logical constraint dropped
+PLACEHOLDER EXAMPLES: column 'Distribution.licence' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'mediaType': regex pattern dropped (no data-dict equivalent)
+PLACEHOLDER EXAMPLES: column 'Distribution.mediaType' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+UNBOUNDED RANGE: column 'Distribution.modified' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+PLACEHOLDER EXAMPLES: column 'Distribution.title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'type': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Distribution.type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'identifier': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'Organisation.identifier' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Organisation.title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+schema prefixes/URIs dropped (data-dict has no URI concept)
+class 'CataloguedResource': abstract/mixin flattened away (inheritance lost)

@@ -1,0 +1,36 @@
+{
+  "name": "sssom",
+  "domain": "Ontology mapping standard",
+  "source_url": "https://raw.githubusercontent.com/mapping-commons/sssom/25857209004bb3f3d0d111501bb097752012ebcd/src/sssom_schema/schema/sssom_schema.yaml",
+  "ref": "25857209004bb3f3d0d111501bb097752012ebcd",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 9,
+    "tables": 9,
+    "enums": 4,
+    "columns": 110,
+    "relationships": 0,
+    "filled": 27
+  },
+  "constructs": {
+    "inheritance": "n/a",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "dropped",
+    "nested_objects": "dropped",
+    "bounds": "filled",
+    "examples": "filled",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/sssom/data-dict.yaml: ok\n"
+  }
+}

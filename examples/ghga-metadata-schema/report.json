@@ -1,0 +1,36 @@
+{
+  "name": "ghga-metadata-schema",
+  "domain": "Human genome-phenome archive metadata",
+  "source_url": "https://raw.githubusercontent.com/ghga-de/ghga-metadata-schema/cfc65e155b511eac2d4b5e6fd4841660615efd1c/src/schema/submission.yaml",
+  "ref": "cfc65e155b511eac2d4b5e6fd4841660615efd1c",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 22,
+    "tables": 18,
+    "enums": 29,
+    "columns": 170,
+    "relationships": 18,
+    "filled": 136
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "clean",
+    "nested_objects": "dropped",
+    "bounds": "clean",
+    "examples": "filled",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml: ok\n"
+  }
+}

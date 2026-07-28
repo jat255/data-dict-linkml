@@ -1,0 +1,32 @@
+---
+title: "Examples"
+---
+
+Each row is a real LinkML schema run through `gen_data_dict.py`. The final **spec** column is data-dict's own verdict on the generated `data-dict.yaml`:
+
+- **✅ — data-dict's `validate-spec` accepted the generated `data-dict.yaml` as valid** (a structurally valid data-dict).
+- ❌ — `validate-spec` reported errors.
+
+| Example | Domain | inheritance | enums | units | foreign_keys | bounds | examples | uris | nested_objects | spec |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [biolink-model](examples/biolink-model.qmd) | Biomedical upper ontology (inheritance stress case) | [flattened]{.dd-flattened} | [clean]{.dd-clean} | [n/a]{.dd-na} | [clean]{.dd-clean} | [filled]{.dd-filled} | [filled]{.dd-filled} | [dropped]{.dd-dropped} | [dropped]{.dd-dropped} | ✅ |
+| [ccdhmodel](examples/ccdhmodel.qmd) | Cancer data harmonization | [flattened]{.dd-flattened} | [n/a]{.dd-na} | [n/a]{.dd-na} | [dropped]{.dd-dropped} | [n/a]{.dd-na} | [clean]{.dd-clean} | [dropped]{.dd-dropped} | [dropped]{.dd-dropped} | ✅ |
+| [chemrof](examples/chemrof.qmd) | Chemistry (chemical entities and mixtures) | [flattened]{.dd-flattened} | [clean]{.dd-clean} | [clean]{.dd-clean} | [clean]{.dd-clean} | [filled]{.dd-filled} | [filled]{.dd-filled} | [dropped]{.dd-dropped} | [dropped]{.dd-dropped} | ✅ |
+| [environmental-data](examples/environmental-data.qmd) | Water / environmental monitoring (BASIN3D) | [flattened]{.dd-flattened} | [clean]{.dd-clean} | [n/a]{.dd-na} | [dropped]{.dd-dropped} | [clean]{.dd-clean} | [filled]{.dd-filled} | [dropped]{.dd-dropped} | [dropped]{.dd-dropped} | ✅ |
+| [ghga-metadata-schema](examples/ghga-metadata-schema.qmd) | Human genome-phenome archive metadata | [flattened]{.dd-flattened} | [clean]{.dd-clean} | [n/a]{.dd-na} | [clean]{.dd-clean} | [clean]{.dd-clean} | [filled]{.dd-filled} | [dropped]{.dd-dropped} | [dropped]{.dd-dropped} | ✅ |
+| [infdb-metadata](examples/infdb-metadata.qmd) | Relational database metadata (energy infrastructure) | [n/a]{.dd-na} | [n/a]{.dd-na} | [n/a]{.dd-na} | [dropped]{.dd-dropped} | [clean]{.dd-clean} | [filled]{.dd-filled} | [dropped]{.dd-dropped} | [dropped]{.dd-dropped} | ✅ |
+| [kgx](examples/kgx.qmd) | Knowledge graph exchange | [flattened]{.dd-flattened} | [clean]{.dd-clean} | [n/a]{.dd-na} | [clean]{.dd-clean} | [filled]{.dd-filled} | [filled]{.dd-filled} | [n/a]{.dd-na} | [dropped]{.dd-dropped} | ✅ |
+| [mixs](examples/mixs.qmd) | Sequence / sample metadata standard | [flattened]{.dd-flattened} | [clean]{.dd-clean} | [n/a]{.dd-na} | [dropped]{.dd-dropped} | [filled]{.dd-filled} | [filled]{.dd-filled} | [dropped]{.dd-dropped} | [n/a]{.dd-na} | ✅ |
+| [nmdc-schema](examples/nmdc-schema.qmd) | Microbiome / environmental genomics | [flattened]{.dd-flattened} | [clean]{.dd-clean} | [clean]{.dd-clean} | [clean]{.dd-clean} | [filled]{.dd-filled} | [filled]{.dd-filled} | [dropped]{.dd-dropped} | [dropped]{.dd-dropped} | ✅ |
+| [sssom](examples/sssom.qmd) | Ontology mapping standard | [n/a]{.dd-na} | [clean]{.dd-clean} | [n/a]{.dd-na} | [dropped]{.dd-dropped} | [filled]{.dd-filled} | [filled]{.dd-filled} | [dropped]{.dd-dropped} | [dropped]{.dd-dropped} | ✅ |
+| [ukgov-metadata-exchange-model](examples/ukgov-metadata-exchange-model.qmd) | UK government data-asset metadata (public sector) | [flattened]{.dd-flattened} | [clean]{.dd-clean} | [n/a]{.dd-na} | [dropped]{.dd-dropped} | [filled]{.dd-filled} | [filled]{.dd-filled} | [dropped]{.dd-dropped} | [dropped]{.dd-dropped} | ✅ |
+
+## Legend
+
+- [clean]{.dd-clean} — carried across intact
+- [flattened]{.dd-flattened} — inheritance collapsed into concrete tables
+- [dropped]{.dd-dropped} — present in LinkML but no valid data-dict representation — omitted (URIs/mappings, or a class reference/relationship that can't be expressed as a foreign key)
+- [hole]{.dd-hole} — needs a representation the schema didn't supply
+- [filled]{.dd-filled} — no real value in the source — an unbounded range or a placeholder/re-typed column was emitted to stay valid without inventing data (see the loss log)
+- [failed]{.dd-failed} — caused a load/generate/validate error
+- [n/a]{.dd-na} — not present in this schema

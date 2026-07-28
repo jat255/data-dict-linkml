@@ -1,0 +1,64 @@
+# examples/manifest.yaml — one entry per example. `ref` pins a commit SHA.
+- name: ukgov-metadata-exchange-model
+  domain: UK government data-asset metadata (public sector)
+  source_url: https://raw.githubusercontent.com/co-cddo/ukgov-metadata-exchange-model/d6d9a24b7b617e7a9e211a58694f8ff9be887515/src/model/uk_cross_government_metadata_exchange_model.yaml
+  ref: d6d9a24b7b617e7a9e211a58694f8ff9be887515
+  entrypoint: uk_cross_government_metadata_exchange_model.yaml
+  notes: "public-sector metadata; modular"
+- name: infdb-metadata
+  domain: Relational database metadata (energy infrastructure)
+  source_url: https://raw.githubusercontent.com/tum-ens/InfDB/5f6784257cbc0c8a0ecf0454c75abfa3db5d9d4d/tools/infdb-metadata/src/schema.yaml
+  ref: 5f6784257cbc0c8a0ecf0454c75abfa3db5d9d4d
+  entrypoint: schema.yaml
+  notes: "Database -> Schema -> Table -> Column; small but non-trivial"
+- name: nmdc-schema
+  domain: Microbiome / environmental genomics
+  source_url: https://raw.githubusercontent.com/microbiomedata/nmdc-schema/8a07197b4cfaf0b308da0236d5806e08f40c066e/src/schema/nmdc.yaml
+  ref: 8a07197b4cfaf0b308da0236d5806e08f40c066e
+  entrypoint: nmdc.yaml
+  notes: "large; multi-module"
+- name: mixs
+  domain: Sequence / sample metadata standard
+  source_url: https://raw.githubusercontent.com/GenomicsStandardsConsortium/mixs/f7a65c4cb979caf8c477b0a165fbe730c22a6ea1/src/mixs/schema/mixs.yaml
+  ref: f7a65c4cb979caf8c477b0a165fbe730c22a6ea1
+  entrypoint: mixs.yaml
+- name: biolink-model
+  domain: Biomedical upper ontology (inheritance stress case)
+  source_url: https://raw.githubusercontent.com/biolink/biolink-model/39fe46d151304a7878d66949379dfc2b7206886d/src/biolink_model/schema/biolink_model.yaml
+  ref: 39fe46d151304a7878d66949379dfc2b7206886d
+  entrypoint: biolink_model.yaml
+- name: sssom
+  domain: Ontology mapping standard
+  source_url: https://raw.githubusercontent.com/mapping-commons/sssom/25857209004bb3f3d0d111501bb097752012ebcd/src/sssom_schema/schema/sssom_schema.yaml
+  ref: 25857209004bb3f3d0d111501bb097752012ebcd
+  entrypoint: sssom_schema.yaml
+- name: ccdhmodel
+  domain: Cancer data harmonization
+  source_url: https://raw.githubusercontent.com/CBIIT/ccdhmodel/c49fd0c27586407361aaa4568bc8620d8801f180/model/schema/crdch_model.yaml
+  ref: c49fd0c27586407361aaa4568bc8620d8801f180
+  entrypoint: crdch_model.yaml
+  notes: "path corrected from brief: model/schema/crdch_model.yaml (not src/linkml/)"
+- name: ghga-metadata-schema
+  domain: Human genome-phenome archive metadata
+  source_url: https://raw.githubusercontent.com/ghga-de/ghga-metadata-schema/cfc65e155b511eac2d4b5e6fd4841660615efd1c/src/schema/submission.yaml
+  ref: cfc65e155b511eac2d4b5e6fd4841660615efd1c
+  entrypoint: submission.yaml
+  notes: "entrypoint is submission.yaml (top-level schema importing the rest)"
+- name: chemrof
+  domain: Chemistry (chemical entities and mixtures)
+  source_url: https://raw.githubusercontent.com/chemkg/chemrof/d0c49e5643125032b006e2b07844d0436a67d81f/src/chemrof/schema/chemrof.yaml
+  ref: d0c49e5643125032b006e2b07844d0436a67d81f
+  entrypoint: chemrof.yaml
+  notes: "replaces biotic-interactions, whose upstream YAML had a syntax error that fails to parse; chemistry domain, single-file schema (CHEMROF)"
+- name: kgx
+  domain: Knowledge graph exchange
+  source_url: https://raw.githubusercontent.com/biolink/kgx/0dee1bf2f0f964f8be3bc529fcb67eb20974f2bb/kgx/schema/kgx.yaml
+  ref: 0dee1bf2f0f964f8be3bc529fcb67eb20974f2bb
+  entrypoint: kgx.yaml
+  notes: "imports biolink-model via absolute https://w3id.org/biolink/biolink-model URL (redirects to biolink.github.io); closure fetch beyond the entrypoint may fail since further biolink imports resolve relative to the w3id redirect target, not raw.githubusercontent.com"
+- name: environmental-data
+  domain: Water / environmental monitoring (BASIN3D)
+  source_url: https://raw.githubusercontent.com/cmungall/basin3d_schema/996d460de7dd2ab6ddd1d0f18952732afb79ec52/src/basin3d_schema/schema/basin3d_schema.yaml
+  ref: 996d460de7dd2ab6ddd1d0f18952732afb79ec52
+  entrypoint: basin3d_schema.yaml
+  notes: "repo corrected from brief placeholder: cmungall/basin3d_schema, an EXPERIMENTAL LinkML rendering of BASIN-3D (the BASIN-3D/basin3d and BASIN-3D/django-basin3d repos have no LinkML schema)"

@@ -1,0 +1,36 @@
+{
+  "name": "nmdc-schema",
+  "domain": "Microbiome / environmental genomics",
+  "source_url": "https://raw.githubusercontent.com/microbiomedata/nmdc-schema/8a07197b4cfaf0b308da0236d5806e08f40c066e/src/schema/nmdc.yaml",
+  "ref": "8a07197b4cfaf0b308da0236d5806e08f40c066e",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 80,
+    "tables": 65,
+    "enums": 148,
+    "columns": 1486,
+    "relationships": 24,
+    "filled": 785
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "clean",
+    "foreign_keys": "clean",
+    "nested_objects": "dropped",
+    "bounds": "filled",
+    "examples": "filled",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/nmdc-schema/data-dict.yaml: ok\n"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "mixs",
+  "domain": "Sequence / sample metadata standard",
+  "source_url": "https://raw.githubusercontent.com/GenomicsStandardsConsortium/mixs/f7a65c4cb979caf8c477b0a165fbe730c22a6ea1/src/mixs/schema/mixs.yaml",
+  "ref": "f7a65c4cb979caf8c477b0a165fbe730c22a6ea1",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 347,
+    "tables": 333,
+    "enums": 144,
+    "columns": 39915,
+    "relationships": 0,
+    "filled": 4195
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "n/a",
+    "foreign_keys": "dropped",
+    "nested_objects": "n/a",
+    "bounds": "filled",
+    "examples": "filled",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/mixs/data-dict.yaml: ok\n"
+  }
+}

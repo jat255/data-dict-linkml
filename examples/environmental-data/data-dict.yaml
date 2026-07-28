@@ -1,0 +1,639 @@
+$version: 0.1.0
+$learn_more: https://cmungall.github.io/basin3d_schema
+name: basin3d_schema
+label: basin3d_schema
+description: EXPERIMENTAL rendering of basin3d as linkml
+tables:
+- name: MonitoringFeature
+  description: A feature upon which monitoring is made. OGC Timeseries Profile OM_MonitoringFeature.
+  columns:
+  - name: related_party
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: description_reference
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: utc_offset
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+  - name: shape
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: coordinates
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: related_sampling_feature_complex
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: feature_type
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: description
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: id
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: observed_property_variables
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: SamplingFeature
+  description: A feature where sampling is conducted. OGC Observation & Measurements
+    SF_SamplingFeature.
+  columns:
+  - name: related_sampling_feature_complex
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: feature_type
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: description
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: id
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: observed_property_variables
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: RelatedSamplingFeature
+  description: Class that represents a related sampling feature and its role relative
+    tothe sampling feature to which it is related. Spatial hierarchies of featuresare
+    built by specifying related sampling features.Data model from OGC Observations
+    and Measurements.
+  columns:
+  - name: role
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: related_sampling_feature_type
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: related_sampling_feature
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: TimeValuePair
+  description: Tuple that represents a time value pair.  This will handle timestamp
+    conversion`(timestamp, value)`
+  columns:
+  - name: timestamp
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: value
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: ObservedPropertyVariable
+  description: Defining the properties being observed (measured). See http://vocabulary.odm2.org/variablename/
+    for controlled vocabularyAttributes:- *basin3d_id:* string,- *full_name:* string,-
+    *categories:* List of strings (in order of priority).- *units:* stringSee http://vocabulary.odm2.org/variabletype/
+    for options, although I think we should have our own list (theirs is a bit funky).
+  columns:
+  - name: basin3d_id
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: units
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: categories
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: full_name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: GeographicCoordinate
+  description: The latitude and longitude which define the position of a point onthe
+    Earth's surface with respect to a reference spheroid.(https://www.fgdc.gov/csdgmgraphical/spref.htm)
+  columns:
+  - name: units
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: type
+    type: enum
+    values:
+      GEOGRAPHIC: The quantities of latitude and longitude which define the position
+        of apoint on the Earth's surface with respect to a reference spheroid.
+      PLANAR_GRID: T plane-rectangular coordinate system usually based on, andmathematically
+        adjusted to, a map projection so that geographicpositions can be readily transformed
+        to and from plane coordinates.
+      PLANAR_LOCAL: Any right-handed planar coordinate system of which the z-axiscoincides
+        with a plumb line through the origin that locally is aligned with the surface
+        of the Earth.
+      PLANAR_MAP_PROJECTION: The systematic representation of all or part of the surface
+        of the Earth on a plane or developable surface.
+      LOCAL: A description of any coordinate system that is not aligned with the surface
+        of the Earth.
+  - name: datum
+    type: enum
+    values:
+      WGS84: World Geodetic System 1984 (WGS84)
+      NAD83: North American Datum of 1983 (NAD 83)
+      NAD27: North American Datum 1927 (NAD27)
+  - name: x
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+  - name: y
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+- name: Person
+  columns:
+  - name: email
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: last_name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: institution
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: first_name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: role
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: SpatialSamplingFeature
+  description: A spatially-defined feature where sampling is conducted. OGC Observation
+    & Measurements SF_SpatialSamplingFeature.
+  columns:
+  - name: shape
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: coordinates
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: related_sampling_feature_complex
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: feature_type
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: description
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: id
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: observed_property_variables
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: Observation
+  description: OGC OM_Observation feature type. This is a parent class to which Mixinsshould
+    be added to create observation types with metadata and result.
+  columns:
+  - name: feature_of_interest_type
+    type: enum
+    values:
+    - REGION
+    - SUBREGION
+    - BASIN
+    - SUBBASIN
+    - WATERSHED
+    - SUBWATERSHED
+    - SITE
+    - PLOT
+    - HORIZONTAL_PATH
+    - VERTICAL_PATH
+    - POINT
+  - name: result_quality
+    type: enum
+    values:
+      CHECKED: The result has been checked for quality
+      UNCHECKED: The result is raw or unchecked for quality
+      PARTIALLY_CHECKED: The result contains checked and unchecked portions
+  - name: utc_offset
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+  - name: feature_of_interest
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: observed_property
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: phenomenon_time
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: id
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: type
+    type: enum
+    values:
+      MEASUREMENT_TVP_TIMESERIES: Measurement Time Value Pair Timeseries
+      MEASUREMENT: A measurement
+- name: ObservedProperty
+  description: Defining the attributes for a single/multiple Observed PropertiesAttributes:-
+    *datasource_variable:* id, e.g., Cs 137 air dose rate car survey campaigns- *observed_property_variable_id:*
+    string, e.g., Cs137MVID- *sampling_medium:* enum (WATER, GAS, SOLID PHASE, OTHER,
+    NOT APPLICABLE)- *datasource:*- *datasource_description:*
+  columns:
+  - name: datasource_variable
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: observed_property_variable
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: sampling_medium
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: datasource_description
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: datasource
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: MeasurementTimeseriesTVPObservation
+  description: Series of measurement (numerical) observations in TVP format grouped
+    by time (i.e., a timeseries).Anything specified at the group level automatically
+    applies to the individual observation.
+  columns:
+  - name: aggregation_duration
+    type: enum
+    values:
+    - YEAR
+    - MONTH
+    - DAY
+    - HOUR
+    - MINUTE
+    - SECOND
+  - name: time_reference_position
+    type: enum
+    values:
+      START: Observations aggregated by yearObservations aggregated by monthObservations
+        aggregated by dayObservations aggregated by hourObservations aggregated by
+        minuteObservations aggregated by secondObservation taken at the start
+      MIDDLE: Observation taken in the middle
+      END: Observation taken at the end
+  - name: statistic
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: observed_property_variable
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: unit_of_measurement
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: result_points
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: feature_of_interest_type
+    type: enum
+    values:
+    - REGION
+    - SUBREGION
+    - BASIN
+    - SUBBASIN
+    - WATERSHED
+    - SUBWATERSHED
+    - SITE
+    - PLOT
+    - HORIZONTAL_PATH
+    - VERTICAL_PATH
+    - POINT
+  - name: result_quality
+    type: enum
+    values:
+      CHECKED: The result has been checked for quality
+      UNCHECKED: The result is raw or unchecked for quality
+      PARTIALLY_CHECKED: The result contains checked and unchecked portions
+  - name: utc_offset
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+  - name: feature_of_interest
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: observed_property
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: phenomenon_time
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: id
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: type
+    type: enum
+    values:
+      MEASUREMENT_TVP_TIMESERIES: Measurement Time Value Pair Timeseries
+      MEASUREMENT: A measurement
+- name: AbsoluteCoordinate
+  description: Absolute coordinate describes the geo-referenced location of a feature.Coordinates
+    match the feature's shape. For example, a curve is a list of points.Currently
+    collections of discrete points describing a feature are supported.
+  columns:
+  - name: vertical_extent
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: horizontal_position
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: RepresentativeCoordinate
+  description: Representative coordinates describe the location of a feature by a
+    representative shape / location.For example, a study area may be represented by
+    the center point.The veritical position from a reference position (e.g., height,
+    depth) is also described in this class.Currently representative points are supported.
+    The class is extendable to other forms of representing(e.g., diameter, area, side_length)Representative
+    point types are also expandable as use cases require.
+  columns:
+  - name: representative_point
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: vertical_position
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: representative_point_type
+    type: enum
+    values:
+      CENTER_LOCAL_SURFACE: Placement of the representative point is the center of
+        a local surface
+      UPPER_LEFT_CORNER: Placement of the representative point is the upper left corner
+        (northwest)
+      UPPER_RIGHT_CORNER: Placement of the representative point is the upper right
+        corner (northeast)
+      LOWER_LEFT_CORNER: Placement of the representative point is the lower left corner
+        (southhwest)
+      LOWER_RIGHT_CORNER: Placement of the representative point is the lower right
+        corner (northeast)
+- name: DepthCoordinate
+  description: A depth vertical position (i.e., the height or depth from the specified
+    reference position)The reference frame or system is specified.
+  columns:
+  - name: encoding_method
+    type: enum
+    values:
+      EXPLICIT: Explicit coordinate included with horizontal coordinates
+      IMPLICIT: Implicit coordinate
+      ATTRIBUTE: Attribute values
+  - name: value
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+  - name: distance_units
+    type: enum
+    values:
+      meters: Distance in meters
+      feet: Distance in feet
+  - name: type
+    type: enum
+    values:
+      ALTITUDE: The distance above or below sea level (elevation)
+      DEPTH: The distance above (height) or below (depth) of the local surface
+  - name: datum
+    type: enum
+    values:
+      LS: Local Surface
+      MSL: Mean Sea Level
+  - name: resolution
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+- name: Coordinate
+  description: Top level coordinate class that holds :class:`AbsoluteCoordinate` or
+    :class:`RepresentativeCoordinate`
+  columns:
+  - name: representative
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: absolute
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: VerticalCoordinate
+  description: The vertical position of the feature (altitudes or depths).The reference
+    frame or system is specified.
+  columns:
+  - name: encoding_method
+    type: enum
+    values:
+      EXPLICIT: Explicit coordinate included with horizontal coordinates
+      IMPLICIT: Implicit coordinate
+      ATTRIBUTE: Attribute values
+  - name: value
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+  - name: distance_units
+    type: enum
+    values:
+      meters: Distance in meters
+      feet: Distance in feet
+  - name: type
+    type: enum
+    values:
+      ALTITUDE: The distance above or below sea level (elevation)
+      DEPTH: The distance above (height) or below (depth) of the local surface
+  - name: datum
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: resolution
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+- name: AltitudeCoordinate
+  description: An altitudinal vertical position (i.e., distance from sea level).The
+    reference frame or system is specified. The term'altitude' is used instead of
+    the common term 'elevation' to conform to the terminologyin Federal Information
+    Processing Standards 70-1 and 173.
+  columns:
+  - name: datum
+    type: enum
+    values:
+      NGVD29: National Geodetic Vertical Datum of 1929
+      NAVD88: North American Vertical Datum of 1988
+  - name: encoding_method
+    type: enum
+    values:
+      EXPLICIT: Explicit coordinate included with horizontal coordinates
+      IMPLICIT: Implicit coordinate
+      ATTRIBUTE: Attribute values
+  - name: value
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+  - name: distance_units
+    type: enum
+    values:
+      meters: Distance in meters
+      feet: Distance in feet
+  - name: type
+    type: enum
+    values:
+      ALTITUDE: The distance above or below sea level (elevation)
+      DEPTH: The distance above (height) or below (depth) of the local surface
+  - name: resolution
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+- name: Feature
+  description: A general feature upon which an observation can be made. Loosely after
+    GF_Feature (ISO).
+  columns:
+  - name: feature_type
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: description
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: id
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: observed_property_variables
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: JSONSerializable
+  description: Make a Data class serializable to json
+  columns: []
+- name: Base
+  description: Base synthesis model class. All classes that extend this are immutable.
+  columns: []
+- name: DataSource
+  description: Data Source definitionAttributes:- *id:* string (inherited)- *name:*
+    string- *id_prefix:* string, prefix that is added to all data source ids- *location*-
+    *credentials:*
+  columns:
+  - name: id_prefix
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: credentials
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: name
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: id
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: location
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: HorizontalCoordinate
+  columns:
+  - name: type
+    type: enum
+    values:
+      GEOGRAPHIC: The quantities of latitude and longitude which define the position
+        of apoint on the Earth's surface with respect to a reference spheroid.
+      PLANAR_GRID: T plane-rectangular coordinate system usually based on, andmathematically
+        adjusted to, a map projection so that geographicpositions can be readily transformed
+        to and from plane coordinates.
+      PLANAR_LOCAL: Any right-handed planar coordinate system of which the z-axiscoincides
+        with a plumb line through the origin that locally is aligned with the surface
+        of the Earth.
+      PLANAR_MAP_PROJECTION: The systematic representation of all or part of the surface
+        of the Earth on a plane or developable surface.
+      LOCAL: A description of any coordinate system that is not aligned with the surface
+        of the Earth.
+  - name: datum
+    type: enum
+    values:
+      WGS84: World Geodetic System 1984 (WGS84)
+      NAD83: North American Datum of 1983 (NAD 83)
+      NAD27: North American Datum 1927 (NAD27)
+  - name: x
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf
+  - name: y
+    type: number(quantity)
+    range:
+    - -.inf
+    - .inf

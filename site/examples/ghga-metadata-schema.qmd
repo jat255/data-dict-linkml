@@ -1,0 +1,302 @@
+---
+title: "ghga-metadata-schema"
+---
+
+**Domain:** Human genome-phenome archive metadata  
+**Source:** <https://raw.githubusercontent.com/ghga-de/ghga-metadata-schema/cfc65e155b511eac2d4b5e6fd4841660615efd1c/src/schema/submission.yaml> (pinned `cfc65e155b511eac2d4b5e6fd4841660615efd1c`)  
+**validate-spec:** ✅ ok
+
+**Counts:** classes: 22, tables: 18, enums: 29, columns: 170, relationships: 18, filled: 136
+
+## LinkML source (excerpt)
+
+```yaml
+id: https://w3id.org/GHGA-Submission-Metadata-Schema
+name: GHGA-Submission-Metadata-Schema
+description: >-
+  The submission centric metadata schema for the German Human Genome-Phenome Archive (GHGA).
+version: 2.2.1
+imports:
+  - linkml:types
+
+prefixes:
+  COB: http://purl.obolibrary.org/obo/COB_
+  EFO: http://www.ebi.ac.uk/efo/EFO_
+  GHGA: https://w3id.org/GHGA/
+  HANCESTRO: http://purl.obolibrary.org/obo/HANCESTRO_
+  SIO: http://semanticscience.org/resource/SIO_
+  biolink: https://w3id.org/biolink/vocab/
+  linkml: https://w3id.org/linkml/
+  GSSO: http://purl.obolibrary.org/obo/gsso/releases/2.0.5/gsso.owl
+  DUO: http://purl.obolibrary.org/obo/duo/releases/2021-02-23/duo.owl
+  NCIT: http://purl.obolibrary.org/obo/ncit/releases/2022-08-19/ncit.owl
+  topic: https://raw.githubusercontent.com/edamontology/edamontology/main/EDAM_dev.owl
+  format: https://raw.githubusercontent.com/edamontology/edamontology/main/EDAM_dev.owl
+  GENEPIO: http://purl.obolibrary.org/obo/genepio/releases/2023-08-19/genepio.owl
+
+default_prefix: GHGA
+default_range: string
+
+default_curi_maps:
+  - obo_context
+  - idot_context
+  - semweb_context
+
+classes:
+  Attribute:
+    description: >-
+      A key/value pair that further characterizes an entity.
+    slots:
+      - key
+      - key_type
+      - value
+      - value_type
+    exact_mappings:
+      - SIO:000614
+    slot_usage:
+      key:
+        required: true
+      key_type:
+        required: false
+      value:
+        required: true
+      value_type:
+        required: false
+
+  AttributeMixin:
+    mixin: true
+    description: Mixin for entities that can have one or more attributes.
+    slots:
+      - attributes
+    slot_usage:
+      attributes:
+        required: false
+# ... (2966 more lines; see the vendored file)
+```
+
+## Generated data-dict (excerpt)
+
+```yaml
+$version: 0.1.0
+$learn_more: http://data-dict.tidyverse.org/
+name: GHGA-Submission-Metadata-Schema
+description: The submission centric metadata schema for the German Human Genome-Phenome
+  Archive (GHGA).
+tables:
+- name: Attribute
+  description: A key/value pair that further characterizes an entity.
+  columns:
+  - name: key
+    description: The key of an attribute.
+    type: string
+    constraints:
+    - required
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: key_type
+    description: A semantic type that characterizes the attribute key (e.g., oxygen
+      saturation measurement (MAXO:0000616)).
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: value
+    description: The value for an attribute (e.g., a numerical value without the units).
+    type: string
+    constraints:
+    - required
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: value_type
+    description: The value_type that characterizes the attribute value (e.g., percentage
+      (SIO:001413)).
+    type: string
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+- name: Study
+  description: A Study is an experimental investigation of a particular phenomenon.
+    It involves a detailed examination and analysis of a subject to learn more about
+    the phenomenon being studied.
+  columns:
+  - name: alias
+    description: The alias for an entity at the time of submission.
+    type: string
+    constraints:
+    - primary_key
+    - required
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: title
+    description: A comprehensive title for this Study.
+    type: string
+    constraints:
+    - required
+    examples:
+    - '<unknown: schema-only conversion, no example data>'
+  - name: description
+    description: A detailed description (abstract) that describes the goals of this
+      Study.
+    type: string
+    constraints:
+# ... (1852 more lines; see the vendored file)
+```
+
+## Lossiness log
+
+```
+PLACEHOLDER EXAMPLES: column 'Attribute.key' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Attribute.key_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Attribute.value' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Attribute.value_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Study.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Study.title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Study.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Study.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Study.affiliations' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Study.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Study.attributes' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Experiment.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Experiment.experiment_method' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Experiment.title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Experiment.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Experiment.type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Experiment.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Experiment.sample' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Experiment.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Experiment.attributes' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.library_preparation' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.library_preparation_kit_manufacturer' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.target_regions' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.sequencing_center' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.sequencing_read_length' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.target_coverage' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.flow_cell_id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'ExperimentMethod.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'ExperimentMethod.attributes' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.individual' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'Sample.biological_replicate' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.xref' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.biospecimen_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.biospecimen_type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.biospecimen_description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.biospecimen_tissue_term' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Sample.biospecimen_tissue_id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Sample.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Sample.attributes' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Individual.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Individual.phenotypic_features_terms' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Individual.phenotypic_features_ids' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Individual.diagnosis_ids' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Individual.diagnosis_terms' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Individual.geographical_region_term' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Individual.geographical_region_id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Individual.ancestry_terms' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Individual.ancestry_ids' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Analysis.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Analysis.analysis_method' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Analysis.title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Analysis.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Analysis.type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Analysis.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'Analysis.research_data_files' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'Analysis.research_data_files' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.type' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.workflow_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.workflow_version' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.workflow_repository' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.workflow_doi' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.workflow_tasks' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'AnalysisMethod.parameters' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.parameters' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'AnalysisMethod.software_versions' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.software_versions' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.reference_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.reference_source' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.reference_link' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.reference_version' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'AnalysisMethod.attributes' -> target 'Attribute' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'AnalysisMethod.attributes' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.types' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.data_access_policy' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Dataset.study' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessPolicy.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessPolicy.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessPolicy.description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessPolicy.policy_text' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessPolicy.policy_url' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessPolicy.data_use_permission_id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessPolicy.data_use_modifier_ids' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessPolicy.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessPolicy.data_access_committee' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessCommittee.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessCommittee.email' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessCommittee.institute' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'DataAccessCommittee.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Publication.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Publication.study' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Publication.title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Publication.abstract' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Publication.author' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'Publication.year' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Publication.journal' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Publication.doi' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'Publication.xref' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'File.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'File.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'File.dataset' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'File.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ResearchDataFile.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+NUMERIC NO EXAMPLES: column 'ResearchDataFile.technical_replicate' (number) has no example values in the source; re-typed to number(quantity) with unbounded range (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ResearchDataFile.sequencing_lane_id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'ResearchDataFile.experiments' is multivalued (one-to-many containment); data-dict cannot express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'ResearchDataFile.experiments' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ResearchDataFile.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ResearchDataFile.dataset' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ResearchDataFile.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ProcessDataFile.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ProcessDataFile.analysis' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ProcessDataFile.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ProcessDataFile.dataset' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ProcessDataFile.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethodSupportingFile.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethodSupportingFile.experiment_method' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethodSupportingFile.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethodSupportingFile.dataset' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'ExperimentMethodSupportingFile.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethodSupportingFile.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethodSupportingFile.analysis_method' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethodSupportingFile.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethodSupportingFile.dataset' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'AnalysisMethodSupportingFile.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'IndividualSupportingFile.alias' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'IndividualSupportingFile.individual' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'IndividualSupportingFile.name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'IndividualSupportingFile.dataset' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'IndividualSupportingFile.ega_accession' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+schema prefixes/URIs dropped (data-dict has no URI concept)
+class 'AttributeMixin': abstract/mixin flattened away (inheritance lost)
+class 'AliasMixin': abstract/mixin flattened away (inheritance lost)
+class 'IdentifiedByAliasMixin': abstract/mixin flattened away (inheritance lost)
+```
+
+## validate-spec output
+
+```
+/Users/josh/Documents/experiments/data-dict_linkml/examples/ghga-metadata-schema/data-dict.yaml: ok
+```
+

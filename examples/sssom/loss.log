@@ -1,0 +1,87 @@
+name 'mapping set' normalized to 'mapping_set' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
+class-valued slot 'mapping set.curie_map' -> target 'prefix' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'mapping set.curie_map' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'mapping set.mappings' -> target 'mapping' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'mapping set.mappings' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'mapping_set_id': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_set_source': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'creator_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'license': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'subject_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_provider': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_tool_id': range 'EntityReference' has no data-dict type; mapped to string
+UNBOUNDED RANGE: column 'mapping set.mapping_date' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+UNBOUNDED RANGE: column 'mapping set.publication_date' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+slot 'subject_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'subject_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'curation_rule': range 'EntityReference' has no data-dict type; mapped to string
+slot 'see_also': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'issue_tracker': range 'NonRelativeURI' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'mapping set.other' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'mapping set.extension_definitions' -> target 'extension definition' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'mapping set.extension_definitions' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'record_id': range 'EntityReference' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'mapping.record_id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'subject_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'predicate_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_justification': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_justification': regex pattern dropped (no data-dict equivalent)
+slot 'mapping_justification': logical constraint dropped
+slot 'author_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'reviewer_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'creator_id': range 'EntityReference' has no data-dict type; mapped to string
+slot 'license': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'subject_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_provider': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mapping_source': range 'EntityReference' has no data-dict type; mapped to string
+slot 'mapping_tool_id': range 'EntityReference' has no data-dict type; mapped to string
+UNBOUNDED RANGE: column 'mapping.mapping_date' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+UNBOUNDED RANGE: column 'mapping.publication_date' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+UNBOUNDED RANGE: column 'mapping.review_date' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+slot 'curation_rule': range 'EntityReference' has no data-dict type; mapped to string
+slot 'subject_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_match_field': range 'EntityReference' has no data-dict type; mapped to string
+slot 'subject_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'object_preprocessing': range 'EntityReference' has no data-dict type; mapped to string
+slot 'see_also': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'issue_tracker_item': range 'EntityReference' has no data-dict type; mapped to string
+slot 'derived_from': range 'EntityReference' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'mapping.other' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+name 'mapping registry' normalized to 'mapping_registry' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
+slot 'mapping_registry_id': range 'EntityReference' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'mapping registry.mapping_registry_id' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'mapping registry.mapping_registry_title' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'mapping registry.mapping_registry_description' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'imports': range 'NonRelativeURI' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'mapping registry.imports' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+class-valued slot 'mapping registry.mapping_set_references' -> target 'mapping set reference' has no identifier and is multivalued (one-to-many containment); data-dict cannot form a foreign key or express a parent-side multivalued FK in the flattened model, emitted as string (relationship lost)
+PLACEHOLDER EXAMPLES: column 'mapping registry.mapping_set_references' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'documentation': range 'NonRelativeURI' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'mapping registry.documentation' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'homepage': range 'NonRelativeURI' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'mapping registry.homepage' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'issue_tracker': range 'NonRelativeURI' has no data-dict type; mapped to string
+name 'mapping set reference' normalized to 'mapping_set_reference' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
+slot 'mapping_set_id': range 'NonRelativeURI' has no data-dict type; mapped to string
+slot 'mirror_from': range 'NonRelativeURI' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'mapping set reference.mirror_from' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+PLACEHOLDER EXAMPLES: column 'mapping set reference.mapping_set_group' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+UNBOUNDED RANGE: column 'mapping set reference.last_updated' (date) has no declared bounds; emitted [-.inf, +.inf] (data-dict range describes observed data, absent in a schema-only conversion).
+PLACEHOLDER EXAMPLES: column 'mapping set reference.local_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'prefix_name': range 'ncname' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'prefix.prefix_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'prefix_url': range 'uri' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'prefix.prefix_url' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+name 'extension definition' normalized to 'extension_definition' (whitespace collapsed to '_' for data-dict join-identifier compatibility)
+slot 'slot_name': range 'ncname' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'extension definition.slot_name' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'property': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'extension definition.property' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+slot 'type_hint': range 'uriorcurie' has no data-dict type; mapped to string
+PLACEHOLDER EXAMPLES: column 'extension definition.type_hint' (string) has no example values in the source; emitted a placeholder marker (data-dict examples describe observed data, absent here).
+schema prefixes/URIs dropped (data-dict has no URI concept)
