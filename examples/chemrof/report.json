@@ -1,0 +1,36 @@
+{
+  "name": "chemrof",
+  "domain": "Chemistry (chemical entities and mixtures)",
+  "source_url": "https://raw.githubusercontent.com/chemkg/chemrof/d0c49e5643125032b006e2b07844d0436a67d81f/src/chemrof/schema/chemrof.yaml",
+  "ref": "d0c49e5643125032b006e2b07844d0436a67d81f",
+  "load": {
+    "ok": true,
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "error": null
+  },
+  "counts": {
+    "classes": 137,
+    "tables": 97,
+    "enums": 16,
+    "columns": 1979,
+    "relationships": 35,
+    "filled": 1786
+  },
+  "constructs": {
+    "inheritance": "flattened",
+    "enums": "clean",
+    "units": "clean",
+    "foreign_keys": "clean",
+    "nested_objects": "dropped",
+    "bounds": "filled",
+    "examples": "filled",
+    "uris": "dropped"
+  },
+  "validate_spec": {
+    "ok": true,
+    "output": "/Users/josh/Documents/experiments/data-dict_linkml/examples/chemrof/data-dict.yaml: ok\n"
+  }
+}

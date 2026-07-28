@@ -44,12 +44,12 @@
   ref: cfc65e155b511eac2d4b5e6fd4841660615efd1c
   entrypoint: submission.yaml
   notes: "entrypoint is submission.yaml (top-level schema importing the rest)"
-- name: biotic-interactions
-  domain: Ecology / species interactions
-  source_url: https://raw.githubusercontent.com/diatomsRcool/biotic-interactions/ac7a9bf0bd43a5e2536543782f1535f98a7b9848/model/schema/interaction.yaml
-  ref: ac7a9bf0bd43a5e2536543782f1535f98a7b9848
-  entrypoint: interaction.yaml
-  notes: "repo corrected from brief placeholder: diatomsRcool/biotic-interactions (LinkML model for biotic interactions, based on GloBI)"
+- name: chemrof
+  domain: Chemistry (chemical entities and mixtures)
+  source_url: https://raw.githubusercontent.com/chemkg/chemrof/d0c49e5643125032b006e2b07844d0436a67d81f/src/chemrof/schema/chemrof.yaml
+  ref: d0c49e5643125032b006e2b07844d0436a67d81f
+  entrypoint: chemrof.yaml
+  notes: "replaces biotic-interactions, whose upstream YAML had a syntax error that fails to parse; chemistry domain, single-file schema (CHEMROF)"
 - name: kgx
   domain: Knowledge graph exchange
   source_url: https://raw.githubusercontent.com/biolink/kgx/0dee1bf2f0f964f8be3bc529fcb67eb20974f2bb/kgx/schema/kgx.yaml
