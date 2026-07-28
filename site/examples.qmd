@@ -2,7 +2,10 @@
 title: "Examples"
 ---
 
-Each row is a real LinkML schema run through `gen_data_dict.py`. The final column is the `validate-spec` verdict on the generated `data-dict.yaml`.
+Each row is a real LinkML schema run through `gen_data_dict.py`. The final **spec** column is data-dict's own verdict on the generated `data-dict.yaml`:
+
+- **✅ — data-dict's `validate-spec` accepted the generated `data-dict.yaml` as valid** (a structurally valid data-dict).
+- ❌ — `validate-spec` reported errors.
 
 | Example | Domain | inheritance | enums | units | foreign_keys | bounds | examples | uris | nested_objects | spec |
 |---|---|---|---|---|---|---|---|---|---|---|

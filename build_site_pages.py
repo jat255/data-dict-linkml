@@ -88,8 +88,11 @@ def source_excerpt_for(
 def matrix_page(reports: list[dict]) -> str:
     lines = ["---", 'title: "Examples"', "---", "",
              "Each row is a real LinkML schema run through `gen_data_dict.py`. "
-             "The final column is the `validate-spec` verdict on the generated "
-             "`data-dict.yaml`.", ""]
+             "The final **spec** column is data-dict's own verdict on the generated "
+             "`data-dict.yaml`:", "",
+             "- **✅ — data-dict's `validate-spec` accepted the generated "
+             "`data-dict.yaml` as valid** (a structurally valid data-dict).",
+             "- ❌ — `validate-spec` reported errors.", ""]
     header = "| Example | Domain | " + " | ".join(CONSTRUCT_COLS) + " | spec |"
     sep = "|" + "---|" * (len(CONSTRUCT_COLS) + 3)
     lines += [header, sep]
