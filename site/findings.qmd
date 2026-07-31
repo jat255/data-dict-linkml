@@ -21,20 +21,39 @@ sparsely-annotated schema still produces something `validate-spec` accepts.
 
 ## What gets lost
 
-Two things never come across, and both are on purpose.
+Two things don't come across today, and both are on purpose.
 
 The first is anything semantic. data-dict has no URIs, no prefixes, no ontology
 mappings, so LinkML's `class_uri`, `slot_uri`, and `mappings` don't get recreated in any concept on the data-dict side.
+That one is going to be revisited: data-dict's `details` field is spec'd as the
+place to record "everything else" in free text, at the dataset, table, and
+column level, and the plan is to write the URIs and mappings there as prose at a
+later date — documented rather than structured, and not a round trip. See
+[Mapping & Rules](mapping.qmd#semantics-planned-for-details) and
+[`TODO.md`](https://github.com/jat255/data-dict-linkml/blob/main/TODO.md).
 
 The second is inheritance. data-dict is flat by design. An abstract class like
 `NamedThing` produces no table of its own; its fields get copied into every
 class that inherited them, and there's nothing left to say those classes were
-related. The data is all still there, but the abstraction isn't.
+related. The data is all still there, but the abstraction isn't. That one is
+permanent.
 
 Neither of these is a gap per se, but
 rather a consequence of data-dict
 deliberately not modeling them,
 which is part of why it's a lighter format.
+
+A third category is different, and worth separating out: regex patterns. Just
+under a thousand `slot.pattern` facets get dropped across the corpus, and that
+one is a limitation of *this generator*, not of data-dict. data-dict's `assert`
+mini-language has `SIMILAR TO`, which compiles a real regex at spec-validation
+time, so a LinkML pattern can ride along as a column constraint — verified
+against `validate-spec`, with the caveats (RE2 dialect, null guards, and the
+fact that 0.0.1 never runs assertions against data) written up under
+[Mapping & Rules](mapping.qmd#regex-patterns-expressible-but-not-implemented).
+The `any_of`/`all_of` drops are a genuine mismatch in the one case that
+matters — a union of ranges has no single-typed column to live in — though two
+of the corpus's four occurrences could also have been carried across.
 
 ## The foreign key
 
@@ -279,9 +298,12 @@ that name.
 
 This isn't a bug in this generator; it's a property of the current, pre-1.0
 data-dict grammar, worth documenting because it only surfaces once a schema
-with real-world naming gets thrown at it. It's plausibly worth a data-dict
-issue upstream — either S11 should reject names the join/assert grammar
-can't reference, or the join/assert grammar should grow a quoting mechanism.
+with real-world naming gets thrown at it. It's now filed upstream as
+[tidyverse/data-dict#137](https://github.com/tidyverse/data-dict/issues/137),
+proposing either of the two fixes that would close the gap: S11 rejects names
+the join/assert grammar can't reference, or that grammar grows a quoting
+mechanism. If quoting lands, the name normalization described above stops
+being necessary.
 
 ## Is data-dict a reasonable LinkML target?
 

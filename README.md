@@ -31,6 +31,7 @@ dataset checks out under both toolchains.
 | `make_fixtures.py` | Rebuilds the Parquet files. |
 | `loss.log` | What the generator dropped on the way over. |
 | `site/` | Quarto site sources (`.qmd`, `_quarto.yml`). `quarto render site` builds `site/_site/`. |
+| `TODO.md` | What's left: known gaps in the generator and questions to take upstream. |
 
 ## Prerequisites
 
@@ -127,7 +128,9 @@ Every fill is logged, and shown in the [Examples](https://jat255.github.io/data-
 matrix as `filled` — a distinct, honest outcome from `clean`.
 
 Semantic information is not handled quite as cleanly. data-dict has no
-place for URIs or ontology mappings, so those get dropped. It's also flat
+structured place for URIs or ontology mappings, so those get dropped for now —
+though the plan is to write them into data-dict's free-text `details` field as
+prose at a later date (see [`TODO.md`](TODO.md)). It's also flat
 (no inheritance, composition, etc.), so a
 LinkML abstract parent like `NamedThing` disappears and its fields get copied
 down into each table that inherited them. This isn't really a problem, but more

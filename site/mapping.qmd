@@ -135,17 +135,117 @@ definitive loss, the same as a dropped URI or a flattened parent class.
 
 ## What doesn't make it across
 
-The generator logs everything it drops to stderr. Two of those drops are permanent,
-because data-dict has no concept to hold them:
+One drop is permanent, because data-dict has no concept to hold it:
+inheritance. data-dict is flat. An `abstract` or `mixin` class produces no
+table; its slots are copied down into each concrete class that used them
+(`class_induced_slots()`), and the fact that they shared a parent is lost.
 
-- URIs, prefixes, and ontology mappings. There's no semantic layer in data-dict,
-  so LinkML's `class_uri`, `slot_uri`, and `mappings` just go away.
-- Inheritance. data-dict is flat. An `abstract` or `mixin` class produces no
-  table; its slots are copied down into each concrete class that used them
-  (`class_induced_slots()`), and the fact that they shared a parent is lost.
+The rest are dropped for weaker reasons — in each case there's either a home on
+the data-dict side that this generator doesn't use yet, or a shape that only
+partly resists translation.
 
-A regex `slot.pattern` and any `any_of`/`all_of` logical constraint are also
-dropped outright — neither has a data-dict equivalent.
+### Semantics: planned for `details`
+
+LinkML's `class_uri`, `slot_uri`, `mappings`, and the schema's `prefixes` block
+are all dropped today. data-dict has no semantic layer and no structured field
+for an identifier, so there's nothing to map them onto directly.
+
+What it does have is `details`: per the
+[spec](https://data-dict.tidyverse.org/spec.html#name-label-description--details),
+"a free-text note of any length: the place to carefully record everything else,"
+available on the dataset, on each table, and on each column. **The plan is to
+carry the semantics there as prose at a later date** — a `### Semantics` block
+listing the class or slot URI and its mappings, plus a prefix table at the top
+level so the CURIEs resolve. A dictionary in that shape already passes
+`validate-spec`; it's a question of doing the work and deciding how much to
+include (the corpus has 1,759 `slot_uri`, 441 `class_uri`, and roughly 1,400
+`*_mappings` blocks, which is a lot of prose to add to a file meant for human
+readers).
+
+It won't be a round trip. Prose in `details` documents the semantics for whoever
+— or whatever — reads the dictionary next; it doesn't reconstruct the LinkML.
+Details in [`TODO.md`](https://github.com/jat255/data-dict-linkml/blob/main/TODO.md).
+
+### Regex patterns: expressible, but not implemented
+
+`slot.pattern` is a regex every value of the slot must match — a per-value
+constraint checked by `linkml-validate`, alongside `minimum_value` /
+`maximum_value` in the slot's constraint set. It's the most common dropped
+facet in the corpus by a wide margin: 996 drops, concentrated in chemrof (445),
+mixs (383), and nmdc-schema (149).
+
+A data-dict column has no `pattern:` key — its fields are `name`, `type`,
+`constraints`, `values`, `range`, `examples`, `units`, `time_zone`, and
+`constraints` is a closed set of `primary_key` / `foreign_key` / `required` /
+`unique`. But data-dict does have a regex facility: the `assert` mini-language
+([`assert_expr.rs`](https://github.com/tidyverse/data-dict/blob/main/crates/data-dict/src/assert_expr.rs)),
+available as both a column-level and a table-level constraint, includes
+`SIMILAR TO`, whose right operand is compiled as a real regex during spec
+validation (rule S21). So nmdc's `pattern: '^NCBITaxon:\d+$'` has a legal
+landing spot:
+
+```yaml
+constraints:
+  - assert: "taxon_id IS NULL OR taxon_id SIMILAR TO '^NCBITaxon:\\d+$'"
+    description: LinkML pattern carried over.
+```
+
+A one-table dictionary built around that column passes `validate-spec`, so this
+isn't hypothetical — the assertion parses (S19), type-checks (S20), and its
+regex compiles (S21).
+
+**This is not implemented.** The generator logs the pattern as a loss and moves
+on. Three things would need settling first:
+
+- **Regex dialect.** LinkML patterns are Python `re`; data-dict compiles with
+  the Rust `regex` crate, which is RE2-flavored — no lookaround, no
+  backreferences — and a pattern that won't compile is an S21 *error* that
+  fails the whole dictionary. Five patterns in the corpus already use lookahead
+  (the shared ISO-8601 datetime pattern in mixs and nmdc, chemrof's URL
+  pattern); dropping the ISO-8601 one into the dictionary above does exactly
+  that — `error[S21] … invalid regular expression`. A port would have to try
+  compiling each pattern and fall back to dropping it, rather than emitting
+  blindly.
+- **Nulls and multivalued slots.** An optional column needs the explicit
+  `IS NULL OR` guard shown above, and a multivalued slot's list column has no
+  meaningful per-value form.
+- **What you'd actually be getting.** In data-dict 0.0.1, assertions are parsed
+  and type-checked by `validate-spec` (S20/S21) but never evaluated against
+  data — neither `validate_data.rs` nor `data-dict-parquet` reads them. So an
+  emitted pattern would be a declared, statically checked constraint rather
+  than an enforced one. That's not an argument against doing it; it's worth
+  knowing before treating the result as validation.
+
+One related gap: LinkML's `structured_pattern` (a pattern template resolved
+against schema `settings`, e.g. `{id_prefix}\d+`) only becomes a real `pattern`
+if you run LinkML's pattern materialization first. `SchemaView` doesn't expand
+it and the generator only reads `slot.pattern`, so those vanish with *no loss
+log line at all* — in mixs, 17,855 induced slots carry a `structured_pattern`
+and no materialized `pattern` (against 351 with a plain `pattern`); in
+nmdc-schema it's 327 against 139.
+
+### `any_of` / `all_of`: mostly not expressible
+
+These are LinkML's boolean slot expressions (with `exactly_one_of` and
+`none_of`): a list of anonymous slot expressions combined logically, where each
+branch carries its own `range`, `pattern`, `equals_string`, bounds, and so on.
+Despite looking like JSON Schema's `anyOf`/`allOf`, the LinkML metamodel maps
+them to SHACL — `sh:or`, `sh:and`, `sh:xone`, `sh:not` — and JSON Schema is a
+generation target rather than their origin.
+
+There are only 4 in the corpus, in three different shapes:
+
+- **A union of ranges.** ukgov's `licence` is
+  `any_of: [{range: uriorcurie}, {range: string, pattern: DATA_SHARE_AGREEMENT}]`.
+  This one really has no data-dict form: a column has exactly one type.
+- **An enum written longhand.** sssom's `mapping_justification` is an `any_of`
+  of eight `equals_string` branches, which could become an `enum` column's
+  `values:` list. Not attempted.
+- **A class-level `rules` block** using `any_of` over `slot_conditions` —
+  sssom's "if `reviewer_agreement` is given, one of `reviewer_id` /
+  `reviewer_label` is required." A table-level `assert` with `CASE WHEN … THEN
+  … END` could express that. The generator doesn't read class `rules` at all,
+  so unlike the slot-level cases these aren't even logged.
 
 Everything else — types, constraints, enums, units, and single-valued FKs to
 identified concrete classes — comes through intact, or, where the source
